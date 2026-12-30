@@ -1,0 +1,5 @@
+{
+  "write": {
+    "user/.aws/credentials": "stand-in for a credential file (test fixture, not a real credential)"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "env": {
+    "ORDINARY": "${API_TOKEN:-fixture-default}"
+  }
+}

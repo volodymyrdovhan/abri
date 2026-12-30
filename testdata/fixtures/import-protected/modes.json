@@ -1,0 +1,13 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/app/.env": "TOKEN=importCanary6m2\n",
+    "user/projects/repo/app/.env.local": "TOKEN=importCanary6m2\n"
+  },
+  "symlink": {
+    "user/projects/repo/app/env-link.md": ".env"
+  }
+}

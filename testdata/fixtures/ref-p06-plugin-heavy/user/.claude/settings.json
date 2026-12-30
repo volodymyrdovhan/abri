@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "helper@claude-plugins-official": true,
+    "tool@market": true
+  }
+}

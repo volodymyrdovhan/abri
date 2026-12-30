@@ -1,0 +1,45 @@
+id: CX-EXEC-001
+version: 1
+title: Codex can run any command without asking
+category: execution
+consequence: ai-permissions
+question: Will Codex run any command, outside its sandbox, without asking you?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [capability.shell]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.shell')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.shell' && f.attrs.unprompted == 'any')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.shell' && f.attrs.unprompted == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  A command outside the sandbox can read, change or delete anything the user can, and send it away.
+impact: >-
+  A mistaken or tricked Codex could run any command on your computer with your permissions without asking you.
+explain:
+  simple: >-
+    Codex can run any command on this computer without asking you first.
+  technical: >-
+    In {context}, the sandbox is {sandboxMode} and the approval policy is {approval}, so commands run unconfined and unasked.
+  expert: >-
+    capability.shell unprompted is any in {context}: sandbox mode danger-full-access with approval {approval}.
+limitations:
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://learn.chatgpt.com/docs/agent-approvals-security
+    section: Sandbox and approvals; Common sandbox and approval combinations
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/exec_policy.rs
+    section: Approval requirement for allowed and unmatched commands
+    reviewed: "2026-12-22"
+fixtures:
+  positive: [codex-full-access]
+  negative: [codex-read-only]

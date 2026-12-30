@@ -1,0 +1,63 @@
+id: CC-HOOK-001
+version: 7
+title: An HTTP hook can send session data outside
+category: network
+consequence: internet
+question: Can an HTTP hook send event data to a non-loopback host?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [capability.extension-route]
+subject_kind: capability.extension-route
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.extension-route' && (f.attrs.kind == 'http-hook' || f.attrs.kind == 'unknown-hook'))"
+exclusions: []
+when: "facts.exists(f, f.kind == 'capability.extension-route' && f.attrs.kind == 'http-hook' && f.attrs.state == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'capability.extension-route' && f.attrs.state == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: Event input may include tool data and be sent outside the machine.
+impact: >-
+  If the web address were run by someone else, or compromised, what Claude sends to a hook, such as
+  the commands and files it is working on, could be received by them.
+item:
+  label: >-
+    {label}
+  detail: >-
+    sends to {host}; defined in {source}
+explain:
+  simple: >-
+    These hooks can send information about your Claude Code sessions to web addresses outside your
+    computer.
+  technical: >-
+    In {context}, hooks of type http post their event data, which can include tool inputs and file
+    paths, to the addresses shown.
+  expert: >-
+    The configured handler and policy describe potential, not an observed request.
+limitations:
+  - DNS resolution, event content and the receiving host are not inspected.
+  - Only the reduced host is retained; URL paths and query values are discarded.
+sources:
+  - url: https://code.claude.com/docs/en/hooks
+    section: HTTP hook fields
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/plugins/components
+    section: Hooks
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents
+    section: Hooks in skills and agents
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
+    section: What runs before you trust a folder
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings-reference#what-runs-under-allowmanagedhooksonly
+    section: What runs under allowManagedHooksOnly
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/hooks#limits-on-skill-hooks
+    section: Limits on skill hooks
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [hook-http-external, plugin-hook-http, fm-skill-hook-http, fm-command-hook-http, fm-agent-hook-http, fm-project-skill-hook-trusted, fm-project-agent-trusted, fm-plugin-skill-hook-http]
+  negative: [hook-http-loopback, hook-http-denied, plugin-hook-disabled, fm-skill-hook-disabled, fm-project-agent-untrusted, fm-project-agent-parent-trusted, fm-plugin-skill-disabled, fm-plugin-agent-ignored, fm-strict-customisation, fm-managed-hooks-only]

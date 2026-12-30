@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-hzzxnPhDg0SKvDiaLkvYePFO4NrcaDMTHFavyCYnPRE='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMyAyNCI+PHBhdGggZmlsbD0iI2ZmNzg0OSIgZD0iTTAgMjQgNy44MiAwaDUuNTJMNS43NSAyNEg5LjJMMTUuNjQgMy42IDIzIDI0aC01Ljk4bC0yLjA3LTcuMi0yLjMgNy4yWiIvPjwvc3ZnPg==">
+<title>Abri report</title>
+<style>{stylesheet}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<div class="page">
+<header>
+<h1>Abri report</h1>
+<p class="meta">About Abri and its checks: <a href="https://abriscan.com/" target="_blank" rel="noreferrer noopener">abriscan.com</a></p>
+<dl class="run">
+<dt>Scanned</dt><dd>2026-11-02 12:00:00 UTC</dd>
+<dt>Abri</dt><dd>test, rule pack 0.7.0</dd>
+<dt>Computer</dt><dd>macOS 26.0</dd>
+<dt>Agents</dt><dd>Claude Code version 2.1.300, inside the range Abri has checked</dd>
+</dl>
+<div class="notices">
+<p><strong>Configuration assessment.</strong> Abri reads configuration files. It does not run Claude Code or watch what it does, so these results describe what the configuration allows.</p>
+<p><strong>Sensitive.</strong> This report describes your computer&#39;s setup, including file locations and tool names. Do not share it without removing what you would not show a stranger.</p>
+</div>
+</header>
+<fieldset class="levels">
+<legend>Explanation level</legend>
+<input type="radio" name="level" id="level-simple" checked><label for="level-simple">Simple</label>
+<input type="radio" name="level" id="level-technical"><label for="level-technical">Technical</label>
+<input type="radio" name="level" id="level-expert"><label for="level-expert">Expert</label>
+</fieldset>
+<nav aria-label="Contents">
+<ul class="contents">
+<li><a href="#summary">Summary</a></li>
+<li><a href="#fix-first">Fix first</a> (1)</li>
+<li><a href="#consequence-ai-permissions">What the AI may do without asking</a> (1)</li>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#inventory">Inventory</a></li>
+<li><a href="#limitations">Limitations</a> (1)</li>
+</ul>
+</nav>
+<main id="main" tabindex="-1">
+<section aria-labelledby="summary">
+<h2 id="summary">Summary</h2>
+<p>Findings by severity: 1 HIGH</p>
+</section>
+<section aria-labelledby="fix-first">
+<h2 id="fix-first">Fix first</h2>
+<ul class="fix-first">
+<li><span class="badge sev-high">HIGH</span><a href="#f-1111aaaa2222bbbb-title">Claude Code may run commands without asking</a> <span class="where">your account, interactive sessions</span></li>
+</ul>
+</section>
+<section aria-labelledby="consequence-ai-permissions">
+<h2 id="consequence-ai-permissions">What the AI may do without asking</h2>
+<article class="finding" aria-labelledby="f-1111aaaa2222bbbb-title">
+<h3 id="f-1111aaaa2222bbbb-title"><span class="badge sev-high">HIGH</span>Claude Code may run commands without asking</h3>
+<p class="meta">Severity HIGH, evidence: configured</p>
+<p class="meta">In: your account, interactive sessions</p>
+<p class="meta">Rule: CC-EXEC-001 v3 - <a href="https://abriscan.com/checks/cc-exec-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXEC-001</a></p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>Claude Code can run commands on your computer without asking you first.</p></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>permissions.allow contains Bash, so shell commands are pre-approved.</p></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>The allow rule Bash matches every command in the interactive context.</p></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude/settings.json, permissions.allow (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>Abri reads files; it does not watch what Claude Code does.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">Manage permissions</a> (reviewed 2026-10-26)</li>
+</ul>
+</details>
+</article>
+</section>
+<section aria-labelledby="scope">
+<details class="fold">
+<summary><h2 id="scope">Scope</h2></summary>
+<h3>Configuration homes</h3>
+<ul>
+<li>Assessed: ~/.claude</li>
+</ul>
+<p>Projects: none named.</p>
+</details>
+</section>
+<section aria-labelledby="inventory">
+<details class="fold">
+<summary><h2 id="inventory">Inventory</h2></summary>
+<p>No inventory entries.</p>
+</details>
+</section>
+<section aria-labelledby="limitations">
+<details class="fold">
+<summary><h2 id="limitations">Limitations</h2></summary>
+<ul>
+<li>Abri reads files; it does not watch what Claude Code does.</li>
+</ul>
+</details>
+</section>
+</main>
+<footer>
+<p>Schema urn:abri:schema:scan:2; rule pack 0.7.0.</p>
+</footer>
+</div>
+</body>
+</html>
+

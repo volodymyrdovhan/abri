@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "defaultMode": "default"
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh"
+      ],
+      "allowRead": [
+        "~/.ssh/id_ed25519"
+      ]
+    }
+  }
+}

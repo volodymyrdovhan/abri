@@ -1,0 +1,47 @@
+id: CX-FILE-001
+version: 1
+title: Codex can read your keys and credentials without asking
+category: reach
+consequence: secrets
+question: Can Codex read your SSH keys, cloud credentials or other credential files without asking you?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [resource.sensitive]
+preconditions:
+  - "facts.exists(f, f.kind == 'resource.sensitive')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.reachable == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.reachable == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Private keys and cloud credentials open other systems, and reading them is silent.
+impact: >-
+  If Codex were deceived or wrong, it could read your keys or credentials without asking. Anyone who gets them can act as you.
+explain:
+  simple: >-
+    Codex can read {categories} on this computer without asking you.
+  technical: >-
+    In {context}, the sandbox lets commands read the whole disk, the credential locations included.
+  expert: >-
+    resource.sensitive reachable is yes in {context}: every built-in sandbox mode reads the whole disk. Only the existence of each file was checked.
+limitations:
+  - "Only the fixed list of credential locations is checked."
+  - "Custom permission profiles can deny reading a location; with one in use the result is not decided."
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/protocol/src/permissions.rs
+    section: Built-in read-only and workspace permissions
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/exec_policy.rs
+    section: Approval requirement for allowed and unmatched commands
+    reviewed: "2026-12-22"
+fixtures:
+  positive: [codex-read-only]
+  negative: [codex-untrusted]

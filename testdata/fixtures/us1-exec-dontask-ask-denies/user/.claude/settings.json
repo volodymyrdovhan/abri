@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash"
+    ],
+    "ask": [
+      "Bash"
+    ],
+    "defaultMode": "dontAsk"
+  }
+}

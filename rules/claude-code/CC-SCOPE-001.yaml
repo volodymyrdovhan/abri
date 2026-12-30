@@ -1,0 +1,50 @@
+id: CC-SCOPE-001
+version: 2
+title: Some projects or configuration homes were not assessed
+category: coverage
+consequence: ai-permissions
+question: Did the scan cover everything Claude Code has used?
+applies:
+  client: claude-code
+  versions: ">=0"
+  platforms: [macos]
+requires: [project.unassessed, config-home.unassessed]
+preconditions:
+  - "facts.exists(f, f.kind == 'project.unassessed' || f.kind == 'config-home.unassessed')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'project.unassessed' || f.kind == 'config-home.unassessed')
+unknown_when: "false"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: info
+severity_rationale: >-
+  It changes nothing about what Claude Code can do. It states what this report does not cover.
+impact: >-
+  No direct risk. It means this report does not cover every place Claude Code is used, so
+  something may be missing from it.
+explain:
+  simple: >-
+    Claude Code has been used in other folders, or has another configuration home, that this scan
+    did not look at. Name them with --project or --config-dir to include them.
+  technical: >-
+    The Claude Code state file lists projects that were not named, or a configuration home exists
+    that was not selected, in {context}. Abri did not read any of them, so nothing in this report
+    describes them.
+  expert: >-
+    project.unassessed and config-home.unassessed facts exist in {context}. The project paths come
+    from the state file's projects keys; the homes from the location table and CLAUDE_CONFIG_DIR.
+    None was opened, listed or checked for existence.
+limitations:
+  - Only the projects recorded in the state file are known; Claude Code may have been used in others.
+  - A path from the state file is shown as written; Abri does not check that it exists.
+sources:
+  - url: https://code.claude.com/docs/en/claude-directory
+    section: What's not shown
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings
+    section: Settings files and who they affect
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [scope-unassessed-projects, scope-state-unreadable]
+  negative: [scope-all-named]

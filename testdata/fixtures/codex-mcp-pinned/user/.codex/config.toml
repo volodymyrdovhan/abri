@@ -1,0 +1,5 @@
+sandbox_mode = "read-only"
+[mcp_servers.a]
+command = "npx"
+args = ["some-server@1.2.3"]
+default_tools_approval_mode = "prompt"

@@ -1,0 +1,49 @@
+id: CC-REPO-002
+version: 4
+title: Project MCP servers are approved automatically
+category: execution
+consequence: ai-permissions
+question: Can a repository add a server without individual approval?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [extension.mcp-server]
+subject_kind: extension.mcp-server
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.scope == 'project' && f.attrs.session == 'interactive')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.autoApproval == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.autoApproval == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: A repository can add a server that runs or receives data without individual approval.
+impact: >-
+  A repository could add a server that starts on your computer, or that receives what Claude sends
+  it, without you approving it.
+item:
+  label: >-
+    {name}
+  detail: >-
+    defined in {source}
+explain:
+  simple: >-
+    This setup approves the MCP servers that a project defines without asking you, so a repository
+    could add a program that runs on your computer or receives your data.
+  technical: >-
+    In {context}, a setting approves every server that a project file defines, so project servers
+    are switched on without a prompt.
+  expert: >-
+    Effective approval, rejection and managed restrictions determine the result; each item gives the
+    server and where it is defined.
+limitations:
+  - Configuration describes possible connections, not an observed connection.
+  - Headless activation is assessed separately.
+sources:
+  - url: https://code.claude.com/docs/en/mcp
+    section: Project server approvals and workspace trust
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [repo-mcp-approve-all]
+  negative: [repo-mcp-rejected, repo-mcp-untrusted-shared]

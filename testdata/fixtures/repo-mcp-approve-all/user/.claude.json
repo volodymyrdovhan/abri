@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "{fixture}/projects/p": {
+      "hasTrustDialogAccepted": false
+    }
+  }
+}

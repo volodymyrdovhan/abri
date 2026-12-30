@@ -1,0 +1,11 @@
+{
+  "os": "macos",
+  "env": {},
+  "args": [
+    "--config-dir",
+    "{home}/cfg",
+    "--project",
+    "{home}"
+  ],
+  "claudeCodeVersion": "2.1.292"
+}

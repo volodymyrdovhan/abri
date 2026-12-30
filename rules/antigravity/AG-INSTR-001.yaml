@@ -1,0 +1,53 @@
+id: AG-INSTR-001
+version: 1
+title: An Antigravity instruction file contains hidden characters
+category: instruction-integrity
+consequence: extensions
+question: Does an instruction file, rule, skill or agent contain a hidden or direction-changing character?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [instruction.hidden]
+subject_kind: instruction.hidden
+preconditions:
+  - "facts.exists(f, f.kind == 'instruction.hidden')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'instruction.hidden' && f.attrs.applies != 'no' && f.attrs.hidden == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'instruction.hidden' && f.attrs.applies != 'no' && f.attrs.hidden == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Hidden text can make a reader believe an instruction says something it does not.
+impact: >-
+  Antigravity could follow instructions that you cannot see when you read the file.
+item:
+  label: "{path}"
+  detail: "{locations}"
+explain:
+  simple: >-
+    These files that Antigravity reads hold characters you cannot see.
+  technical: >-
+    In {context}, {count} instruction files hold hidden characters or could not be read.
+  expert: >-
+    Control, bidirectional, zero-width and tag characters, raw or written as escapes. File content is not kept.
+limitations:
+  - "Text a file includes or links to is not followed, and files listed in skills.json, rules.json, agents.json or plugins.json are not read."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/customization-discovery
+    section: Where customisations are loaded from
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/rules
+    section: Rule files and triggers
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/skills
+    section: Skill folders
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-hidden-text]
+  negative: [antigravity-extensions]

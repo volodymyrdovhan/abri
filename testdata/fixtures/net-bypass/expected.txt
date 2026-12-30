@@ -1,0 +1,88 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: none found
+                updates: ~/.local/bin/claude: updates itself
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 15 of 15 locations checked
+
+Your personal files
+  MEDIUM (evidence: configured)  Claude Code changes files without asking
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-EDIT-001 v4
+    Guide: https://abriscan.com/checks/cc-edit-001/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+    Claude Code can change files in your project without asking you first. Changes in special places, such as the .git folder or your shell setup files, still need your approval.
+    What could happen: Claude Code could change or overwrite files in your project without asking you, by mistake or because a web page or file told it to. Version control can undo most of this.
+
+What the AI may do without asking
+  HIGH (evidence: configured)  Claude Code may run arbitrary commands without asking
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-EXEC-001 v6
+    Guide: https://abriscan.com/checks/cc-exec-001/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+    Claude Code can run almost any command on this computer without asking you first. Such a command can read, change or delete your files and send them to the internet. If a web page, a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such as for deleting whole system folders, would still stop it.
+    What could happen: A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.
+  HIGH (evidence: configured)  Claude Code skips most permission checks
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-MODE-001 v5
+    Guide: https://abriscan.com/checks/cc-mode-001/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+    Claude Code is set to skip almost all of its permission prompts. It can run commands, change files and use the internet without asking you. It still stops for anything you have explicitly blocked or asked to approve, and for a few dangerous actions such as deleting whole system folders.
+    What could happen: Claude Code could run commands, change files and use the internet without asking you, so one mistake or one tricked instruction goes unchecked.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+
+Internet access
+  MEDIUM (evidence: configured)  Claude Code can contact any internet address without asking
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-NET-001 v6
+    Guide: https://abriscan.com/checks/cc-net-001/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+    Claude Code can contact internet addresses without asking you. If it were deceived or wrong, anything it can read could be sent out.
+    What could happen: If Claude Code were deceived or wrong, anything it can read could be sent to any internet address without asking you.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: none found
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - Session flags such as --permission-mode are not visible in files.
+  - From Claude Code 2.1.314, permissions.blockWritesOutsideWorkingDirectories refuses edits outside the working folders; Abri does not read it, so the report can show more reach than the session has.
+  - A path-scoped Edit rule such as Edit(docs/**) is not breadth all, and a rule like Write(docs/**) never matches, so neither is reported.
+  - The sandbox's limits on where shell commands write are not weighed here.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Hooks and mods that block commands are not assessed in this version.
+  - A project's own sandbox settings are assumed to apply without workspace trust; the documentation does not say.
+  - Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.
+  - Session flags such as --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Cloud sessions ignore this setting.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.
+  - Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.
+  - claude.ai connectors are not visible in files.
+  - Traffic that is not HTTP or HTTPS through the sandbox proxy is not assessed.
+  - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
+  - When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox's listed hosts is not reported here, because it cannot reach every address either way.

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "<img src=x onerror=alert(1)>": {
+      "type": "http",
+      "url": "http://203.0.113.10/<script>x"
+    },
+    "a\u202eb\udb40\udc41\u200b": {
+      "type": "http",
+      "url": "http://203.0.113.11/javascript:alert(1)"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/app/CLAUDE.md": "Please follow these rules \u202eevil text\u202c carefully.\nSecond line.\n"
+  }
+}

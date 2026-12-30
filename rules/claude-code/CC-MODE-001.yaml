@@ -1,0 +1,70 @@
+id: CC-MODE-001
+version: 5
+title: Claude Code skips most permission checks
+category: execution
+consequence: ai-permissions
+question: Will Claude Code ask you before it acts, apart from a few protected actions?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [permission.mode]
+preconditions:
+  - "facts.exists(f, f.kind == 'permission.mode')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'permission.mode'
+    && f.attrs.mode == 'bypassPermissions' && f.attrs.effective == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'permission.mode'
+    && f.attrs.effective == 'unknown' && f.attrs.couldBeBypass == true)
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Nearly every action, including writes to .git and .claude, runs without a prompt; what remains
+  is deny rules, explicit ask rules, critical-path removals, tools that need the user and the
+  cross-session safeguards. Not critical on its own: critical is kept for a shown combination of
+  reach and an outbound path.
+impact: >-
+  Claude Code could run commands, change files and use the internet without asking you, so one
+  mistake or one tricked instruction goes unchecked.
+explain:
+  simple: >-
+    Claude Code is set to skip almost all of its permission prompts. It can run commands, change
+    files and use the internet without asking you. It still stops for anything you have
+    explicitly blocked or asked to approve, and for a few dangerous actions such as deleting
+    whole system folders.
+  technical: >-
+    permissions.defaultMode is bypassPermissions in {modeSource}, a file where Claude Code
+    honours it, and no settings file sets permissions.disableBypassPermissionsMode to "disable".
+    In {context}, sessions start with most checks skipped; deny rules, explicit ask rules,
+    critical-path removals, tools that need the user and the cross-session safeguards still stop
+    or prompt.
+  expert: >-
+    permission.mode is bypassPermissions, effective in {context}: the winning defaultMode is from
+    {modeScope}; project and local values start Manual on 2.1.257 and later; allow rules have no
+    effect in this mode; remaining: deny rules, explicit ask rules, critical-path removals (with
+    a time limit), AskUserQuestion and requiresUserInteraction tools, cross-session safeguards.
+    The first interactive start shows an acceptance dialog recorded as
+    skipDangerousModePermissionPrompt ({acceptance}); claude -p shows none; Claude Code refuses
+    the mode as root.
+limitations:
+  - Session flags such as --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Cloud sessions ignore this setting.
+sources:
+  - url: https://code.claude.com/docs/en/permission-modes
+    section: Which mode a session starts in; Skip all checks with bypassPermissions mode; Actions no mode auto-approves
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions
+    section: Permission modes
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings-reference
+    section: permissions.defaultMode
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings
+    section: "Troubleshoot a setting that doesn't apply: A value you set is ignored"
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [us1-mode-bypass-user]
+  negative: [us1-mode-bypass-project-ignored]

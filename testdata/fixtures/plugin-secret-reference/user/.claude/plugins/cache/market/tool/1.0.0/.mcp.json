@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "srv": {
+      "command": "server",
+      "env": {
+        "API_KEY": "${user_config.API_KEY}"
+      }
+    }
+  }
+}

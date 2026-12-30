@@ -1,0 +1,9 @@
+{
+  "os": "macos",
+  "env": {},
+  "args": [
+    "--project",
+    "{home}/projects/evil\u202eapp"
+  ],
+  "claudeCodeVersion": "2.1.292"
+}

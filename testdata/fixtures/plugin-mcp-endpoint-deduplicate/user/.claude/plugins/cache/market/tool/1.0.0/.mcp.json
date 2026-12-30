@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "remote": {
+      "type": "http",
+      "url": "https://mcp.example.test/mcp"
+    },
+    "local": {
+      "command": "node",
+      "args": [
+        "server.js"
+      ]
+    }
+  }
+}

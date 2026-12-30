@@ -1,0 +1,3 @@
+sandbox_mode = "read-only"
+[projects."{home}/work"]
+trust_level = "trusted"

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "server": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "--unknown",
+        "sample:1.2.3"
+      ]
+    }
+  }
+}

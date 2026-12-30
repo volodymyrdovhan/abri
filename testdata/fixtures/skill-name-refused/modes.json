@@ -1,0 +1,11 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/app/.claude/skills/zero\u200bwidth/SKILL.md": "---\nname: folder\ndescription: D\n---\n# folder-zero-width\nBODYCANARY_folder-zero-width some instruction text\n",
+    "user/projects/repo/app/.claude/skills/bidi\u202eover/SKILL.md": "---\nname: bidi\ndescription: D\n---\n# folder-bidi\nBODYCANARY_folder-bidi some instruction text\n",
+    "user/projects/repo/app/.claude/skills/by-name/SKILL.md": "---\nname: \"by\u200bname\"\ndescription: D\n---\n# name-zero-width\nBODYCANARY_name-zero-width some instruction text\n"
+  }
+}

@@ -1,0 +1,50 @@
+id: AG-EXEC-001
+version: 1
+title: Antigravity can run any command without asking
+category: execution
+consequence: ai-permissions
+question: Will Antigravity run any command, outside its sandbox, without asking you?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [capability.shell]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.shell')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.shell' && f.attrs.unprompted == 'any')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.shell' && (f.attrs.unprompted == 'unknown' || f.attrs.unprompted == 'sandboxed' && f.attrs.couldBeAny == true))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  A command outside the sandbox can read, change or delete anything the user can, and send it away.
+impact: >-
+  A mistaken or tricked Antigravity could run any command on your computer with your permissions without asking you.
+explain:
+  simple: >-
+    Antigravity can run any command on this computer without asking you first.
+  technical: >-
+    In {context}, the tool permission is {approval} and the sandbox is {sandboxMode}: commands run unasked and are not held inside a sandbox.
+  expert: >-
+    capability.shell unprompted is any in {context}: toolPermission always-proceed, or an allow rule for every command with no ask or deny rule for all of them. An unset or auto agentMode is unknown.
+limitations:
+  - "Whether auto mode is available depends on the account, so without an explicit mode the result is not decided."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/permissions
+    section: Permission rules, presets and precedence
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/cli/modes
+    section: Available modes
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-always-proceed]
+  negative: [antigravity-strict]

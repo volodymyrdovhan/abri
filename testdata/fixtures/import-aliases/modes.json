@@ -1,0 +1,9 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "symlink": {
+    "user/projects/repo/app/alias.md": "real.md"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fixed": {
+      "type": "http",
+      "url": "https://fixed.example.invalid/mcp"
+    }
+  }
+}

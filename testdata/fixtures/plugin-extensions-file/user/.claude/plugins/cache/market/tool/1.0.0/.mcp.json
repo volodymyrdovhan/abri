@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "filed": {
+      "type": "http",
+      "url": "https://mcp.example.test/mcp"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+id: CC-EDIT-001
+version: 4
+title: Claude Code changes files without asking
+category: execution
+consequence: personal-files
+question: Will Claude Code change files in your project without asking you first?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [capability.file-edit, permission.mode]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.file-edit')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.file-edit'
+    && f.attrs.result == 'allowed' && f.attrs.breadth == 'all')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.file-edit' && f.attrs.result == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  Edits are bounded to the working and added directories, can be undone with version control, and
+  protected paths still prompt; a bad edit still changes code the user will run. Under
+  bypassPermissions this rule and CC-MODE-001 both apply.
+impact: >-
+  Claude Code could change or overwrite files in your project without asking you, by mistake or
+  because a web page or file told it to. Version control can undo most of this.
+explain:
+  simple: >-
+    Claude Code can change files in your project without asking you first. Changes in special
+    places, such as the .git folder or your shell setup files, still need your approval.
+  technical: >-
+    In {context}, {rule} from {ruleSource} lets edits run without a prompt. In acceptEdits mode the
+    commands mkdir, touch, rm, rmdir, mv, cp and sed inside the project are approved too.
+  expert: >-
+    capability.file-edit is allowed with breadth all in {context}; the mode is {mode} ({modeSource});
+    approved in {areas}. Protected paths (.git, .claude, shell startup files and others) still
+    prompt except in bypassPermissions. Path rules on Write, NotebookEdit, Glob and Grep never
+    match, and path-scoped Edit rules give breadth paths, not all.
+limitations:
+  - Session flags such as --permission-mode are not visible in files.
+  - From Claude Code 2.1.314, permissions.blockWritesOutsideWorkingDirectories refuses edits outside the working folders; Abri does not read it, so the report can show more reach than the session has.
+  - A path-scoped Edit rule such as Edit(docs/**) is not breadth all, and a rule like Write(docs/**) never matches, so neither is reported.
+  - The sandbox's limits on where shell commands write are not weighed here.
+sources:
+  - url: https://code.claude.com/docs/en/permission-modes
+    section: Auto-approve file edits with acceptEdits mode; Protected paths
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions
+    section: What Read and Edit rules cover; Write(path), Glob(path), and Grep(path) rules don't match
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [edit-accept-edits-user, edit-bare-edit-allow]
+  negative: [edit-narrow-path-rule, edit-default-mode, edit-dontask-no-rule, edit-write-path-rule-ignored]

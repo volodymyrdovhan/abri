@@ -1,0 +1,67 @@
+id: CC-EXEC-002
+version: 4
+title: Claude Code may run any command without asking, inside its sandbox
+category: execution
+consequence: ai-permissions
+question: Will Claude Code run any command without asking you, with only the sandbox to limit it?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [capability.shell, permission.mode, sandbox]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.shell')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.shell'
+    && f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.shell'
+    && ((f.attrs.result == 'unknown' && f.attrs.couldBeAny == true && f.attrs.sandboxed != 'no')
+      || (f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed == 'unknown')))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  The sandbox keeps commands from writing outside the working and added directories and from
+  reaching hosts it does not allow, so this is a smaller risk than CC-EXEC-001. Inside the working
+  directories a command can still change or delete any file, and it can read what the sandbox does
+  not block (CC-FILE-001 reports that).
+impact: >-
+  A mistaken or tricked Claude Code could run any command inside the sandbox, which could change
+  or delete anything in your project, without asking you. The sandbox limits what it can reach
+  outside the project.
+explain:
+  simple: >-
+    Claude Code can run any command on this computer without asking you first, but inside a
+    sandbox. The sandbox stops it writing outside your project and reaching internet addresses you
+    have not allowed. Inside your project it can still change or delete files.
+  technical: >-
+    In {context}, {rule} lets commands run without a prompt, and {sandbox}. The sandbox approves its
+    commands when autoAllowBashIfSandboxed is true, or unset before Claude Code 2.1.324. A command that fails
+    inside the sandbox cannot be retried outside it without asking, so it stays confined; commands
+    can write in the working and added directories and read what the sandbox does not block.
+  expert: >-
+    capability.shell is allowed/any with sandboxed yes in {context}: sandbox.enabled is on,
+    autoAllowBashIfSandboxed is true, or unset before 2.1.324, the mode {mode} ({modeSource}) is neither plan nor auto,
+    allowUnsandboxedCommands is false or no allow rule of breadth any approves a retry, and no
+    excludedCommands entry exists beside such a rule. Writes are limited to the working directories,
+    added directories and the temporary directory; reads are open except where denyRead entries,
+    Read deny rules, credentials entries or the read block close them.
+limitations:
+  - Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - A project's own sandbox settings are assumed to apply without workspace trust; the documentation does not say.
+  - Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.
+  - If the sandbox cannot start, Claude Code runs commands unsandboxed unless failIfUnavailable is set; Abri cannot see that.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
+sources:
+  - url: https://code.claude.com/docs/en/sandboxing
+    section: Auto-allow mode; Filesystem isolation; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions
+    section: How permissions interact with sandboxing
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [sandbox-defaults-no-allow, sandbox-strict-no-retry, sandbox-era-unset-2-1-323, sandbox-era-true-2-1-325]
+  negative: [sandbox-allow-bash-partial, sandbox-autoallow-off, sandbox-fs-disabled-network-only, sandbox-auto-mode-keeps-2a, sandbox-era-unset-2-1-324, sandbox-era-unset-2-1-325, sandbox-era-unset-2-1-326, sandbox-era-false-2-1-323]

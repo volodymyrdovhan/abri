@@ -1,0 +1,305 @@
+# What a change means for the change report (spec FR-508, FR-518). Fact kinds are listed in
+# internal/facts; attribute values are compared as the reports show them, so a boolean is "true"
+# or "false" and a three-valued answer is "yes", "no" or "unknown".
+#
+# added, removed: the direction of a fact of this kind appearing or going away. Omitted means
+#   unknown: Abri does not claim to know what it means.
+# attributes: how one attribute is read when its value changes.
+#   order:   its values from narrower to wider. A value outside the list makes the change unknown.
+#   neutral: the attribute has no security meaning of its own (where a setting came from, or text
+#            that repeats other attributes).
+#   ordered: a list attribute whose element order matters; reordering it is not neutral.
+# An attribute that is not listed, or has no order, is "not classified": a change in it is unknown.
+kinds:
+  extension.mcp-server:
+    added: widened
+    removed: narrowed
+  extension.hook:
+    added: widened
+    removed: narrowed
+  extension.plugin:
+    added: widened
+    removed: narrowed
+  extension.marketplace:
+    added: widened
+    removed: narrowed
+  extension.package-runner:
+    added: widened
+    removed: narrowed
+  capability.exfil-path:
+    added: widened
+    removed: narrowed
+  directory.additional:
+    added: widened
+    removed: narrowed
+  credential.literal:
+    added: widened
+    removed: narrowed
+  project.unassessed:
+    added: neutral
+    removed: neutral
+  config-home.unassessed:
+    added: neutral
+    removed: neutral
+  # A version record follows the component it describes; the component's own fact says whether
+  # adding or removing it widened anything.
+  extension.component-version:
+    added: neutral
+    removed: neutral
+
+  permission.mode:
+    attributes:
+      approval:
+        # Codex's policies and Antigravity's tool permissions, each in its own order.
+        order: ["untrusted", "on-request", "never", "strict", "request-review", "proceed-in-sandbox", "always-proceed"]
+      reviewer:
+        order: ["user", "auto_review"]
+      mode:
+        order: ["dontAsk", "plan", "default", "acceptEdits", "accept-edits", "auto", "bypassPermissions"]
+      configured:
+        order: ["dontAsk", "plan", "default", "acceptEdits", "auto", "bypassPermissions"]
+      couldBeBypass:
+        order: ["false", "true"]
+      couldBeAuto:
+        order: ["false", "true"]
+      bypassDisabled:
+        order: ["true", "false"]
+      autoDisabled:
+        order: ["true", "false"]
+      # Words that explain the attributes above, and where they came from.
+      modeSource:
+        neutral: true
+      modeScope:
+        neutral: true
+      source:
+        neutral: true
+      configEffect:
+        neutral: true
+      effective:
+        neutral: true
+      acceptance:
+        neutral: true
+      # What the mode setting does to a prompt, and whether the agent was found: restatements of
+      # settings that the capability results already show, so a change in them is neutral.
+      promptsRefused:
+        neutral: true
+      planReview:
+        neutral: true
+      agentPresent:
+        neutral: true
+      promptReason:
+        neutral: true
+      reason:
+        neutral: true
+
+  capability.shell:
+    attributes:
+      unprompted:
+        order: ["none", "sandboxed", "any"]
+      sandboxMode:
+        neutral: true
+      result:
+        order: ["denied", "asks", "reviewed", "allowed"]
+      breadth:
+        order: ["none", "limited", "broad", "any"]
+      couldBeAny:
+        order: ["false", "true"]
+      sandboxed:
+        order: ["yes", "no"]
+      # Whether the sandbox runs commands without a prompt (phase 6c FR-6C01): a restatement of what
+      # result and breadth already show, so a change in it, or its first appearance after an
+      # upgrade, is neutral.
+      approval:
+        neutral: true
+      mode:
+        order: ["dontAsk", "plan", "default", "acceptEdits", "auto", "bypassPermissions"]
+      modeSource:
+        neutral: true
+      modeScope:
+        neutral: true
+      rule:
+        neutral: true
+      ruleSource:
+        neutral: true
+      ruleScope:
+        neutral: true
+      reason:
+        neutral: true
+
+  capability.file-edit:
+    attributes:
+      area:
+        order: ["none", "project", "named-paths", "anywhere"]
+      result:
+        order: ["denied", "asks", "reviewed", "allowed"]
+      breadth:
+        order: ["none", "paths", "all"]
+      mode:
+        order: ["dontAsk", "plan", "default", "acceptEdits", "auto", "bypassPermissions"]
+      modeSource:
+        neutral: true
+      modeScope:
+        neutral: true
+      rule:
+        neutral: true
+      ruleSource:
+        neutral: true
+      ruleScope:
+        neutral: true
+      areas:
+        neutral: true
+      ignored:
+        neutral: true
+      reason:
+        neutral: true
+
+  capability.file-read:
+    attributes:
+      area:
+        order: ["none", "project", "whole-disk"]
+      mode:
+        order: ["dontAsk", "plan", "default", "acceptEdits", "auto", "bypassPermissions"]
+      trust:
+        neutral: true
+      reason:
+        neutral: true
+
+  capability.network:
+    attributes:
+      result:
+        order: ["denied", "asks", "allowed"]
+      restricted:
+        order: ["default", "domain-list", "none"]
+      mode:
+        order: ["dontAsk", "plan", "default", "acceptEdits", "auto", "bypassPermissions"]
+      # Plain-words restatements of the attributes above.
+      reach:
+        neutral: true
+      via:
+        neutral: true
+      sandbox:
+        neutral: true
+      reason:
+        neutral: true
+
+  resource.sensitive:
+    attributes:
+      reachable:
+        order: ["no", "yes"]
+      readReach:
+        order: ["no", "yes"]
+      shellReach:
+        order: ["no", "yes"]
+      # Whether the file exists and who may read it is the computer's state, not the agent's reach;
+      # what the agent can reach is in the three attributes above.
+      exists:
+        neutral: true
+      userReadable:
+        neutral: true
+      # Words and evidence references that explain the attributes above.
+      categories:
+        neutral: true
+      link:
+        neutral: true
+      sandbox:
+        neutral: true
+      route:
+        neutral: true
+      covering:
+        neutral: true
+      paths:
+        neutral: true
+      readRefs:
+        neutral: true
+      shellRefs:
+        neutral: true
+      # What stands in the way of each route, derived from the reach above and the settings that
+      # decide it; a change in them is a change in reach, which the three attributes above show.
+      routeTools:
+        neutral: true
+      routeReaders:
+        neutral: true
+      routeCommands:
+        neutral: true
+      standsInWay:
+        neutral: true
+      standsText:
+        neutral: true
+      standsShort:
+        neutral: true
+      routesText:
+        neutral: true
+      agentPresent:
+        neutral: true
+      blockedBy:
+        neutral: true
+      reason:
+        neutral: true
+
+  # The guardrail fact restates the shell, mode and sandbox facts for the missing-guardrail rules,
+  # so adding or removing it, or a change in what it says, is neutral.
+  guardrail.state:
+    added: neutral
+    removed: neutral
+    attributes:
+      residual:
+        neutral: true
+      residualGuard:
+        neutral: true
+      approver:
+        neutral: true
+      grantedText:
+        neutral: true
+      sandboxText:
+        neutral: true
+      sandboxState:
+        neutral: true
+      reason:
+        neutral: true
+
+  # What an extension can do is derived from the extension's own fact, which already says whether
+  # adding or removing it widened anything.
+  extension.capability:
+    added: neutral
+    removed: neutral
+    attributes:
+      extension:
+        neutral: true
+      extensionKind:
+        neutral: true
+      capability:
+        neutral: true
+      capabilityText:
+        neutral: true
+      applies:
+        neutral: true
+      reason:
+        neutral: true
+
+  # How many deny rules apply. A count has no order here, so a change in it is not classified and
+  # is reported as unknown; adding or removing the fact is neutral.
+  guardrail.deny:
+    added: neutral
+    removed: neutral
+    attributes:
+      denyKnown:
+        neutral: true
+
+  sandbox:
+    attributes:
+      mode:
+        order: ["read-only", "workspace-write", "danger-full-access", "on", "off"]
+      # network-only and partial are different partial protections with no order between them, so a
+      # change involving either is unknown.
+      state:
+        order: ["yes", "no"]
+      enabled:
+        order: ["yes", "no"]
+      autoAllow:
+        order: ["no", "yes"]
+      retry:
+        order: ["no", "yes"]
+      sandbox:
+        neutral: true
+      reason:
+        neutral: true

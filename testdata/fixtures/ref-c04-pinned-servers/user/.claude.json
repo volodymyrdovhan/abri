@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "mcpServers": {
+    "files": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "sample-files@1.2.3"
+      ]
+    }
+  }
+}

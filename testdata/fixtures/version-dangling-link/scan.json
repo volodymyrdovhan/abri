@@ -1,0 +1,9 @@
+{
+  "os": "macos",
+  "env": {
+    "PATH": "{home}/dangle/bin"
+  },
+  "args": [],
+  "claudeCodeVersion": "",
+  "counterexample": "CC-VER-001"
+}

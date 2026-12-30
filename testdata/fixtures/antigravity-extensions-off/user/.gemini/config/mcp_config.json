@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "notes": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "notes-server@1.4.2"
+      ],
+      "env": {
+        "NOTES_API_TOKEN": "${NOTES_API_TOKEN}"
+      },
+      "disabled": true
+    }
+  }
+}

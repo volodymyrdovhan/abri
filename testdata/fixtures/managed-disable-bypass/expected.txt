@@ -1,0 +1,54 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: /system/ClaudeCode/managed-settings.json
+                updates: ~/.local/bin/claude: updates itself
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 15 of 15 locations checked
+
+What the AI may do without asking
+  MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
+    In: your account, interactive sessions
+    Rule: CC-GUARD-002 v2
+    Guide: https://abriscan.com/checks/cc-guard-002/
+    From: /system/ClaudeCode/managed-settings.json, permissions.disableBypassPermissionsMode
+          ~/.claude/settings.json, permissions.defaultMode (decides)
+          /system/ClaudeCode/managed-settings.json, sandbox.enabled: not set
+          ~/.claude/settings.json, sandbox.enabled: not set
+    No sandbox confines the commands Claude Code runs here. Before one runs, it needs your answer to a prompt, and nothing else stands in the way. No allow rule runs a command without asking. If a file, a web page or a tool tells Claude Code to run something harmful, one approval could be enough.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: /system/ClaudeCode/managed-settings.json, permissions.disableBypassPermissionsMode
+          ~/.claude/settings.json, permissions.defaultMode (decides)
+          /system/ClaudeCode/managed-settings.json, permissions.deny: not set
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: /system/ClaudeCode/managed-settings.json
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - Whether auto mode is available to your account is not in any file; where it matters, the finding says so.
+  - Bash allow rules match command text, so a rule such as Bash(git status) leaves every other command to a prompt but does not stop the same program running in another form.
+  - Hooks and mods that block a read or a command are not assessed in this version.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.

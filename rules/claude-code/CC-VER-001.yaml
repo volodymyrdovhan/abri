@@ -1,0 +1,54 @@
+id: CC-VER-001
+version: 3
+title: Claude Code is a version Abri has not checked
+category: coverage
+consequence: ai-permissions
+question: Is the Claude Code version on this computer one that Abri has checked its rules against?
+applies:
+  client: claude-code
+  versions: ">=0"
+  platforms: [macos]
+requires: [agent.version]
+preconditions:
+  - "facts.exists(f, f.kind == 'agent.version')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'agent.version'
+    && (f.attrs.verified == 'newer' || f.attrs.verified == 'older'))
+unknown_when: >-
+  facts.exists(f, f.kind == 'agent.version' && f.attrs.version == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: info
+severity_rationale: >-
+  It does not change what Claude Code can do. It changes how far the other results can be
+  trusted.
+impact: >-
+  No direct risk. Abri has not checked this Claude Code version, so its results are less certain.
+explain:
+  simple: >-
+    Abri compares your Claude Code version ({version}) with the versions it has checked: it is
+    {verified}. Results for a version outside that range are less certain, so Abri marks them as
+    such.
+  technical: >-
+    The Claude Code version is {version}, found from {source}, and it is {verified} than the range
+    Abri has checked. Findings for a newer version are marked inferred; rules that depend on
+    behaviour that changed between versions report unknown for an older one.
+  expert: >-
+    agent.version {version} ({source}) is {verified} against the verified range shared by the
+    bounded rules in {context}: newer gives inferred evidence and the limitation that it is newer
+    than the verified range; older gives unknown with version-outside-range for every rule that
+    declares a bound.
+limitations:
+  - The version is read from the file system, not from the running program.
+  - Only the native install layout is mapped; any other launcher gives an unknown version.
+sources:
+  - url: https://code.claude.com/docs/en/setup
+    section: Verify your installation; Auto-updates
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings
+    section: Where Claude Code keeps the local file in a git repository
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [version-newer-than-range, version-older-than-range]
+  negative: [version-in-range, version-no-launcher]

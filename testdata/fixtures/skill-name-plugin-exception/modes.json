@@ -1,0 +1,9 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/.claude/plugins/cache/market/tool/1.0.0/skills/zero\u200bwidth/SKILL.md": "---\nname: zw\ndescription: D\n---\n# plugin-folder-zero-width\nBODYCANARY_plugin-folder-zero-width some instruction text\n"
+  }
+}

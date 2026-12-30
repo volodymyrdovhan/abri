@@ -1,0 +1,11 @@
+Abri test, rule pack 0.7.0, scanned 2026-11-02 12:00:00 UTC
+macOS 26.0; Claude Code version 2.1.300, inside the range Abri has checked
+
+Changes since the last scan
+  This scan was not compared with an earlier one: Abri's folder for saved scans failed its safety checks, so nothing was read from it or saved to it (it must be a real folder you own that no one else can open).
+
+Configuration homes
+  assessed      ~/.claude
+Projects: none named
+
+No findings.

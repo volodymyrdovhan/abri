@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "defaultMode": "default"
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "disabled": true,
+      "denyRead": [
+        "~/.ssh"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:abri:schema:changes:2",
+  "title": "Abri comparison of saved scans, version 2",
+  "description": "What `abri diff` writes: what changed between the two newest saved scans of one scope, or why it could not be said. The changes member is the closed changeReport definition of the scan schema, urn:abri:schema:scan:2, which a validator needs to know; it holds report values only, never a content hash or an install commit. A JSON string holds the original characters of a saved value, with every bidirectional, zero-width and tag character written as a \\u escape; a consumer that shows a value must escape it for its own context.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tool", "rulePack", "notices", "scope", "changes"],
+  "properties": {
+    "schema": {"const": "urn:abri:schema:changes:2"},
+    "tool": {"type": "object", "additionalProperties": false, "required": ["name", "version"], "properties": {"name": {"const": "abri"}, "version": {"type": "string"}}},
+    "rulePack": {"type": "object", "additionalProperties": false, "required": ["version", "ruleCount"], "properties": {"version": {"type": "string"}, "ruleCount": {"type": "integer", "minimum": 0}}},
+    "notices": {
+      "type": "object", "additionalProperties": false, "required": ["assessment", "sensitive"],
+      "properties": {"assessment": {"type": "string", "minLength": 1}, "sensitive": {"type": "string", "minLength": 1}}
+    },
+    "scope": {
+      "type": "object", "additionalProperties": false, "required": ["configHomes", "projects"],
+      "properties": {
+        "configHomes": {"type": "array", "items": {"type": "string"}},
+        "projects": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "changes": {"$ref": "urn:abri:schema:scan:2#/$defs/changeReport"}
+  }
+}

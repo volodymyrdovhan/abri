@@ -1,0 +1,10 @@
+{
+  "mkdir": [
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/.git": "gitdir: ../.git/modules/sub\n",
+    "user/projects/repo/CLAUDE.md": "Submodule notes.\n",
+    "user/projects/repo/.claude/skills/own/SKILL.md": "own skill\n"
+  }
+}

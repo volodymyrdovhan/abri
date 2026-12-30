@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "server": {
+      "type": "http",
+      "url": "https://example.invalid/path?api_key=fixture-value"
+    }
+  }
+}

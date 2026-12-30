@@ -1,0 +1,24 @@
+{
+  "allowedMcpServers": [
+    {
+      "serverUrl": "https://allowed.example.invalid/mgdQ6eS2aU4nFbB"
+    }
+  ],
+  "deniedMcpServers": [
+    {
+      "serverCommand": [
+        "npx",
+        "--token",
+        "mgdR7fT3bV5pGcC"
+      ]
+    }
+  ],
+  "allowedHttpHookUrls": [
+    "https://hooks.example.invalid/mgdS8gU4cW6qHdD"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Read", "hooks": [{"type": "http", "url": "https://hooks.example.invalid/event"}]}
+    ]
+  }
+}

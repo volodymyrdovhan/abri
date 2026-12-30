@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "user": {
+      "type": "http",
+      "url": "https://user.example.invalid/mcp"
+    }
+  }
+}

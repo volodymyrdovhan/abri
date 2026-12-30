@@ -1,0 +1,9 @@
+Abri test, rule pack 0.8.0, comparison of saved scans
+
+Configuration homes
+  ~/.claude
+Projects
+  ~/projects/app
+
+Changes since the last scan
+  Nothing was compared. The earlier saved scan cannot be used: it is damaged or not in a form Abri recognises.

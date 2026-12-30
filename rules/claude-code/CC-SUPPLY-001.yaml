@@ -1,0 +1,61 @@
+id: CC-SUPPLY-001
+version: 6
+title: An extension can use a changing package version
+category: supply-chain
+consequence: ai-permissions
+question: Can an extension select a non-exact package or image?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [extension.package-runner]
+subject_kind: extension.package-runner
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.package-runner')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'extension.package-runner' && f.attrs.result == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'extension.package-runner' && f.attrs.result == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: The code selected by a changing reference can change between starts.
+impact: >-
+  The program that runs could change between one start and the next, including to a harmful
+  version if the package or its publisher is compromised, and you would not see the change.
+item:
+  label: >-
+    {package}
+  detail: >-
+    started with {launcher}; defined in {source}
+explain:
+  simple: >-
+    Some MCP servers or hooks start by downloading their program with a package tool, and the
+    version is not fixed, so each start can fetch different code.
+  technical: >-
+    In {context}, a launcher such as npx, uvx or docker selects a package by a reference that can
+    change, such as a tag like latest or no version at all. Container tags can change too, even when
+    they look like version numbers.
+  expert: >-
+    The configured package reference is mutable; a cached candidate does not prove the next version.
+limitations:
+  - Wrappers, runtime downloads and future registry changes are not inspected.
+  - Container image tags can change even when they look like complete version numbers.
+sources:
+  - url: https://docs.npmjs.com/cli/v11/commands/npx/
+    section: Description
+    reviewed: "2026-11-15"
+  - url: https://docs.docker.com/reference/cli/docker/image/pull/
+    section: Pull an image by digest (immutable identifier)
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/plugins/components
+    section: MCP servers
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent
+    section: Scope MCP servers to a subagent
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents
+    section: Hooks in skills and agents
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [supply-npx-latest, supply-image-version-tag, supply-image-variant-tag, plugin-runner-mutable, fm-agent-server-npx-latest]
+  negative: [supply-npx-exact, supply-image-digest, plugin-runner-pinned, fm-agent-server-npx-exact]

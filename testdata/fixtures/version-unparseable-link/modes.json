@@ -1,0 +1,8 @@
+{
+  "write": {
+    "user/.local/share/claude/versions/2.1.292\u001b[31m": "binary"
+  },
+  "symlink": {
+    "user/hostile/bin/claude": "../../.local/share/claude/versions/2.1.292\u001b[31m"
+  }
+}

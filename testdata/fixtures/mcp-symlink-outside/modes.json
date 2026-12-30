@@ -1,0 +1,8 @@
+{
+  "mkdir": [
+    "projects/p"
+  ],
+  "symlink": {
+    "projects/p/.mcp.json": "../../outside.json"
+  }
+}

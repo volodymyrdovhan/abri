@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "{home}/projects/app": {
+      "hasTrustDialogAccepted": true
+    },
+    "{home}/projects/other": {}
+  }
+}

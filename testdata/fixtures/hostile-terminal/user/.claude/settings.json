@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo \u001b]0;pwned\u0007)",
+      "Bash(ls \u200b*)",
+      "Bash"
+    ],
+    "defaultMode": "default"
+  }
+}

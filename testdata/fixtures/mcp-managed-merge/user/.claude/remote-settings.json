@@ -1,0 +1,14 @@
+{
+  "managedMcpServers": {
+    "remote": {
+      "type": "http",
+      "url": "https://remote.example.invalid/mcp"
+    }
+  },
+  "allowedMcpServers": [
+    {
+      "serverName": "remote"
+    }
+  ],
+  "managedSourcesBehavior": "merge"
+}

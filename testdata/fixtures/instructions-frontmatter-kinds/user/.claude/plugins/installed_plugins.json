@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "plugins": {
+    "tool@market": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/cache/market/tool/1.0.0",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

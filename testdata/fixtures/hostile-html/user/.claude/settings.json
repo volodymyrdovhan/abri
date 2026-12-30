@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(<script>alert(1)</script>)",
+      "Bash(echo \"><img src=x onerror=alert(1)> done)",
+      "Bash(curl javascript:alert(1) </style><style>)",
+      "Bash(echo \u001b[2J\u0085\u200b\u202e\udb40\udc41\ud83d\ude00)",
+      "Bash"
+    ],
+    "defaultMode": "default"
+  }
+}

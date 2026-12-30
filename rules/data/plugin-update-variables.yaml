@@ -1,0 +1,6 @@
+# Settings environment variables relevant to plugin updates. Keep these independent from FR-211.
+variables:
+  - DISABLE_UPDATES
+  - DISABLE_AUTOUPDATER
+  - CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
+  - FORCE_AUTOUPDATE_PLUGINS

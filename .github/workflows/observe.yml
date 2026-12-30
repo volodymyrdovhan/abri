@@ -1,0 +1,128 @@
+# Observations on fresh macOS runners (V0.1 phase 7 spec FR-705, NFR-703).
+#
+# R12: where `claude` and its version end up when Claude Code is installed by npm and by Homebrew.
+# R25: where the npx, uv and pipx stores keep what they download. It only lists files and records
+# versions of packages the runner installs. It installs Claude Code but never starts it: no step runs
+# `claude`. The job has a read-only token and no checkout. Started by hand, never on a pull request or a tag. Paths under the
+# runner's home are printed with ~, so the records name no account.
+#
+# Actions are pinned by commit; the tag is in the comment (resolved 2026-11-22).
+name: observe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  observe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: The runner and the tools
+        run: |
+          show() { sed "s#${HOME}#~#g"; }
+          {
+            echo '## Runner'
+            echo "ImageOS=${ImageOS:-} ImageVersion=${ImageVersion:-}"
+            sw_vers
+            uname -m
+            node --version
+            npm --version
+            brew --version | head -n 1
+            python3 --version
+          } 2>&1 | show | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: R12, Claude Code installed by npm
+        continue-on-error: true
+        run: |
+          show() { sed "s#${HOME}#~#g"; }
+          {
+            echo '## R12 npm'
+            npm install -g @anthropic-ai/claude-code > /dev/null 2>&1 || echo 'npm install failed'
+            prefix=$(npm prefix -g)
+            echo "npm prefix -g: ${prefix}"
+            echo '--- launcher'
+            ls -l "${prefix}/bin/claude" || true
+            readlink "${prefix}/bin/claude" || true
+            echo '--- package folder, two levels'
+            find "${prefix}/lib/node_modules/@anthropic-ai" -maxdepth 2 | sort || true
+            echo '--- version in package.json'
+            grep -m 1 '"version"' "${prefix}/lib/node_modules/@anthropic-ai/claude-code/package.json" || true
+            echo '--- bin entry in package.json'
+            grep -A 3 '"bin"' "${prefix}/lib/node_modules/@anthropic-ai/claude-code/package.json" || true
+          } 2>&1 | show | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: R12, Claude Code installed by Homebrew
+        continue-on-error: true
+        run: |
+          show() { sed "s#${HOME}#~#g"; }
+          {
+            echo '## R12 Homebrew cask'
+            brew install --cask claude-code > /dev/null 2>&1 || echo 'brew install failed'
+            prefix=$(brew --prefix)
+            echo "brew prefix: ${prefix}"
+            echo '--- launcher'
+            ls -l "${prefix}/bin/claude" || true
+            readlink "${prefix}/bin/claude" || true
+            echo '--- cask folder, three levels'
+            find "${prefix}/Caskroom/claude-code" -maxdepth 3 | sort || true
+          } 2>&1 | show | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: R25, the npx store
+        continue-on-error: true
+        run: |
+          show() { sed "s#${HOME}#~#g"; }
+          {
+            echo '## R25 npx'
+            npx --yes cowsay@1.6.0 hello > /dev/null
+            echo "npm cache: $(npm config get cache)"
+            find "$(npm config get cache)/_npx" -maxdepth 4 -name package.json -path '*node_modules/cowsay/*' | sort
+            find "$(npm config get cache)/_npx" -maxdepth 2 | sort | head -n 20
+            echo '--- version in package.json'
+            find "$(npm config get cache)/_npx" -maxdepth 4 -name package.json -path '*node_modules/cowsay/*' -exec grep -m 1 '"version"' {} \;
+          } 2>&1 | show | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: R25, the uv store
+        continue-on-error: true
+        run: |
+          show() { sed "s#${HOME}#~#g"; }
+          {
+            echo '## R25 uv'
+            brew install uv > /dev/null 2>&1 || echo 'brew install uv failed'
+            uv --version
+            uvx cowsay==6.1 -t hi > /dev/null
+            echo "uv cache dir: $(uv cache dir)"
+            echo "uv tool dir: $(uv tool dir)"
+            echo '--- cache, three levels'
+            find "$(uv cache dir)" -maxdepth 3 | sort | head -n 40
+            echo '--- dist-info folders'
+            find "$(uv cache dir)" -maxdepth 6 -name '*.dist-info' | sort
+          } 2>&1 | show | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: R25, the pipx store
+        continue-on-error: true
+        run: |
+          show() { sed "s#${HOME}#~#g"; }
+          {
+            echo '## R25 pipx'
+            brew install pipx > /dev/null 2>&1 || echo 'brew install pipx failed'
+            pipx --version
+            pipx run cowsay==6.1 -t hi > /dev/null
+            pipx environment
+            echo '--- shared libs and venvs, three levels'
+            for dir in "$(pipx environment --value PIPX_LOCAL_VENVS)" "$(pipx environment --value PIPX_VENV_CACHEDIR)"; do
+              echo "${dir}"
+              find "${dir}" -maxdepth 3 2>/dev/null | sort | head -n 40
+              find "${dir}" -maxdepth 6 -name '*.dist-info' 2>/dev/null | sort
+            done
+          } 2>&1 | show | tee -a "$GITHUB_STEP_SUMMARY"

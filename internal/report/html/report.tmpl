@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-@@STYLEHASH@@'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMyAyNCI+PHBhdGggZmlsbD0iI2ZmNzg0OSIgZD0iTTAgMjQgNy44MiAwaDUuNTJMNS43NSAyNEg5LjJMMTUuNjQgMy42IDIzIDI0aC01Ljk4bC0yLjA3LTcuMi0yLjMgNy4yWiIvPjwvc3ZnPg==">
+<title>Abri report</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<div class="page">
+<header>
+<h1>Abri report</h1>
+<p class="meta">About Abri and its checks: <a href="https://abriscan.com/" target="_blank" rel="noreferrer noopener">abriscan.com</a></p>
+<dl class="run">
+<dt>Scanned</dt><dd>{{.ScannedAt}}</dd>
+<dt>Abri</dt><dd>{{.Tool}}, rule pack {{.Pack}}</dd>
+<dt>Computer</dt><dd>{{.Platform}}</dd>
+<dt>Agents</dt><dd>{{.Agents}}{{range .AgentNotes}}<span class="note">{{.}}</span>{{end}}</dd>
+</dl>
+<div class="notices">
+<p><strong>Configuration assessment.</strong> {{.Assessment}}</p>
+<p><strong>Sensitive.</strong> {{.Sensitive}}</p>
+</div>
+</header>
+{{if or .Groups .Unknowns}}<fieldset class="levels">
+<legend>Explanation level</legend>
+<input type="radio" name="level" id="level-simple" checked><label for="level-simple">Simple</label>
+<input type="radio" name="level" id="level-technical"><label for="level-technical">Technical</label>
+<input type="radio" name="level" id="level-expert"><label for="level-expert">Expert</label>
+</fieldset>
+{{end}}<nav aria-label="Contents">
+<ul class="contents">
+{{range .Contents}}<li><a href="#{{.ID}}">{{.Title}}</a>{{if .Count}} ({{.Count}}){{end}}</li>
+{{end}}</ul>
+</nav>
+<main id="main" tabindex="-1">
+<section aria-labelledby="summary">
+<h2 id="summary">Summary</h2>
+{{if .Sentence}}<p>{{.Sentence}}</p>
+{{end}}{{if .Counts}}<p>Findings by severity: {{range $i, $c := .Counts}}{{if $i}}, {{end}}{{$c}}{{end}}</p>
+{{end}}{{range .NotAssessed}}<p><strong>Not assessed:</strong> {{.}}</p>
+{{end}}{{if .ShowAssessment}}<p>{{.Assessment}}</p>
+{{end}}</section>
+{{if .FixFirst}}<section aria-labelledby="fix-first">
+<h2 id="fix-first">Fix first</h2>
+<ul class="fix-first">
+{{range .FixFirst}}<li><span class="badge sev-{{.SeverityClass}}">{{.Severity}}</span><a href="#{{.ID}}-title">{{.Title}}</a> <span class="where">{{.Context}}</span></li>
+{{end}}</ul>
+</section>
+{{end}}{{if .Servers}}<section aria-labelledby="servers">
+<h2 id="servers">MCP servers</h2>
+<div class="scroll" role="region" aria-label="MCP servers" tabindex="0">
+<table>
+<caption>Each MCP server with the version its configuration names</caption>
+<thead><tr><th scope="col">Server</th><th scope="col">Agent</th><th scope="col">Active</th><th scope="col">Package</th><th scope="col">Version in configuration</th>{{if $.ShowLatest}}<th scope="col">Latest published</th>{{end}}</tr></thead>
+<tbody>
+{{range .Servers}}<tr><td>{{.Name}}</td><td>{{.Agent}}</td><td>{{.Active}}</td><td>{{.Package}}</td><td>{{.Version}}</td>{{if $.ShowLatest}}<td>{{.Latest}}</td>{{end}}</tr>
+{{end}}</tbody>
+</table>
+</div>
+</section>
+{{end}}{{if .HasChanges}}{{template "changes" .Changes}}{{end}}{{range .Groups}}<section aria-labelledby="{{.ID}}">
+<h2 id="{{.ID}}">{{.Title}}</h2>
+{{range .Findings}}{{template "finding" .}}{{end}}</section>
+{{end}}{{if .Boundaries}}<section aria-labelledby="boundaries">
+<details class="fold">
+<summary><h2 id="boundaries">Boundaries found</h2></summary>
+{{range .Boundaries}}<h3>{{.Where}}</h3>
+{{if .Nothing}}<p>{{.Nothing}}</p>
+{{end}}<ul class="boundaries">
+{{range .Boundaries}}<li>{{.Label}}{{if .Lines}}<ul>
+{{range .Lines}}<li>{{.}}</li>
+{{end}}</ul>{{end}}</li>
+{{end}}</ul>
+{{end}}<p>{{.BoundariesNote}}</p>
+</details>
+</section>
+{{end}}{{if .Unknowns}}<section aria-labelledby="undecided">
+<h2 id="undecided">Could not decide</h2>
+{{range .Unknowns}}{{template "finding" .}}{{end}}</section>
+{{end}}{{if .Failed}}<section aria-labelledby="not-assessed">
+<h2 id="not-assessed">Not assessed</h2>
+{{range .Failed}}<p>{{.}}</p>
+{{end}}</section>
+{{end}}<section aria-labelledby="scope">
+<details class="fold">
+<summary><h2 id="scope">Scope</h2></summary>
+<h3>Configuration homes</h3>
+<ul>
+{{range .Homes}}<li>{{.Status}} {{.Path}}{{if .Note}} ({{.Note}}){{end}}{{if or .Managed .Updates}}
+<ul>
+{{if .Managed}}<li>Managed settings: {{.Managed}}</li>
+{{end}}{{range .Updates}}<li>Updates: {{.}}</li>
+{{end}}</ul>{{end}}</li>
+{{end}}</ul>
+{{if .Projects}}<h3>Projects</h3>
+<ul>
+{{range .Projects}}<li>{{.Path}} (workspace trust: {{.Trust}}){{if .Waiting}}
+<ul>
+{{range .Waiting}}<li>Waiting for trust: {{.}} (does not apply until you trust the folder)</li>
+{{end}}</ul>{{end}}</li>
+{{end}}</ul>
+{{else}}<p>Projects: none named.</p>
+{{end}}</details>
+</section>
+<section aria-labelledby="inventory">
+<details class="fold">
+<summary><h2 id="inventory">Inventory</h2></summary>
+{{if not .Blocks}}{{if not .Versions}}<p>No inventory entries.</p>
+{{end}}{{end}}{{range .Blocks}}<h3>{{.Title}}</h3>
+<pre>{{range .Lines}}{{.}}
+{{end}}</pre>
+{{end}}{{if .Versions}}<h3>Versions</h3>
+<div class="scroll" role="region" aria-label="Versions" tabindex="0">
+<table>
+<caption>Version of every component Abri found, with where the version came from</caption>
+<thead><tr><th scope="col">Component</th><th scope="col">Name</th><th scope="col">Plugin</th><th scope="col">Version</th><th scope="col">Version source</th><th scope="col">State</th><th scope="col">Content identity</th><th scope="col">Why not known</th><th scope="col">Where</th></tr></thead>
+<tbody>
+{{range .Versions}}<tr><td>{{.Component}}</td><td>{{.Name}}</td><td>{{.Plugin}}</td><td>{{.Version}}</td><td>{{.Source}}</td><td>{{.State}}</td><td>{{.Identity}}</td><td>{{.Why}}</td><td>{{.Where}}</td></tr>
+{{end}}</tbody>
+</table>
+</div>
+<p>{{.IdentityLimit}}</p>
+{{end}}</details>
+</section>
+{{if .Unnamed}}<section aria-labelledby="projects">
+<details class="fold">
+<summary><h2 id="projects">{{.Unnamed.Title}}</h2></summary>
+<pre>{{range .Unnamed.Lines}}{{.}}
+{{end}}</pre>
+</details>
+</section>
+{{end}}{{if .Latest}}<section aria-labelledby="latest">
+<h2 id="latest">{{.Latest.Title}}</h2>
+{{range .Latest.Notes}}<p>{{.}}</p>
+{{end}}{{if .Latest.Rows}}<div class="scroll" role="region" aria-label="{{.Latest.Title}}" tabindex="0">
+<table>
+<caption>{{.Latest.Title}}</caption>
+<thead><tr><th scope="col">Registry</th><th scope="col">Package</th><th scope="col">Referenced version</th><th scope="col">Latest published</th><th scope="col">Result</th></tr></thead>
+<tbody>
+{{range .Latest.Rows}}<tr><td>{{.Registry}}</td><td>{{.Name}}</td><td>{{.Pinned}}</td><td>{{.Latest}}</td><td>{{.Result}}</td></tr>
+{{end}}</tbody>
+</table>
+</div>
+{{end}}</section>
+{{end}}{{if .Limitations}}<section aria-labelledby="limitations">
+<details class="fold">
+<summary><h2 id="limitations">Limitations</h2></summary>
+<ul>
+{{range .Limitations}}<li>{{.}}</li>
+{{end}}</ul>
+</details>
+</section>
+{{end}}</main>
+<footer>
+<p>Schema {{.Schema}}; rule pack {{.Pack}}.</p>
+</footer>
+</div>
+</body>
+</html>
+{{define "finding"}}<article class="finding" aria-labelledby="{{.ID}}-title">
+<h3 id="{{.ID}}-title">{{if .Severity}}<span class="badge sev-{{.SeverityClass}}">{{.Severity}}</span>{{end}}{{.Title}}{{if .Count}} <span class="count">({{.Count}})</span>{{end}}</h3>
+<p class="meta">{{.Status}}</p>
+<p class="meta">In: {{.Context}}</p>
+<p class="meta">Rule: {{.Rule}}{{if .Guide.URL}} - {{template "guide" .Guide}}{{end}}</p>
+{{if .Impact}}<h4>What could happen</h4>
+<p>{{.Impact}}</p>
+{{end}}<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>{{.Simple}}</p>{{template "items" .ItemsSimple}}</div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>{{.Technical}}</p>{{template "items" .ItemsDetailed}}</div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>{{.Expert}}</p>{{template "items" .ItemsDetailed}}</div>
+{{if .From}}<h4>From</h4>
+<ul>
+{{range .From}}<li>{{.}}</li>
+{{end}}</ul>
+{{end}}{{if .Limitations}}<h4>Limitations of this rule</h4>
+<ul>
+{{range .Limitations}}<li>{{.}}</li>
+{{end}}</ul>
+{{end}}{{if .Sources}}<h4>Sources</h4>
+<ul>
+{{range .Sources}}<li><a href="{{.URL}}" rel="noreferrer noopener">{{.Section}}</a> (reviewed {{.Reviewed}})</li>
+{{end}}</ul>
+{{end}}</details>
+</article>
+{{end}}{{define "guide"}}<a href="{{.URL}}" target="_blank" rel="noreferrer noopener">{{.Label}}</a>{{end}}{{define "items"}}{{if .}}<ul class="items">
+{{range .}}<li>{{.}}</li>
+{{end}}</ul>{{end}}{{end}}{{define "changes"}}<section aria-labelledby="changes">
+<h2 id="changes">Changes since the last scan</h2>
+<p>{{.Sentence}}</p>
+{{range .Notes}}<p>{{.}}</p>
+{{end}}{{range .Groups}}<h3 id="{{.ID}}">{{.Title}}</h3>
+<div class="scroll" role="region" aria-label="{{.Title}}" tabindex="0">
+<table>
+<caption>{{.Title}}</caption>
+<thead><tr><th scope="col">Change</th><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In</th><th scope="col">Why</th><th scope="col">Details</th></tr></thead>
+<tbody>
+{{range .Rows}}<tr><td>{{.Change}}</td><td>{{.Kind}}</td><td>{{.Name}}</td><td>{{.Where}}</td><td>{{.Reason}}</td><td>{{if or .Attributes .Version .Content .From}}<ul>
+{{range .Attributes}}<li>{{.Name}}: {{.Before}} to {{.After}}</li>
+{{end}}{{if .Version}}<li>{{.Version}}</li>
+{{end}}{{if .Content}}<li>{{.Content}}</li>
+{{end}}{{range .From}}<li>From: {{.}}</li>
+{{end}}</ul>{{end}}</td></tr>
+{{end}}</tbody>
+</table>
+</div>
+{{end}}{{if .NotCompared}}<h3 id="changes-not-compared">Content not compared (this is not a change)</h3>
+<ul>
+{{range .NotCompared}}<li>{{.}}</li>
+{{end}}</ul>
+{{end}}{{range .Findings}}<h3 id="{{.ID}}">{{.Title}}</h3>
+<ul>
+{{range .Lines}}<li>{{.Text}}{{if .Guide.URL}} - {{template "guide" .Guide}}{{end}}</li>
+{{end}}</ul>
+{{end}}{{if .Unchanged}}<p>{{.Unchanged}}</p>
+{{end}}{{if .Limitations}}<h3 id="changes-limitations">Limitations of this comparison</h3>
+<ul>
+{{range .Limitations}}<li>{{.}}</li>
+{{end}}</ul>
+{{end}}{{if .Integrity}}<p>{{.Integrity}}</p>
+{{end}}</section>
+{{end}}{{define "diff"}}<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-@@STYLEHASH@@'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMyAyNCI+PHBhdGggZmlsbD0iI2ZmNzg0OSIgZD0iTTAgMjQgNy44MiAwaDUuNTJMNS43NSAyNEg5LjJMMTUuNjQgMy42IDIzIDI0aC01Ljk4bC0yLjA3LTcuMi0yLjMgNy4yWiIvPjwvc3ZnPg==">
+<title>Abri comparison</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the comparison</a>
+<div class="page">
+<header>
+<h1>Abri comparison of saved scans</h1>
+<p class="meta">About Abri and its checks: <a href="https://abriscan.com/" target="_blank" rel="noreferrer noopener">abriscan.com</a></p>
+<p class="meta">Abri {{.Tool}}, rule pack {{.Pack}}</p>
+<div class="notices">
+<p><strong>Configuration assessment.</strong> {{.Assessment}}</p>
+<p><strong>Sensitive.</strong> {{.Sensitive}}</p>
+</div>
+</header>
+<nav aria-label="Contents">
+<ul>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#changes">Changes since the last scan</a></li>
+</ul>
+</nav>
+<main id="main" tabindex="-1">
+<section aria-labelledby="scope">
+<h2 id="scope">Scope</h2>
+<h3>Configuration homes</h3>
+<ul>
+{{range .Homes}}<li>{{.}}</li>
+{{end}}</ul>
+{{if .Projects}}<h3>Projects</h3>
+<ul>
+{{range .Projects}}<li>{{.}}</li>
+{{end}}</ul>
+{{else}}<p>Projects: none named.</p>
+{{end}}</section>
+{{template "changes" .Changes}}</main>
+<footer>
+<p>Schema {{.Schema}}; rule pack {{.Pack}}.</p>
+</footer>
+</div>
+</body>
+</html>
+{{end}}

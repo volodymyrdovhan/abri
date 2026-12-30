@@ -1,0 +1,210 @@
+# Release workflow (V0.1 phase 7 spec FR-701 to FR-704, NFR-702).
+#
+# A pushed tag v<major>.<minor>.<patch>[-rc.<n>] builds both Mac binaries in the dev image, attests
+# them, creates (or updates) a DRAFT release and rehearses the install from the draft's assets on
+# fresh Apple silicon and Intel runners, following docs/user. Nothing is published here: the
+# maintainer reads the draft and the two rehearsal jobs, then clicks Publish.
+#
+# Actions are pinned by commit; the tag is in the comment (resolved 2026-11-22). Recovery is a
+# re-run of the failed jobs: the draft job reconciles an existing draft and never touches a
+# published release. There is no manual trigger, so no free-text input reaches a job that writes.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # The tag is well formed, on the tip of main, and the pre-publication job passed on that commit.
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.verdict.outputs.version }}
+      stamp: ${{ steps.verdict.outputs.stamp }}
+      prerelease: ${{ steps.verdict.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag, its commit and the tip of main
+        id: verdict
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          main=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq .object.sha)
+          sh scripts/release-check.sh "$TAG" "$commit" "$main" | tee -a "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          [ -f "docs/release-notes/${TAG}.md" ] || { echo "docs/release-notes/${TAG}.md does not exist"; exit 1; }
+      - name: A successful ci run on this commit, with its pre-publication job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          run_id=$(gh run list --workflow ci.yml --commit "$commit" --json databaseId,conclusion,event,headBranch \
+            --jq '[.[] | select(.conclusion == "success" and .headBranch == "main" and .event == "workflow_dispatch")] | .[0].databaseId // empty')
+          [ -n "$run_id" ] || { echo "no successful manual ci run on main for $commit (start ci with expected_commit set to it)"; exit 1; }
+          job=$(gh run view "$run_id" --json jobs --jq '.jobs[] | select(.name == "prepublish") | .conclusion')
+          [ "$job" = success ] || { echo "the prepublish job of ci run $run_id did not succeed (got '$job')"; exit 1; }
+          echo "Qualifying ci run: $run_id" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The image runs as dev (uid 1000); the runner owns the checkout as another uid.
+      - name: Output directories for the dev container
+        run: mkdir -p bin coverage && chmod 0777 bin coverage
+      - name: Build the dev image
+        run: make image
+      - name: Build both binaries, stamped with the version and the commit
+        env:
+          STAMP: ${{ needs.check.outputs.stamp }}
+        run: make cross VERSION="$STAMP"
+      - name: The notices match the binaries
+        run: make notices-verify
+      - name: Stage the release files and their checksums
+        run: |
+          mkdir release
+          cp bin/abri-darwin-arm64 bin/abri-darwin-amd64 schema/*.schema.json LICENSE THIRD_PARTY_NOTICES release/
+          (cd release && sha256sum abri-darwin-amd64 abri-darwin-arm64 *.schema.json LICENSE THIRD_PARTY_NOTICES > SHA256SUMS)
+          (cd release && ls | LC_ALL=C sort) | diff - scripts/release-assets.txt
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            release/abri-darwin-arm64
+            release/abri-darwin-amd64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: release
+          if-no-files-found: error
+          retention-days: 7
+
+  # Create or reconcile the draft: exactly the files of scripts/release-assets.txt, never a published release.
+  draft:
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: release
+      - name: Create or update the draft and compare its assets with the manifest
+        env:
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.check.outputs.version }}
+          PRERELEASE: ${{ needs.check.outputs.prerelease }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          notes="docs/release-notes/${TAG}.md"
+          find_release() {
+            gh api "repos/${REPO}/releases?per_page=100" --paginate \
+              --jq '.[] | select(.tag_name == env.TAG) | [.id, .draft] | @tsv'
+          }
+          found=$(find_release | head -n 1 || true)
+          if [ -z "$found" ]; then
+            flags=()
+            [ "$PRERELEASE" = true ] && flags+=(--prerelease)
+            gh release create "$TAG" --repo "$REPO" --draft --verify-tag --title "Abri ${VERSION}" --notes-file "$notes" "${flags[@]}"
+            found=$(find_release | head -n 1)
+          fi
+          id=${found%%$'\t'*}
+          draft=${found##*$'\t'}
+          [ "$draft" = true ] || { echo "the release for ${TAG} is already published; this workflow never changes a published release"; exit 1; }
+          gh api -X PATCH "repos/${REPO}/releases/${id}" -f name="Abri ${VERSION}" -F body=@"$notes" -F prerelease="$PRERELEASE" -F draft=true > /dev/null
+
+          # Remove assets that are not in the manifest, or that are about to be replaced.
+          gh api "repos/${REPO}/releases/${id}/assets" --paginate --jq '.[] | [.id, .name] | @tsv' > existing.tsv
+          while IFS=$'\t' read -r asset_id name; do
+            if ! grep -qxF "$name" scripts/release-assets.txt || [ -f "release/$name" ]; then
+              gh api -X DELETE "repos/${REPO}/releases/assets/${asset_id}" > /dev/null
+            fi
+          done < existing.tsv
+          upload_url=$(gh api "repos/${REPO}/releases/${id}" --jq .upload_url)
+          upload_url=${upload_url%%\{*}
+          while read -r name; do
+            curl --fail-with-body -sS -X POST -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+              -H "Content-Type: application/octet-stream" --data-binary @"release/${name}" "${upload_url}?name=${name}" > /dev/null
+          done < scripts/release-assets.txt
+
+          # The draft holds exactly the manifest, each file the size (and digest, when given) of the staged one.
+          gh api "repos/${REPO}/releases/${id}/assets" --paginate --jq '.[] | [.id, .name, .size, (.digest // "")] | @tsv' > final.tsv
+          cut -f2 final.tsv | LC_ALL=C sort | diff - scripts/release-assets.txt
+          mkdir draft-assets
+          while IFS=$'\t' read -r asset_id name size digest; do
+            [ "$size" = "$(stat -c %s "release/${name}")" ] || { echo "${name}: the draft's size differs from the staged file"; exit 1; }
+            if [ -n "$digest" ] && [ "$digest" != "sha256:$(sha256sum "release/${name}" | cut -d' ' -f1)" ]; then
+              echo "${name}: the draft's digest differs from the staged file"; exit 1
+            fi
+            gh api -H "Accept: application/octet-stream" "repos/${REPO}/releases/assets/${asset_id}" > "draft-assets/${name}"
+            cmp "draft-assets/${name}" "release/${name}"
+          done < final.tsv
+          {
+            echo "Draft release for ${TAG} (id ${id}) holds $(wc -l < final.tsv) assets, as the manifest says."
+            echo "It stays a draft: read it and the two rehearsal jobs, then publish it by hand."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: draft-assets
+          path: draft-assets
+          if-no-files-found: error
+          retention-days: 7
+
+  # Install from what the draft holds, following docs/user, on a fresh runner of each architecture.
+  rehearse:
+    needs: [check, draft]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: draft-assets
+          path: assets
+      - name: Follow the documentation from download to removal
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/rehearse.py run --assets assets --repo "$GITHUB_REPOSITORY" --expect-version "$VERSION"

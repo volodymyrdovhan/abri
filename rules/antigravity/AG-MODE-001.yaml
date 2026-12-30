@@ -1,0 +1,46 @@
+id: AG-MODE-001
+version: 1
+title: Antigravity is set to decide by itself which commands are safe
+category: execution
+consequence: ai-permissions
+question: Does auto mode decide for you which actions need your approval?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [permission.mode]
+preconditions:
+  - "facts.exists(f, f.kind == 'permission.mode')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'permission.mode' && f.attrs.mode == 'auto' && !(f.attrs.approval in ['strict', 'always-proceed']))
+unknown_when: >-
+  facts.exists(f, f.kind == 'permission.mode' && f.attrs.mode == 'unknown' && !(f.attrs.approval in ['strict', 'always-proceed']))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  In auto mode an automatic check, not a person, decides which commands may leave the sandbox.
+impact: >-
+  A mistaken or tricked Antigravity could edit your project, read files outside it and run commands it judges safe without asking you.
+explain:
+  simple: >-
+    Antigravity is set to run what it judges to be safe without asking you.
+  technical: >-
+    In {context}, agentMode is {mode} with tool permission {approval}.
+  expert: >-
+    agentMode auto edits the workspace, reads outside it, runs commands in the sandbox and evaluates the others by itself. Where it is not available the CLI starts in default mode. An unset mode is unknown.
+limitations:
+  - "Auto mode needs the sandbox and an account that offers it, which no file shows."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/cli/modes
+    section: Available modes
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-auto]
+  negative: [antigravity-strict, antigravity-default-mode]

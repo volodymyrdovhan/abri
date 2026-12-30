@@ -1,0 +1,8 @@
+{
+  "os": "macos",
+  "env": {
+    "CLAUDE_CONFIG_DIR": "{home}/.claude-personal"
+  },
+  "args": [],
+  "claudeCodeVersion": "2.1.292"
+}

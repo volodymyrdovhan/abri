@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "tool@market": true
+  },
+  "env": {
+    "CLAUDE_CODE_PLUGIN_CACHE_DIR": "{home}/.claude/plugins"
+  }
+}

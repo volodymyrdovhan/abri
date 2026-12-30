@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.secret)"
+    ]
+  },
+  "env": {
+    "EXAMPLE": "1"
+  }
+}

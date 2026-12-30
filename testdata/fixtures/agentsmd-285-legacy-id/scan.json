@@ -1,0 +1,9 @@
+{
+  "os": "macos",
+  "env": {},
+  "args": [
+    "--project",
+    "{home}/projects/repo/app"
+  ],
+  "claudeCodeVersion": "2.1.285"
+}

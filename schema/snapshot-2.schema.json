@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:abri:schema:snapshot:2",
+  "title": "Abri snapshot, version 2",
+  "description": "A saved scan and the protected content identities computed beside it (data-model.md, Snapshot). The file is readable by its owner only and is sensitive: it holds content hashes and install commits that no report holds. The scan member is a scan document, urn:abri:schema:scan:2, which a validator needs to know. complete is the last member, so a file cut short does not look finished.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scopeKey", "identityScheme", "credentialNames", "scan", "identities", "complete"],
+  "properties": {
+    "schema": {"const": "urn:abri:schema:snapshot:2"},
+    "scopeKey": {"type": "string", "pattern": "^[0-9a-f]{16}$", "description": "A short hash of the canonical configuration homes and projects the scan assessed; snapshots are compared only within one key."},
+    "identityScheme": {"type": "integer", "minimum": 1, "description": "The version of the canonical encoding the identities were computed under."},
+    "credentialNames": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "The SHA-256 of the sorted credential-name patterns the identities were computed with."},
+    "scan": {"$ref": "urn:abri:schema:scan:2"},
+    "identities": {
+      "description": "The identity of each inventory entry that has one, keyed by the identifier of its fact.",
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/identity"}
+    },
+    "complete": {"const": true}
+  },
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": {"enum": ["observed", "none", "unknown"]},
+        "reason": {"enum": ["frontmatter-not-reducible", "configuration-not-reducible", "member-unknown", "file-not-read"]},
+        "contentHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "installCommit": {"type": "string", "pattern": "^[0-9a-f]{7,64}$"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"state": {"const": "observed"}}},
+          "then": {"required": ["contentHash"], "not": {"required": ["reason"]}}
+        },
+        {
+          "if": {"properties": {"state": {"const": "unknown"}}},
+          "then": {"required": ["reason"], "not": {"anyOf": [{"required": ["contentHash"]}, {"required": ["installCommit"]}]}}
+        },
+        {
+          "if": {"properties": {"state": {"const": "none"}}},
+          "then": {"not": {"anyOf": [{"required": ["reason"]}, {"required": ["contentHash"]}, {"required": ["installCommit"]}]}}
+        }
+      ]
+    }
+  }
+}

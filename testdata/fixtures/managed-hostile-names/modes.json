@@ -1,0 +1,8 @@
+{
+  "write": {
+    "system/ClaudeCode/managed-settings.d/10-esc\u001b[31m.json": "{\"permissions\": {\"defaultMode\": \"plan\"}}",
+    "system/ClaudeCode/managed-settings.d/20-bidi\u202egnp.json": "{\"permissions\": {\"defaultMode\": \"acceptEdits\"}}",
+    "system/ClaudeCode/managed-settings.d/30-line\nbreak.json": "{\"permissions\": {\"defaultMode\": \"dontAsk\"}}",
+    "system/ClaudeCode/managed-settings.d/40-dots..up.json": "{\"permissions\": {\"deny\": [\"WebFetch\"]}}"
+  }
+}

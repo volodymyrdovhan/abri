@@ -1,0 +1,48 @@
+id: AG-FILE-001
+version: 1
+title: Antigravity can read your keys and credentials without asking
+category: reach
+consequence: secrets
+question: Can Antigravity read your SSH keys, cloud credentials or other credential files without asking you?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [resource.sensitive]
+preconditions:
+  - "facts.exists(f, f.kind == 'resource.sensitive')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.reachable == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.reachable == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Private keys and cloud credentials open other systems, and reading them is silent.
+impact: >-
+  If Antigravity were deceived or wrong, it could read your keys or credentials without asking. Anyone who gets them can act as you.
+explain:
+  simple: >-
+    Antigravity can read {categories} on this computer without asking you.
+  technical: >-
+    In {context}, the tool permission, the mode or a rule lets Antigravity read credential locations unasked.
+  expert: >-
+    resource.sensitive reachable is yes in {context}: every command allowed, allowNonWorkspaceAccess, a read_file or write_file rule that covers the location, or a file in the project itself. Only the existence of each file was checked.
+limitations:
+  - "Only the fixed list of credential locations is checked."
+  - "What a tilde or a pattern means in a path rule is not documented, so such a rule is not decided."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/permissions
+    section: Permission rules, presets and precedence
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-always-proceed]
+  negative: [antigravity-strict]

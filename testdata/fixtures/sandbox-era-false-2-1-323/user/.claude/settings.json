@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "defaultMode": "default"
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false
+  }
+}

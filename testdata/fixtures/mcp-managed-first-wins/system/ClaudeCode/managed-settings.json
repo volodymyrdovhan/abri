@@ -1,0 +1,8 @@
+{
+  "managedMcpServers": {
+    "local-admin": {
+      "type": "http",
+      "url": "https://admin.example.invalid/mcp"
+    }
+  }
+}

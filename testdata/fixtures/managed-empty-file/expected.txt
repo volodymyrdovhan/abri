@@ -1,0 +1,27 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: found, but it sets no policy (/system/ClaudeCode/managed-settings.json)
+                updates: ~/.local/bin/claude: updates itself
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 15 of 15 locations checked
+
+No findings.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: found, but it sets no policy (/system/ClaudeCode/managed-settings.json)
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.

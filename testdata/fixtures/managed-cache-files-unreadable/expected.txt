@@ -1,0 +1,39 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: server-managed settings (~/.claude/remote-settings.json); lower sources: /system/ClaudeCode/managed-settings.json
+                updates: ~/.local/bin/claude: not known (a path leads outside what Abri reads)
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 15 of 15 locations checked
+
+MCP servers and hooks
+  MCP server unresolved source: unknown, your account, interactive sessions and claude -p runs
+    From: ~/.claude/remote-settings.json
+
+No confirmed findings; some results could not be decided (below).
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: server-managed settings (~/.claude/remote-settings.json); lower sources: /system/ClaudeCode/managed-settings.json
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  CC-MCP-001 v6, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude/remote-settings.json, mcpServers (decides)
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.

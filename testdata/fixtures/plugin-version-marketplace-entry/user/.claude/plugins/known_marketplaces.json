@@ -1,0 +1,9 @@
+{
+  "market": {
+    "source": {
+      "source": "github",
+      "repo": "owner/market"
+    },
+    "installLocation": "{home}/.claude/plugins/marketplaces/market"
+  }
+}

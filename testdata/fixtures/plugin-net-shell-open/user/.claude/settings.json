@@ -1,0 +1,10 @@
+{
+  "enabledPlugins": {
+    "tool@market": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash"
+    ]
+  }
+}

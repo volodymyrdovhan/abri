@@ -1,0 +1,14 @@
+# Variables whose presence in a settings env block means a claude -p run before 2.1.302 may skip
+# feature-flag fetching and start in auto mode (V0.1-1 spec FR-104 step 3). Names only; values
+# are never read. Source: env-vars, Features that need feature-flag fetching (2026-10-26).
+variables:
+  - DISABLE_GROWTHBOOK
+  - DISABLE_TELEMETRY
+  - DO_NOT_TRACK
+  - CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
+  - CLAUDE_CODE_USE_BEDROCK
+  - CLAUDE_CODE_USE_VERTEX
+  - CLAUDE_CODE_USE_FOUNDRY
+  - CLAUDE_CODE_USE_ANTHROPIC_AWS
+  - CLAUDE_CODE_USE_MANTLE
+  - ANTHROPIC_BASE_URL

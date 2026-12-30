@@ -1,0 +1,18 @@
+{
+  "enabledPlugins": {
+    "tool@market": true
+  },
+  "pluginConfigs": {
+    "tool@market": {
+      "options": {
+        "api_token": "plgOptA3kQ8vZ2mR",
+        "region": "plgOptB4lR9wX3nS"
+      }
+    },
+    "absent@market": {
+      "options": {
+        "api_token": "plgOptC5mS1xY4pT"
+      }
+    }
+  }
+}

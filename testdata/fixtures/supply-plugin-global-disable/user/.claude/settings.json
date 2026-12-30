@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "tool@claude-plugins-official": true
+  },
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  }
+}

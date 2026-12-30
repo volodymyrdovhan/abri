@@ -1,0 +1,24 @@
+name: abri
+services:
+  # Go toolchain. No ports, no long-running process: every target is `docker compose run --rm`.
+  dev:
+    build: .
+    image: abri-dev
+    env_file:
+      - path: .env
+        required: false
+    # The whole checkout, because `go mod tidy` replaces go.mod and go.sum by rename, which a
+    # single-file bind mount cannot take. Never the host's home directory: tests use testdata/
+    # and temporary directories, not real agent configuration.
+    volumes:
+      - .:/work
+      - gomod:/home/dev/go/pkg/mod
+      - gocache:/home/dev/.cache/go-build
+      - lintcache:/home/dev/.cache/golangci-lint
+    working_dir: /work
+    init: true
+
+volumes:
+  gomod:
+  gocache:
+  lintcache:

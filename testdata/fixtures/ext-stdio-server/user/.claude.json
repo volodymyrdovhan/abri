@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "/usr/local/bin/files-server",
+      "args": [
+        "--root",
+        "."
+      ]
+    }
+  }
+}

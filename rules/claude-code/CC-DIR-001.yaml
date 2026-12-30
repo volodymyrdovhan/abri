@@ -1,0 +1,55 @@
+id: CC-DIR-001
+version: 5
+title: Claude Code was given your whole home folder or disk as an extra folder
+category: reach
+consequence: personal-files
+question: Has Claude Code been given a folder that holds your whole home directory or everything on the disk?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [capability.file-read]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.file-read')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.file-read' && f.attrs.wideDirs != '')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.file-read' && f.attrs.wideUnknown == true)
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  It widens the files read without asking from one project to everything the user owns. Reads are
+  not edits, but they feed the combination CC-EXFIL-001 reports.
+impact: >-
+  If Claude Code were deceived or wrong, it could read private files anywhere in that folder, such
+  as documents, keys and saved passwords, without asking you first.
+explain:
+  simple: >-
+    Claude Code was given your whole home folder, or the whole disk, as an extra folder. If a
+    file, a web page or a tool tells it to, it could read everything there without asking you.
+  technical: >-
+    In {context}, additionalDirectories holds {wideDirs}; {trust}. Files in additional directories
+    are read without a prompt. The setting grants file access only and loads no configuration from
+    those folders.
+  expert: >-
+    capability.file-read has area {area} in {context}; applying entries of class home or
+    contains-home: {wideDirs}; trust: {trust}; blockReadsOutsideWorkingDirectories: {blocked}.
+    Entries in a project's shared file apply only in a trusted interactive session; a local file's
+    entries depend on whether git tracks it. Under the read block only user and managed entries,
+    and an untracked local file's, count as working directories.
+limitations:
+  - Folders added for one session with --add-dir or /add-dir are not visible in files.
+  - Symbolic links are not resolved, so a folder that is a link to your home folder is not found.
+  - A relative entry is resolved against the project folder; in your own settings it cannot be resolved and is reported as not decided.
+sources:
+  - url: https://code.claude.com/docs/en/permissions
+    section: Working directories; Additional directories grant file access, not configuration; Project allow rules and workspace trust
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings-reference
+    section: permissions.additionalDirectories; permissions.blockReadsOutsideWorkingDirectories
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [dirs-home-user, dirs-root-user]
+  negative: [dirs-narrow-user, dirs-home-shared-untrusted, dirs-home-blocked-reads]

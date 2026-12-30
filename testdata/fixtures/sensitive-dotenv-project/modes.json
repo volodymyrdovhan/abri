@@ -1,0 +1,9 @@
+{
+  "mkdir": [
+    "user/projects/app"
+  ],
+  "write": {
+    "user/projects/app/.env": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/projects/app/.env.local": "stand-in for a credential file (test fixture, not a real credential)"
+  }
+}

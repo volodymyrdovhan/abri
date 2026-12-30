@@ -1,0 +1,48 @@
+id: CX-EXEC-002
+version: 1
+title: Codex runs commands in its sandbox without asking
+category: execution
+consequence: ai-permissions
+question: Will Codex run commands inside its sandbox without asking you?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [capability.shell]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.shell')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.shell' && f.attrs.unprompted == 'sandboxed')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.shell' && f.attrs.unprompted == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  The sandbox limits writing and the network, but a command can still read any file and, in workspace mode, change the project.
+impact: >-
+  A mistaken or tricked Codex could read your files, and change the project where the sandbox allows it, without asking you.
+explain:
+  simple: >-
+    Codex runs commands on this computer without asking, held inside its own sandbox.
+  technical: >-
+    In {context}, the sandbox mode is {sandboxMode} and the approval policy is {approval}: commands run unasked inside the sandbox.
+  expert: >-
+    capability.shell unprompted is sandboxed in {context}; read-only and workspace-write both allow reading the whole disk.
+limitations:
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/exec_policy.rs
+    section: Approval requirement for allowed and unmatched commands
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/protocol/src/permissions.rs
+    section: Built-in read-only and workspace permissions
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/config/mod.rs
+    section: Defaults by project trust
+    reviewed: "2026-12-22"
+fixtures:
+  positive: [codex-read-only]
+  negative: [codex-full-access]

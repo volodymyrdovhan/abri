@@ -1,0 +1,52 @@
+id: CC-SUPPLY-002
+version: 4
+title: An enabled plugin can update itself
+category: supply-chain
+consequence: ai-permissions
+question: Is an enabled plugin's marketplace set to update automatically?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [extension.plugin-update]
+subject_kind: extension.plugin-update
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.plugin-update')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'extension.plugin-update' && f.attrs.result == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'extension.plugin-update' && f.attrs.result == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: Code from a marketplace can change between sessions without you reviewing it.
+impact: >-
+  A plugin could receive new code from its marketplace, including new hooks and servers, without
+  you reviewing it first.
+item:
+  label: >-
+    {plugin} from {marketplace}
+  detail: >-
+    decided by {basis}
+explain:
+  simple: >-
+    Plugins that update themselves can change what they do without you looking at the new version.
+  technical: >-
+    In {context}, the marketplace setting, or its default for this origin, turns automatic updates
+    on for enabled plugins. Each item shows what decided it.
+  expert: >-
+    The recorded marketplace setting, or its documented default for this origin, is on and the
+    plugin is enabled. This is configured potential, not an observed or future update.
+limitations:
+  - The configuration shows what may update, not that an update was or will be fetched.
+  - Update variables set in a project's settings or the shell are not read.
+  - A settings override of the marketplace record, an update variable, a command, headers helper or seed marketplace, and an unknown client version are reported as unknown, because their effect is not established for the verified versions.
+sources:
+  - url: https://code.claude.com/docs/en/plugins/loading#when-auto-update-runs
+    section: When auto-update runs
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/plugins/loading#which-marketplaces-and-plugins-auto-update
+    section: Which marketplaces and plugins auto-update
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [supply-plugin-auto, supply-plugin-project-env-limitation]
+  negative: [supply-plugin-off, plugin-disabled]

@@ -1,0 +1,9 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/app/CLAUDE.md": "row 0 \u202e\nrow 1 \u202e\nrow 2 \u202e\nrow 3 \u202e\nrow 4 \u202e\nrow 5 \u202e\nrow 6 \u202e\nrow 7 \u202e\nrow 8 \u202e\nrow 9 \u202e\nrow 10 \u202e\nrow 11 \u202e\nrow 12 \u202e\nrow 13 \u202e\nrow 14 \u202e\nrow 15 \u202e\nrow 16 \u202e\nrow 17 \u202e\nrow 18 \u202e\nrow 19 \u202e\nrow 20 \u202e\nrow 21 \u202e\nrow 22 \u202e\nrow 23 \u202e\nrow 24 \u202e\n"
+  }
+}

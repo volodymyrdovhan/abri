@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "managed-server": {
+      "command": "npx",
+      "args": [
+        "--token",
+        "mgdN4cQ9yS2kDzZ"
+      ],
+      "env": {
+        "API_TOKEN": "mgdP5dR1zT3mEaA"
+      }
+    }
+  }
+}

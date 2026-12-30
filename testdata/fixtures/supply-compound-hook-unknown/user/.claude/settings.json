@@ -1,0 +1,1 @@
+{"hooks":{"PreToolUse":[{"matcher":"Bash","hooks":[{"type":"command","command":"npx safe@1.2.3 && npx unsafe@latest"}]}]}}

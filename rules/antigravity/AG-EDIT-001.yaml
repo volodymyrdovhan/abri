@@ -1,0 +1,47 @@
+id: AG-EDIT-001
+version: 1
+title: Antigravity changes files without asking
+category: execution
+consequence: personal-files
+question: Will Antigravity change files without asking you first?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [capability.file-edit]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.file-edit')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.file-edit' && f.attrs.result == 'allowed')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.file-edit' && f.attrs.result == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  In a project, version control can undo most edits. An allow rule can open folders outside it, where nothing does.
+impact: >-
+  Antigravity could change or overwrite files without asking you, by mistake or because a web page or file told it to.
+explain:
+  simple: >-
+    Antigravity can change files without asking you first.
+  technical: >-
+    In {context}, edits run without a prompt in your project, in the folders an allow rule names, or everywhere.
+  expert: >-
+    capability.file-edit result is allowed in {context}: agentMode accept-edits, commands in the sandbox, a write_file allow rule, or every command allowed. The area is project, named-paths or anywhere.
+limitations:
+  - "What toolPermission always-proceed means for edits is not documented. It is not decided, unless a rule or an allowed command settles it."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/permissions
+    section: Permission rules, presets and precedence
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-rules, antigravity-sandboxed]
+  negative: [antigravity-default-mode, antigravity-strict]

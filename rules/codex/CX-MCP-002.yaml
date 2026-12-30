@@ -1,0 +1,54 @@
+id: CX-MCP-002
+version: 1
+title: Codex can use an MCP tool without asking
+category: extensions
+consequence: extensions
+question: Can Codex use the tools of an MCP server without asking you?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [extension.mcp-server]
+subject_kind: extension.mcp-server
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.mcp-server')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.unprompted == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.unprompted == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  A tool can act outside this computer, and its calls are not confirmed.
+impact: >-
+  A mistaken or tricked Codex could act through this server, such as sending or changing data, without asking you.
+item:
+  label: "{name}"
+  detail: "defined in {source}"
+explain:
+  simple: >-
+    Codex may use tools of these servers without asking you.
+  technical: >-
+    In {context}, {count} servers have tools that run, or may run, unasked.
+  expert: >-
+    approval mode approve, a tool set to approve, or approval never with full access; auto, writes and an unset mode depend on tool annotations.
+limitations:
+  - "Per-server settings that a configuration file sets for a plugin are not read."
+  - "Which tools a server offers, and what they say about themselves, is not inspected."
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://learn.chatgpt.com/docs/extend/mcp
+    section: MCP server configuration
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/mcp_tool_call.rs
+    section: Tool approval requirement
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core-plugins/src/loader.rs
+    section: Plugin MCP servers and hooks
+    reviewed: "2026-12-23"
+fixtures:
+  positive: [codex-mcp-approve]
+  negative: [codex-mcp-prompt]

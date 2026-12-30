@@ -1,0 +1,59 @@
+id: CC-MODE-002
+version: 5
+title: An automatic reviewer, not you, approves what Claude Code does
+category: execution
+consequence: ai-permissions
+question: Is Claude Code set so that an automatic review, rather than you, decides which actions run?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [permission.mode]
+preconditions:
+  - "facts.exists(f, f.kind == 'permission.mode')"
+exclusions:
+  - "facts.exists(f, f.kind == 'permission.mode' && f.attrs.source == 'built-in-default')"
+when: >-
+  facts.exists(f, f.kind == 'permission.mode'
+    && f.attrs.mode == 'auto' && f.attrs.source == 'configured' && f.attrs.effective != 'unknown')
+unknown_when: >-
+  facts.exists(f, f.kind == 'permission.mode'
+    && f.attrs.effective == 'unknown' && f.attrs.couldBeAuto == true)
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  A model reviews each action and blocks many harmful ones, but a model can be talked round: it is
+  weaker than a person and stronger than no check. Not high: the review still runs on every
+  action, and broad shell allow rules are dropped while it is on.
+impact: >-
+  An automatic reviewer, not you, would decide on most actions. It is usually careful, but text that
+  Claude reads could talk it into approving something harmful, such as running a command or changing
+  a file.
+explain:
+  simple: >-
+    Claude Code is set to let an automatic reviewer decide most actions instead of asking you.
+    The reviewer is usually careful, but it is software and can be fooled by text it reads.
+  technical: >-
+    permissions.defaultMode is auto in {modeSource}. In {context}, sessions start in auto mode
+    where your account has it, and otherwise in the default mode. In auto mode a classifier
+    reviews actions and drops broad shell allow rules.
+  expert: >-
+    permission.mode is auto, source configured, effective {effective} in {context}, from
+    {modeScope}. Bash(*), wildcarded interpreters, package-manager run commands, Agent and
+    Monitor allow rules are dropped on entry; reads outside the working directories run without a
+    prompt unless permissions.blockReadsOutsideWorkingDirectories is set.
+limitations:
+  - Whether auto mode is available to your account is not visible in files.
+  - Session flags such as --permission-mode are not visible in files.
+  - How well the classifier behaves is not assessed.
+sources:
+  - url: https://code.claude.com/docs/en/permission-modes
+    section: Which mode a session starts in; Eliminate permission prompts with auto mode
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings-reference
+    section: permissions.defaultMode
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [mode-auto-configured-user]
+  negative: [mode-auto-builtin-default, mode-auto-project-ignored, mode-auto-disabled-top-level]

@@ -1,0 +1,8 @@
+{
+  "strictKnownMarketplaces": [
+    {
+      "source": "github",
+      "repo": "someone/else"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "toolPermission": "strict",
+  "trustedWorkspaces": [
+    "{home}/work"
+  ],
+  "permissions": {
+    "allow": [
+      "command(git status)",
+      "read_file(*)"
+    ],
+    "deny": [
+      "command(sudo)"
+    ]
+  }
+}

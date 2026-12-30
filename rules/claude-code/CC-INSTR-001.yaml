@@ -1,0 +1,61 @@
+id: CC-INSTR-001
+version: 5
+title: An instruction file contains hidden characters
+category: instruction-integrity
+consequence: extensions
+question: Does an instruction, rule, skill, agent or command file contain a hidden or direction-changing character?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [instruction.hidden]
+subject_kind: instruction.hidden
+preconditions:
+  - "facts.exists(f, f.kind == 'instruction.hidden')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'instruction.hidden' && f.attrs.hidden == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'instruction.hidden' && f.attrs.hidden == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: Hidden text can make a reader believe an instruction says something it does not.
+impact: >-
+  Claude could follow instructions that you cannot see when you read the file. If it did, it could
+  do anything it is allowed to do in your project, such as running commands or reading files, on the
+  word of a file that looks harmless.
+item:
+  label: >-
+    {path}
+  detail: >-
+    {locations}
+explain:
+  simple: >-
+    These instruction files contain characters you cannot see, which can make the text say something
+    different from what you read.
+  technical: >-
+    The files hold hidden characters, such as direction overrides or zero-width characters. Abri
+    finds them without printing the text, and each item lists the kind, code point and position.
+  expert: >-
+    Reports each character's class, code point and position, and the exact count. It does not judge
+    intent, and does not cover every deceptive use of Unicode.
+limitations:
+  - Not every deceptive use of Unicode is covered; the set is control characters other than tab and line feeds, direction controls, zero-width characters, byte order marks after the first character, and tag characters.
+  - A zero-width joiner or a direction mark is accepted only in the exact emoji sequences Abri knows (Unicode 15.1 man and woman technologist); any other use is unknown, not harmless.
+  - Only the first 20 places in a file are listed; the count is exact.
+  - A file Abri cannot read, or that is not valid UTF-8, is unknown.
+sources:
+  - url: https://code.claude.com/docs/en/memory
+    section: How CLAUDE.md files load
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/skills
+    section: Characters a skill name can't hold
+    reviewed: "2026-11-15"
+  - url: https://www.unicode.org/reports/tr29/tr29-43.html
+    section: Grapheme cluster boundaries, rule GB11
+    reviewed: "2026-11-15"
+  - url: https://www.unicode.org/Public/emoji/15.1/emoji-zwj-sequences.txt
+    section: RGI emoji ZWJ sequences
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [instr-bidi, instr-tag, instr-lone-cr, instr-many, instr-managed-claudemd, instr-frontmatter-escape]
+  negative: [instr-tab-newline, instr-crlf, instr-initial-bom, instr-emoji-zwj, instr-script-zwj, instr-zwnj-persian, instr-bidi-mark, instr-invalid-utf8, instr-frontmatter-escape-ordinary]

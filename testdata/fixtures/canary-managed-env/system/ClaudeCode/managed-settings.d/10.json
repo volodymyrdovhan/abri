@@ -1,0 +1,10 @@
+{
+  "env": {
+    "GITHUB_TOKEN": "eD4zF7nG1aXt"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(curl --token=rM8uQ2bV6wKh *)"
+    ]
+  }
+}

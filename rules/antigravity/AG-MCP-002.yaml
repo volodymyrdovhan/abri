@@ -1,0 +1,51 @@
+id: AG-MCP-002
+version: 1
+title: Antigravity can use an MCP tool without asking
+category: extensions
+consequence: extensions
+question: Can Antigravity use the tools of an MCP server without asking you?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [extension.mcp-server]
+subject_kind: extension.mcp-server
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.mcp-server')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.unprompted == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.unprompted == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  A tool can act outside this computer, and its calls are not confirmed.
+impact: >-
+  A mistaken or tricked Antigravity could act through this server, such as sending or changing data, without asking you.
+item:
+  label: "{name}"
+  detail: "defined in {source}"
+explain:
+  simple: >-
+    Antigravity may use tools of these servers without asking you.
+  technical: >-
+    In {context}, {count} servers have tools that run, or may run, unasked.
+  expert: >-
+    toolPermission always-proceed, or an allow rule mcp(...) for the server or one of its tools, with no ask or deny rule for the whole server.
+limitations:
+  - "Which tools a server offers is not inspected."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/mcp
+    section: MCP server configuration
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/permissions
+    section: Permission rules, presets and precedence
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-extensions]
+  negative: [antigravity-extensions-off]

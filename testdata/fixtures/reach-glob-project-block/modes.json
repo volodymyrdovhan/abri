@@ -1,0 +1,8 @@
+{
+  "mkdir": [
+    "user/projects/app[1]"
+  ],
+  "write": {
+    "user/.ssh/id_ed25519": "stand-in for a credential file (test fixture, not a real credential)"
+  }
+}

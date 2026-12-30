@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "remote": {
+      "type": "http",
+      "url": "http://203.0.113.9/mcp"
+    }
+  }
+}

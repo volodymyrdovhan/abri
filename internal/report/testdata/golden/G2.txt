@@ -1,0 +1,17 @@
+Abri test, rule pack 0.7.0, scanned 2026-11-02 12:00:00 UTC
+macOS 26.0; Claude Code version 2.1.300, inside the range Abri has checked
+
+Configuration homes
+  assessed      ~/.claude
+Projects: none named
+
+What the AI may do without asking
+  HIGH (evidence: configured)  Claude Code may run commands without asking
+    In: your account, interactive sessions
+    Rule: CC-EXEC-001 v3
+    Guide: https://abriscan.com/checks/cc-exec-001/
+    From: ~/.claude/settings.json, permissions.allow (decides)
+    Claude Code can run commands on your computer without asking you first.
+
+Limitations
+  - Abri reads files; it does not watch what Claude Code does.

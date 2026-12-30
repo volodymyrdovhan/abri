@@ -1,0 +1,8 @@
+{
+  "os": "macos",
+  "env": {
+    "PATH": "{home}/.local/bin:{home}/wrap/launchers"
+  },
+  "args": [],
+  "claudeCodeVersion": "2.1.292"
+}

@@ -1,0 +1,6 @@
+{
+  "symlink": {
+    "user/a/bin/claude": "../../.local/share/claude/versions/2.1.292",
+    "user/b/bin/claude": "../../.local/share/claude/versions/2.1.280"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "enabledPlugins": {
+    "tool@market": true
+  },
+  "pluginConfigs": {
+    "tool@market": {
+      "options": {
+        "region": "literal-secret-value"
+      }
+    }
+  }
+}

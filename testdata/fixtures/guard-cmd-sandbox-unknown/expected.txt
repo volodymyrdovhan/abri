@@ -1,0 +1,91 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: none found
+                updates: ~/.local/bin/claude: updates itself
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 15 of 15 locations checked
+
+Projects Claude Code has used that were not named (not assessed, not read)
+  could not be listed: Claude Code's state file was not found
+
+MCP servers and hooks
+  MCP server unresolved source: unknown, your account, interactive sessions and claude -p runs
+    From: ~/.claude.json
+
+What the AI may do without asking
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+  INFO (evidence: unknown)  Some projects or configuration homes were not assessed
+    In: configuration home ~/.claude
+    Rule: CC-SCOPE-001 v2
+    Guide: https://abriscan.com/checks/cc-scope-001/
+    From: ~/.claude.json, the whole file
+    Claude Code has been used in other folders, or has another configuration home, that this scan did not look at. Name them with --project or --config-dir to include them.
+    What could happen: No direct risk. It means this report does not cover every place Claude Code is used, so something may be missing from it.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    Whether the sandbox is on could not be decided (not decided)
+      a configuration file or field is malformed.
+      From: ~/.claude/settings.json, sandbox.enabled
+    Managed policy: none found
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  CC-EXEC-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-exec-001/
+    From: ~/.claude/settings.json, sandbox.enabled
+          ~/.claude/settings.json, permissions.defaultMode (decides)
+  CC-MCP-001 v6, your account, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  CC-EXEC-002 v4, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-exec-002/
+    From: ~/.claude/settings.json, sandbox.enabled
+          ~/.claude/settings.json, permissions.defaultMode (decides)
+  CC-NET-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-net-001/
+    From: ~/.claude/settings.json, sandbox.enabled
+          ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - Claude.ai connector use could not be decided from the selected state file.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Hooks and mods that block commands are not assessed in this version.
+  - A project's own sandbox settings are assumed to apply without workspace trust; the documentation does not say.
+  - Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+  - If the sandbox cannot start, Claude Code runs commands unsandboxed unless failIfUnavailable is set; Abri cannot see that.
+  - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.
+  - Only the projects recorded in the state file are known; Claude Code may have been used in others.
+  - A path from the state file is shown as written; Abri does not check that it exists.
+  - Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.
+  - claude.ai connectors are not visible in files.
+  - Traffic that is not HTTP or HTTPS through the sandbox proxy is not assessed.
+  - When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox's listed hosts is not reported here, because it cannot reach every address either way.

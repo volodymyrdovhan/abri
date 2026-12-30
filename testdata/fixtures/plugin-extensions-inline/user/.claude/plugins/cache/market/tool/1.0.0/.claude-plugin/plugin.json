@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo inline"
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "inline": {
+      "type": "http",
+      "url": "https://mcp.example.test/mcp"
+    }
+  }
+}

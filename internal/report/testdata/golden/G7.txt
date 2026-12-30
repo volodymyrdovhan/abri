@@ -1,0 +1,12 @@
+Abri test, rule pack 0.7.0, scanned 2026-11-02 12:00:00 UTC
+macOS 26.0; Claude Code version 2.1.300, inside the range Abri has checked
+
+Configuration homes
+  assessed      ~/.claude
+Projects: none named
+
+No confirmed findings; some results could not be decided (below).
+
+Could not decide
+  CC-MODE-001 v2, your account, interactive sessions: a managed configuration profile is present, and Abri does not read it
+    About this check: https://abriscan.com/checks/cc-mode-001/

@@ -1,0 +1,8 @@
+{
+  "os": "macos",
+  "env": {
+    "PATH": "{home}/hostile/bin"
+  },
+  "args": [],
+  "claudeCodeVersion": ""
+}

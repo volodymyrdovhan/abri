@@ -1,0 +1,78 @@
+id: CC-GUARD-002
+version: 2
+title: Commands run outside a sandbox, with only a prompt or an automatic review to stop them
+category: execution
+consequence: ai-permissions
+question: If Claude Code were deceived or wrong, would only a prompt or an automatic review stand between it and a command that runs with your full access?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [guardrail.state, permission.mode]
+evidence_at_most: inferred
+preconditions:
+  - "facts.exists(f, f.kind == 'guardrail.state')"
+  - "facts.exists(f, f.kind == 'permission.mode' && f.attrs.agentPresent == true)"
+exclusions:
+  - "(facts.exists(f, f.kind == 'capability.shell' && f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed != 'unknown')) && !(facts.exists(f, f.kind == 'capability.shell' && f.attrs.sandboxed == 'yes'))"
+  - "(facts.exists(f, f.kind == 'capability.shell' && ((f.attrs.result == 'unknown' && f.attrs.couldBeAny == true) || (f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed == 'unknown')))) && !(facts.exists(f, f.kind == 'capability.shell' && f.attrs.sandboxed == 'yes'))"
+  - "(facts.exists(f, f.kind == 'capability.shell' && f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed == 'yes'))"
+  - "(facts.exists(f, f.kind == 'capability.shell' && ((f.attrs.result == 'unknown' && f.attrs.couldBeAny == true && f.attrs.sandboxed != 'no') || (f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed == 'unknown'))))"
+  - "(facts.exists(f, f.kind == 'permission.mode' && f.attrs.mode == 'auto' && f.attrs.source == 'configured' && f.attrs.effective != 'unknown')) && !(facts.exists(f, f.kind == 'permission.mode' && f.attrs.source == 'built-in-default'))"
+  - "(facts.exists(f, f.kind == 'permission.mode' && f.attrs.effective == 'unknown' && f.attrs.couldBeAuto == true)) && !(facts.exists(f, f.kind == 'permission.mode' && f.attrs.source == 'built-in-default'))"
+when: >-
+  facts.exists(f, f.kind == 'guardrail.state' && f.attrs.residualGuard in ['prompt', 'reviewer', 'prompt-or-reviewer'])
+    && facts.exists(f, f.kind == 'capability.shell' && f.attrs.sandboxed in ['no', 'partial'])
+unknown_when: >-
+  (facts.exists(f, f.kind == 'guardrail.state' && f.attrs.residualGuard in ['prompt', 'reviewer', 'prompt-or-reviewer', 'unknown'])
+    && facts.exists(f, f.kind == 'capability.shell' && f.attrs.sandboxed == 'unknown'))
+    || (facts.exists(f, f.kind == 'guardrail.state' && f.attrs.residualGuard == 'unknown')
+      && facts.exists(f, f.kind == 'capability.shell' && f.attrs.sandboxed in ['no', 'partial']))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  An approved command runs with your full access: it can read, change or delete any file you can
+  reach and use the network. A prompt or an automatic review is still a real check, so this is less
+  than CC-EXEC-001, which reports commands that run with no check. This rule covers the commands
+  that no allow rule grants and that no sandbox confines; CC-MODE-002 reports a configured auto
+  mode and CC-EXEC-002 a broad allow rule inside the sandbox.
+impact: >-
+  If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and
+  one answer to a prompt, or one automatic approval, would run it with your full access: it could
+  read or delete your files or send them to the internet.
+explain:
+  simple: >-
+    No sandbox confines the commands Claude Code runs here. Before one runs, it needs {approver},
+    and nothing else stands in the way. {grantedText} If a file, a web page or a tool tells Claude
+    Code to run something harmful, one approval could be enough.
+  technical: >-
+    In {context}, {sandboxText}, and the commands that no allow rule grants need {approver}. Once
+    approved, a command runs with your full access: it can read, change or delete your files and use
+    the network. {grantedText}
+  expert: >-
+    The commands that no allow rule grants have the results {residual} in {context}, with the
+    sandbox {sandboxState}: the mode {mode} ({modeSource}) leaves them to a prompt in an interactive
+    session or, where auto mode is available, to the automatic reviewer. Not reported here: a bare
+    Bash allow rule or bypassPermissions (CC-EXEC-001), a configured auto mode (CC-MODE-002) and a
+    broad allow rule inside the sandbox (CC-EXEC-002). Inferred: the session mode and flags are not
+    in a file.
+limitations:
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - Whether auto mode is available to your account is not in any file; where it matters, the finding says so.
+  - Bash allow rules match command text, so a rule such as Bash(git status) leaves every other command to a prompt but does not stop the same program running in another form.
+  - Hooks and mods that block a read or a command are not assessed in this version.
+sources:
+  - url: https://code.claude.com/docs/en/permissions
+    section: Manage permissions; What a Bash rule doesn't match
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permission-modes
+    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sandboxing
+    section: Auto-allow mode; The unsandboxed retry escape hatch
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [guard-cmd-default-mode, guard-cmd-narrow-allow, guard-built-in-ssh]
+  negative: [us1-exec-any-user, sandbox-strict-no-retry, guard-cmd-dontask, guard-cmd-mode-auto-configured]

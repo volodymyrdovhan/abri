@@ -1,0 +1,8 @@
+{
+  "market": {
+    "source": {
+      "source": "github",
+      "repo": "owner/market"
+    }
+  }
+}

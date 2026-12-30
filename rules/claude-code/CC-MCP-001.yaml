@@ -1,0 +1,56 @@
+id: CC-MCP-001
+version: 6
+title: A remote MCP endpoint uses plain HTTP
+category: transport
+consequence: ai-permissions
+question: Is an applicable MCP connection configured without transport encryption?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [extension.mcp-server]
+subject_kind: extension.mcp-server
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.mcp-server')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.plainHTTP == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.plainHTTP == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: Content or credentials can cross an unencrypted connection.
+impact: >-
+  Anyone on the network path could read or change what Claude and the server exchange, including
+  data and any credentials sent with it.
+item:
+  label: >-
+    {name}
+  detail: >-
+    plain HTTP to {host}; defined in {source}
+explain:
+  simple: >-
+    These MCP servers are reached over plain HTTP, which is not encrypted.
+  technical: >-
+    In {context}, an MCP server uses an HTTP address, not HTTPS, to a host other than your own
+    computer. Only the host is shown.
+  expert: >-
+    The configured transport is HTTP or SSE with a non-loopback HTTP endpoint.
+limitations:
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+sources:
+  - url: https://code.claude.com/docs/en/mcp
+    section: Installing MCP servers (Options 1 to 4)
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/plugins/components
+    section: MCP servers
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent
+    section: Scope MCP servers to a subagent
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
+    section: What runs before you trust a folder
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [mcp-http-plain, plugin-mcp-http, fm-agent-server-http-plain, fm-project-agent-server-trusted]
+  negative: [mcp-https, mcp-disabled-http, mcp-http-loopback, plugin-mcp-https, fm-agent-server-https, fm-project-agent-untrusted, fm-plugin-agent-ignored]

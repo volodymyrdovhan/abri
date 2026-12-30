@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "additionalDirectories": [
+      "../../../etc",
+      "~/\u001b[2J",
+      "\u202efolder"
+    ]
+  },
+  "sandbox": {
+    "excludedCommands": [
+      "\u001b[31mred\u001b[0m *",
+      "\u202egnp.*"
+    ],
+    "network": {
+      "allowedDomains": [
+        "\u001b[31mred.example",
+        "\u202eevil.example",
+        "../../etc"
+      ]
+    },
+    "filesystem": {
+      "denyRead": [
+        "~/\u001b]0;title\u0007",
+        "../../..",
+        "\u202e~/x"
+      ]
+    }
+  }
+}

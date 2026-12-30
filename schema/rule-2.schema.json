@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:abri:schema:rule:2",
+  "title": "Abri rule, version 2",
+  "description": "One rule of the rule pack. Mirrors the FR-028 checks that internal/rules runs at load; used by tests, not at run time.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "title", "category", "consequence", "question", "applies", "requires", "preconditions", "exclusions", "when", "unknown_when", "on_missing", "on_conflict", "severity", "severity_rationale", "impact", "explain", "limitations", "sources", "fixtures"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]+-[A-Z]+-[0-9]{3}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"$ref": "#/$defs/text"},
+    "category": {"$ref": "#/$defs/text"},
+    "consequence": {"enum": ["personal-files", "secrets", "ai-permissions", "internet", "extensions"]},
+    "question": {"$ref": "#/$defs/text"},
+    "applies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client", "versions", "platforms"],
+      "properties": {
+        "client": {"$ref": "#/$defs/text"},
+        "versions": {"type": "string", "pattern": "^(?:(?:>=|<=)[0-9]+(?:\\.[0-9]+)*)(?: (?:>=|<=)[0-9]+(?:\\.[0-9]+)*)*$"},
+        "platforms": {"type": "array", "minItems": 1, "items": {"enum": ["macos", "linux", "windows"]}}
+      }
+    },
+    "requires": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "subject_kind": {"$ref": "#/$defs/text", "description": "Optional fact kind evaluated separately for each subject in a context; it must be the only required fact kind."},
+    "context_kinds": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "Further fact kinds of the same context that every evaluation of a rule with subject_kind can see and cites."},
+    "evidence_at_most": {"enum": ["inferred"], "description": "Caps the evidence of a finding at inferred."},
+    "preconditions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "exclusions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "when": {"$ref": "#/$defs/text"},
+    "unknown_when": {"$ref": "#/$defs/text"},
+    "on_missing": {"const": "unknown"},
+    "on_conflict": {"const": "report-all-sources"},
+    "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+    "severity_rationale": {"$ref": "#/$defs/text"},
+    "impact": {"$ref": "#/$defs/text", "description": "What could happen to the person if the configuration is misused or deceived, in plain words (spec FR-618)."},
+    "item": {
+      "description": "The per-fact wording of a grouped finding; required with subject_kind and refused without it (spec FR-616).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "detail"],
+      "properties": {"label": {"$ref": "#/$defs/text"}, "detail": {"$ref": "#/$defs/text"}}
+    },
+    "explain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["simple", "technical", "expert"],
+      "properties": {
+        "simple": {"$ref": "#/$defs/text"},
+        "technical": {"$ref": "#/$defs/text"},
+        "expert": {"$ref": "#/$defs/text"}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "section", "reviewed"],
+        "properties": {
+          "url": {"type": "string", "pattern": "^https://"},
+          "section": {"$ref": "#/$defs/text"},
+          "reviewed": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+        }
+      }
+    },
+    "fixtures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positive", "negative"],
+      "properties": {
+        "positive": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "negative": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"required": ["context_kinds"]}, "then": {"required": ["subject_kind"]}},
+    {
+      "if": {"required": ["subject_kind"]},
+      "then": {"required": ["item"]},
+      "else": {"not": {"required": ["item"]}}
+    }
+  ],
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"}
+  }
+}

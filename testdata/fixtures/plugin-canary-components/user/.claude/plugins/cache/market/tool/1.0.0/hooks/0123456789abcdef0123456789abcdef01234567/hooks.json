@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo"
+          }
+        ]
+      }
+    ],
+    "Evfedcba9876543210fedc": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo"
+          }
+        ]
+      }
+    ]
+  }
+}

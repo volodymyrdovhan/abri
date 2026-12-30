@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "tool@market": true
+  },
+  "allowManagedHooksOnly": true
+}

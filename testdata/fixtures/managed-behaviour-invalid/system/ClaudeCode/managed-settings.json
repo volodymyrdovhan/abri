@@ -1,0 +1,8 @@
+{
+  "managedSourcesBehavior": "newest-wins",
+  "permissions": {
+    "deny": [
+      "Bash"
+    ]
+  }
+}

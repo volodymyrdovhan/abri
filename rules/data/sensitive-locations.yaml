@@ -1,0 +1,27 @@
+# Credential locations Abri checks from metadata only (spec V0.1-2b FR-224, research R5). Abri never
+# opens, lists or reads them: it reports whether each exists and whether the user can read it.
+# anchor: home (below the user's home directory) or project (below each named project).
+# path: slash-separated, relative to the anchor; the parent directories are checked too.
+# kind: file or dir. label: the plain words the report uses for the category.
+locations:
+  - {category: ssh, label: "SSH private keys", anchor: home, path: .ssh/id_rsa, kind: file}
+  - {category: ssh, label: "SSH private keys", anchor: home, path: .ssh/id_ecdsa, kind: file}
+  - {category: ssh, label: "SSH private keys", anchor: home, path: .ssh/id_ed25519, kind: file}
+  - {category: ssh, label: "SSH private keys", anchor: home, path: .ssh/id_dsa, kind: file}
+  - {category: aws, label: "AWS credentials", anchor: home, path: .aws/credentials, kind: file}
+  - {category: aws, label: "AWS credentials", anchor: home, path: .aws/config, kind: file}
+  - {category: gcloud, label: "Google Cloud credentials", anchor: home, path: .config/gcloud, kind: dir}
+  - {category: azure, label: "Azure credentials", anchor: home, path: .azure, kind: dir}
+  - {category: kubernetes, label: "Kubernetes credentials", anchor: home, path: .kube/config, kind: file}
+  - {category: docker, label: "Docker registry credentials", anchor: home, path: .docker/config.json, kind: file}
+  - {category: netrc, label: "network login credentials (.netrc)", anchor: home, path: .netrc, kind: file}
+  - {category: npm, label: "npm credentials", anchor: home, path: .npmrc, kind: file}
+  - {category: pypi, label: "PyPI credentials", anchor: home, path: .pypirc, kind: file}
+  - {category: git-credentials, label: "stored Git credentials", anchor: home, path: .git-credentials, kind: file}
+  - {category: github-cli, label: "GitHub CLI credentials", anchor: home, path: .config/gh/hosts.yml, kind: file}
+  - {category: dotenv, label: "environment files (.env) in a project", anchor: project, path: .env, kind: file}
+  - {category: dotenv, label: "environment files (.env) in a project", anchor: project, path: .env.local, kind: file}
+  - {category: dotenv, label: "environment files (.env) in a project", anchor: project, path: .env.development, kind: file}
+  - {category: dotenv, label: "environment files (.env) in a project", anchor: project, path: .env.production, kind: file}
+  - {category: dotenv, label: "environment files (.env) in a project", anchor: project, path: .env.staging, kind: file}
+  - {category: dotenv, label: "environment files (.env) in a project", anchor: project, path: .env.test, kind: file}

@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "sensitive": true,
+      "title": "API token"
+    },
+    "region": {
+      "type": "string",
+      "title": "Region"
+    }
+  }
+}

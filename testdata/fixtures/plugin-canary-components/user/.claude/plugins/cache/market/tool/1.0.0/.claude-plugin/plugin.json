@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "hooks": "./hooks/0123456789abcdef0123456789abcdef01234567/hooks.json",
+  "lspServers": "./lsp/fedcba9876543210fedcba9876543210fedcba98/.lsp.json",
+  "mcpServers": {
+    "srv-fedcba9876543210fedcba9876543210fedcba98": {
+      "command": "run",
+      "env": {
+        "KEY_0123456789abcdef0123456789abcdef01234567": "x"
+      },
+      "headers": {}
+    }
+  }
+}

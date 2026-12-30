@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "/usr/local/bin/files-server",
+      "args": [
+        "--root",
+        "."
+      ]
+    },
+    "docs": {
+      "type": "http",
+      "url": "https://docs.example.invalid/mcp"
+    }
+  }
+}

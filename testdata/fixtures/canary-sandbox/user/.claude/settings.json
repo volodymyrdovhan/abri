@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "additionalDirectories": [
+      "https://u:sbF6c3Vr9ZpUb@x.example/dir",
+      "~/plain-folder"
+    ]
+  },
+  "sandbox": {
+    "excludedCommands": [
+      "curl --token sbA1x7Qm4ZkPw x",
+      "API_TOKEN=sbB2y8Rn5ZlQx make",
+      "docker *"
+    ],
+    "filesystem": {
+      "denyRead": [
+        "~/secrets?access_token=sbC3z9So6ZmRy",
+        "~/.plain-deny"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "https://user:sbD4a1Tp7ZnSz@host.example",
+        "plain.example"
+      ]
+    },
+    "credentials": {
+      "files": [
+        {
+          "path": "~/.config/gh/hosts.yml",
+          "mode": "mask",
+          "extract": "oauth_token:\\s*(\\S+)sbE5b2Uq8ZoTa",
+          "injectHosts": [
+            "api.github.com"
+          ]
+        }
+      ]
+    },
+    "enabled": true,
+    "allowUnsandboxedCommands": false
+  }
+}

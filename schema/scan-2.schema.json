@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:abri:schema:scan:2",
+  "title": "Abri scan, version 2",
+  "description": "The top-level object every output carries (data-model.md, Scan). A JSON string holds the original characters of an inspected value, with every bidirectional, zero-width and tag character written as a \\u escape; a consumer that shows a value must escape it for its own context.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tool", "rulePack", "scannedAt", "platform", "agents", "scope", "limitations", "sources", "contexts", "facts", "findings", "configured", "partial", "notices", "rules", "changes"],
+  "properties": {
+    "schema": {"const": "urn:abri:schema:scan:2"},
+    "tool": {"type": "object", "additionalProperties": false, "required": ["name", "version"], "properties": {"name": {"const": "abri"}, "version": {"type": "string"}}},
+    "rulePack": {"type": "object", "additionalProperties": false, "required": ["version", "ruleCount"], "properties": {"version": {"type": "string"}, "ruleCount": {"type": "integer", "minimum": 0}}},
+    "scannedAt": {"type": "string", "format": "date-time"},
+    "platform": {"type": "object", "additionalProperties": false, "required": ["os", "version"], "properties": {"os": {"enum": ["macos", "linux", "windows"]}, "version": {"type": "string"}}},
+    "agents": {"type": "array", "items": {"$ref": "#/$defs/agent"}},
+    "scope": {
+      "type": "object", "additionalProperties": false, "required": ["configHomes", "projects"],
+      "properties": {
+        "configHomes": {"type": "array", "items": {"$ref": "#/$defs/home"}},
+        "projects": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "contexts": {"type": "array", "items": {"$ref": "#/$defs/context"}},
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "configured": {"type": "boolean"},
+    "partial": {"type": "boolean"},
+    "notices": {
+      "type": "object", "additionalProperties": false, "required": ["assessment", "sensitive"],
+      "properties": {"assessment": {"type": "string", "minLength": 1}, "sensitive": {"type": "string", "minLength": 1}}
+    },
+    "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+    "changes": {"$ref": "#/$defs/changeReport"}
+  },
+  "$defs": {
+    "state": {"enum": ["present", "not-found", "unknown"]},
+    "evidenceState": {"enum": ["configured", "inferred", "tested", "observed", "unknown"]},
+    "comparable": {"enum": ["yes", "first-scan", "no-snapshots", "no", "not-compared"]},
+    "comparisonReason": {"enum": ["not-regular", "not-owned", "oversized", "unreadable", "corrupt", "partial", "incompatible-schema", "different-scope", "no-snapshot", "scan-incomplete", "state-directory-refused"]},
+    "changeSide": {"enum": ["from", "to"]},
+    "changeKind": {"enum": ["added", "removed", "changed"]},
+    "direction": {"enum": ["widened", "narrowed", "neutral", "unknown"]},
+    "versionClass": {"enum": ["upgraded", "downgraded", "changed-order-unknown", "same-version-new-content", "became-unknown", "became-known"]},
+    "notComparedReason": {"enum": ["identity-scheme-changed", "credential-names-changed", "identity-unavailable", "agent-not-assessed"]},
+    "versionPair": {"type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"type": "string"}, "to": {"type": "string"}}},
+    "findingSource": {"type": "object", "additionalProperties": false, "required": ["path", "key", "scope"], "properties": {"path": {"type": "string"}, "key": {"type": "string"}, "scope": {"type": "string"}, "decides": {"type": "boolean"}, "absent": {"enum": ["not-set", "empty", "not-found"]}}},
+    "findingRef": {
+      "description": "An item of a finding: id is the item's id, subjects holds its label (spec FR-619).",
+      "type": "object", "additionalProperties": false, "required": ["id", "rule", "title", "outcome", "severity", "subjects"],
+      "properties": {
+        "id": {"type": "string"},
+        "rule": {"type": "object", "additionalProperties": false, "required": ["id", "version"], "properties": {"id": {"type": "string"}, "version": {"type": "integer", "minimum": 1}}},
+        "title": {"type": "string"},
+        "outcome": {"enum": ["finding", "unknown"]},
+        "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+        "subjects": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "change": {
+      "type": "object", "additionalProperties": false,
+      "required": ["factId", "kind", "context", "contextLabel", "subject", "sources", "change", "direction", "directionReason", "attributes", "contentChanged"],
+      "properties": {
+        "factId": {"type": "string"}, "kind": {"type": "string"}, "context": {"type": "string"}, "contextLabel": {"type": "string"}, "subject": {"type": "string"},
+        "name": {"type": "string", "description": "The plain name the reports show for the entry: the item's name, path or event, or its kind label (spec FR-610). Optional, so reports and snapshots written before it stay valid."},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/findingSource"}},
+        "change": {"$ref": "#/$defs/changeKind"},
+        "direction": {"$ref": "#/$defs/direction"},
+        "directionReason": {"type": "string", "minLength": 1},
+        "attributes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "before", "after"], "properties": {"name": {"type": "string"}, "before": {"type": "string"}, "after": {"type": "string"}}}},
+        "contentChanged": {"type": "boolean"},
+        "version": {
+          "type": "object", "additionalProperties": false, "required": ["class", "from", "to"],
+          "properties": {"class": {"$ref": "#/$defs/versionClass"}, "from": {"type": "string"}, "to": {"type": "string"}, "reason": {"enum": ["equal-precedence", "not-comparable"]}}
+        }
+      }
+    },
+    "changeReport": {
+      "description": "What changed since the last scan of the same homes and projects, or why it could not be said (spec FR-512). Closed: it holds report values only, never a content hash or an install commit.",
+      "type": "object", "additionalProperties": false,
+      "required": ["comparable", "changes", "notCompared", "findings", "limitations", "integrity"],
+      "properties": {
+        "comparable": {"$ref": "#/$defs/comparable"},
+        "reason": {"$ref": "#/$defs/comparisonReason"},
+        "side": {"$ref": "#/$defs/changeSide"},
+        "from": {"type": "string", "format": "date-time"},
+        "to": {"type": "string", "format": "date-time"},
+        "changes": {"type": "array", "items": {"$ref": "#/$defs/change"}},
+        "notCompared": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["factId", "kind", "subject", "reason"], "properties": {"factId": {"type": "string"}, "kind": {"type": "string"}, "subject": {"type": "string"}, "reason": {"$ref": "#/$defs/notComparedReason"}}}},
+        "findings": {
+          "type": "object", "additionalProperties": false, "required": ["new", "resolved", "changed", "unchanged"],
+          "properties": {
+            "new": {"type": "array", "items": {"$ref": "#/$defs/findingRef"}},
+            "resolved": {"type": "array", "items": {"$ref": "#/$defs/findingRef"}},
+            "changed": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["id", "rule", "title", "outcome", "severity", "subjects", "wasOutcome", "wasSeverity"],
+                "properties": {
+                  "id": {"type": "string"},
+                  "rule": {"type": "object", "additionalProperties": false, "required": ["id", "version"], "properties": {"id": {"type": "string"}, "version": {"type": "integer", "minimum": 1}}},
+                  "title": {"type": "string"}, "outcome": {"enum": ["finding", "unknown"]}, "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+                  "subjects": {"type": "array", "items": {"type": "string"}},
+                  "wasOutcome": {"enum": ["finding", "unknown"]}, "wasSeverity": {"enum": ["info", "low", "medium", "high", "critical"]}
+                }
+              }
+            },
+            "unchanged": {"type": "integer", "minimum": 0, "description": "How many items did not change (spec FR-619)."}
+          }
+        },
+        "versionNote": {
+          "description": "tool and rulePack are the versions that differ between the two scans. installed is set by `abri diff` when the Abri or rule pack installed now differs from the one that made the later scan: from is the later scan's version, to the installed one.",
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "properties": {
+            "tool": {"$ref": "#/$defs/versionPair"},
+            "rulePack": {"$ref": "#/$defs/versionPair"},
+            "installed": {
+              "type": "object", "additionalProperties": false, "minProperties": 1,
+              "properties": {"tool": {"$ref": "#/$defs/versionPair"}, "rulePack": {"$ref": "#/$defs/versionPair"}}
+            }
+          }
+        },
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "integrity": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"comparable": {"const": "yes"}}, "required": ["comparable"]},
+          "then": {"required": ["from", "to"], "not": {"anyOf": [{"required": ["reason"]}, {"required": ["side"]}]}, "properties": {"integrity": {"minLength": 1}, "limitations": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"comparable": {"enum": ["first-scan", "no-snapshots"]}}, "required": ["comparable"]},
+          "then": {"not": {"anyOf": [{"required": ["reason"]}, {"required": ["side"]}]}}
+        },
+        {
+          "if": {"properties": {"comparable": {"const": "no"}}, "required": ["comparable"]},
+          "then": {"required": ["reason", "side"], "properties": {"reason": {"enum": ["not-regular", "not-owned", "oversized", "unreadable", "corrupt", "partial", "incompatible-schema", "different-scope"]}}}
+        },
+        {
+          "if": {"properties": {"comparable": {"const": "not-compared"}}, "required": ["comparable"]},
+          "then": {"required": ["reason"], "not": {"required": ["side"]}, "properties": {"reason": {"enum": ["no-snapshot", "scan-incomplete", "state-directory-refused"]}}}
+        },
+        {
+          "if": {"properties": {"comparable": {"enum": ["first-scan", "no-snapshots", "no", "not-compared"]}}, "required": ["comparable"]},
+          "then": {"properties": {"changes": {"maxItems": 0}, "notCompared": {"maxItems": 0}, "versionNote": false}}
+        }
+      ]
+    },
+    "contentIdentity": {"enum": ["observed", "none", "unknown"]},
+    "contentIdentityReason": {"enum": ["frontmatter-not-reducible", "configuration-not-reducible", "member-unknown", "file-not-read"]},
+    "identityReasonRules": {
+      "description": "contentIdentityReason is present exactly when contentIdentity is unknown (spec FR-511).",
+      "allOf": [
+        {"if": {"properties": {"contentIdentity": {"const": "unknown"}}, "required": ["contentIdentity"]}, "then": {"required": ["contentIdentityReason"]}},
+        {"if": {"properties": {"contentIdentity": {"enum": ["observed", "none"]}}, "required": ["contentIdentity"]}, "then": {"not": {"required": ["contentIdentityReason"]}}}
+      ]
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false, "required": ["id", "version", "title", "sources"],
+      "properties": {
+        "id": {"type": "string"}, "version": {"type": "integer", "minimum": 1}, "title": {"type": "string"},
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["url", "section", "reviewed"],
+            "properties": {"url": {"type": "string", "pattern": "^https://"}, "section": {"type": "string"}, "reviewed": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}}
+          }
+        }
+      }
+    },
+    "componentVersion": {
+      "description": "Attributes of an extension.component-version fact. Closed, so a content hash or an install commit cannot be added unnoticed (spec FR-403, FR-411).",
+      "type": "object", "additionalProperties": false,
+      "required": ["component", "name", "plugin", "version", "source", "conflict", "state", "installed", "session", "contentIdentity"],
+      "properties": {
+        "component": {"type": "string"}, "name": {"type": "string"}, "plugin": {"type": "string"},
+        "version": {"type": "string"}, "source": {"type": "string"}, "conflict": {"type": "boolean"},
+        "state": {"enum": ["configured", "inferred", "unknown", "withheld", "not-computed"]},
+        "installed": {"type": "string"}, "session": {"enum": ["interactive", "headless"]},
+        "contentIdentity": {"$ref": "#/$defs/contentIdentity"},
+        "contentIdentityReason": {"$ref": "#/$defs/contentIdentityReason"},
+        "comparable": {"type": "boolean"}, "position": {"type": "integer", "minimum": 0},
+        "sources": {
+          "type": "array",
+          "items": {"type": "object", "additionalProperties": false, "required": ["source", "state", "version"], "properties": {"source": {"type": "string"}, "state": {"type": "string"}, "version": {"type": "string"}}}
+        },
+        "reason": {"type": "string"}, "of": {"type": "string"}, "installedReason": {"type": "string"},
+        "ecosystem": {"enum": ["npm", "python", "go", "docker"]}
+      }
+    },
+    "agent": {
+      "type": "object", "additionalProperties": false, "required": ["name", "version", "verified", "state", "contentIdentity"],
+      "properties": {
+        "name": {"type": "string"}, "version": {"type": "string"},
+        "verified": {"enum": ["in-range", "older", "newer", "unknown"]},
+        "state": {"$ref": "#/$defs/state"}, "reason": {"type": "string"},
+        "versionSource": {"type": "string"}, "versionReason": {"type": "string"},
+        "launchers": {"type": "array", "items": {"$ref": "#/$defs/launcher"}},
+        "contentIdentity": {"$ref": "#/$defs/contentIdentity"}
+      }
+    },
+    "launcher": {
+      "type": "object", "additionalProperties": false, "required": ["path", "kind", "version", "evidence", "state"],
+      "properties": {
+        "path": {"type": "string"}, "kind": {"enum": ["native", "unmapped", "npm"]}, "version": {"type": "string"},
+        "source": {"type": "string"}, "evidence": {"$ref": "#/$defs/evidenceState"},
+        "state": {"$ref": "#/$defs/state"}, "reason": {"type": "string"}
+      }
+    },
+    "managedPolicy": {
+      "type": "object", "additionalProperties": false, "required": ["state", "supplier", "sources", "lower"],
+      "properties": {
+        "state": {"$ref": "#/$defs/state"}, "reason": {"type": "string"},
+        "supplier": {"enum": ["none", "cache", "files"]},
+        "sources": {"type": "array", "items": {"type": "string"}}, "lower": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "home": {
+      "type": "object", "additionalProperties": false, "required": ["path", "assessed"],
+      "properties": {"agent": {"type": "string"}, "path": {"type": "string"}, "assessed": {"type": "boolean"}, "note": {"enum": ["not-selected", "named-in-settings", "not-found", "not-owned"]}, "managed": {"$ref": "#/$defs/managedPolicy"}}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["id", "path", "scope", "role", "state"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9a-f]{16}$"}, "path": {"type": "string"},
+        "scope": {"enum": ["managed", "managed-mdm", "managed-remote", "user", "user-state", "system", "profile", "plugin", "project", "project-local", "install"]},
+        "role": {"type": "string"}, "state": {"$ref": "#/$defs/state"}, "reason": {"type": "string"}
+      }
+    },
+    "context": {
+      "type": "object", "additionalProperties": false, "required": ["id", "agent", "configHome", "session"],
+      "properties": {
+        "id": {"type": "string"}, "agent": {"type": "string"}, "configHome": {"type": "string"},
+        "project": {"type": "string"}, "session": {"enum": ["interactive", "headless"]},
+        "profile": {"type": "string"}, "trusted": {"enum": ["true", "false", "none", "unknown"]}, "trustReason": {"type": "string"},
+        "boundaries": {
+          "type": "array", "description": "What the settings put in the way of the agent in this context, as the files show it; derived from the facts and optional, so a report without it stays valid (spec FR-6B07).",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["kind", "state", "label", "sources"],
+            "properties": {
+              "kind": {"enum": ["deny-rule", "sandbox", "prompts-refused", "asks-first", "managed-policy"]},
+              "state": {"enum": ["in-place", "unknown", "none-found"]},
+              "label": {"type": "string"}, "covers": {"type": "string"}, "note": {"type": "string"},
+              "sources": {"type": "array", "items": {"$ref": "#/$defs/findingSource"}}
+            }
+          }
+        },
+        "boundariesNote": {"type": "string"}
+      }
+    },
+    "sourceRef": {
+      "type": "object", "additionalProperties": false, "required": ["source", "key"],
+      "properties": {"source": {"type": "string"}, "key": {"type": "string"}, "decides": {"type": "boolean"}, "absent": {"enum": ["not-set", "empty", "not-found"]}}
+    },
+    "fact": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind", "context", "subject", "attrs", "evidence"],
+      "properties": {
+        "id": {"type": "string"}, "kind": {"enum": ["permission.mode", "capability.shell", "credential.literal", "agent.version", "project.unassessed", "config-home.unassessed", "sandbox", "capability.network", "capability.file-read", "capability.file-edit", "directory.additional", "resource.sensitive", "extension.mcp-server", "extension.hook", "extension.repository-entry", "extension.package-runner", "capability.extension-route", "extension.plugin", "extension.marketplace", "extension.component-version", "extension.plugin-update", "capability.exfil-path", "instruction.file", "instruction.import", "instruction.hidden", "extension.mcp-reference", "instruction.tools", "instruction.shell", "guardrail.state", "guardrail.deny", "extension.capability", "command.rule"]}, "context": {"type": "string"},
+        "subject": {"type": "string"},
+        "attrs": {"type": "object", "properties": {"scope": {"enum": ["managed", "managed-mdm", "managed-remote", "user", "system", "profile", "project", "project-local", "plugin", "frontmatter", "install", "local", "", "managed settings", "server-managed settings", "the managed configuration profile", "project settings", "local project settings", "user settings"]}}},
+        "evidence": {
+          "type": "object", "additionalProperties": false, "required": ["state", "sources", "method", "collectedAt", "limitations"],
+          "properties": {
+            "state": {"$ref": "#/$defs/evidenceState"},
+            "sources": {"type": ["array", "null"], "items": {"$ref": "#/$defs/sourceRef"}},
+            "method": {"enum": ["file-parse", "file-metadata", "link-target", "derived"]},
+            "collectedAt": {"type": "string", "format": "date-time"},
+            "limitations": {"type": ["array", "null"], "items": {"type": "string"}}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "extension.component-version"}}, "required": ["kind"]},
+          "then": {"properties": {"attrs": {"allOf": [{"$ref": "#/$defs/componentVersion"}, {"$ref": "#/$defs/identityReasonRules"}]}}}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "instruction.file"}}, "required": ["kind"]},
+          "then": {"properties": {"attrs": {"required": ["contentIdentity"], "allOf": [{"$ref": "#/$defs/identityReasonRules"}], "properties": {"contentIdentity": {"$ref": "#/$defs/contentIdentity"}, "contentIdentityReason": {"$ref": "#/$defs/contentIdentityReason"}}}}}
+        }
+      ]
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "rule", "title", "context", "outcome", "severity", "evidence", "consequence", "subjects", "explain", "limitations", "sources", "impact", "items"],
+      "properties": {
+        "id": {"type": "string"},
+        "rule": {"type": "object", "additionalProperties": false, "required": ["id", "version"], "properties": {"id": {"type": "string"}, "version": {"type": "integer", "minimum": 1}}},
+        "title": {"type": "string"}, "category": {"type": "string"}, "context": {"type": "string"},
+        "outcome": {"enum": ["finding", "unknown"]}, "reason": {"type": "string"},
+        "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+        "evidence": {"$ref": "#/$defs/evidenceState"},
+        "consequence": {"enum": ["personal-files", "secrets", "ai-permissions", "internet", "extensions"]},
+        "subjects": {"type": "array", "items": {"type": "string"}},
+        "explain": {"type": "object", "additionalProperties": false, "required": ["simple", "technical", "expert"], "properties": {"simple": {"type": "string"}, "technical": {"type": "string"}, "expert": {"type": "string"}}},
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "sources": {
+          "type": ["array", "null"],
+          "items": {"type": "object", "additionalProperties": false, "required": ["path", "key", "scope"], "properties": {"path": {"type": "string"}, "key": {"type": "string"}, "scope": {"type": "string"}, "decides": {"type": "boolean"}, "absent": {"enum": ["not-set", "empty", "not-found"]}}}
+        },
+        "impact": {"type": "string", "description": "What could happen to the person if the configuration is misused or deceived: a possibility, never something that happened (spec FR-618)."},
+        "items": {
+          "description": "The facts a grouped finding is about, one each, in subject order; empty for a rule that does not report per fact. A finding of a rule with a subject kind is one finding for each context, outcome and reason, and its id does not name a fact (spec FR-616).",
+          "type": "array", "items": {"$ref": "#/$defs/findingItem"}
+        }
+      }
+    },
+    "findingItem": {
+      "description": "One fact of a grouped finding. Its id is built from the rule, the context and the subject, so it names the same fact from one scan to the next; the change report compares by it.",
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "subject", "label", "detail", "sources"],
+      "properties": {
+        "id": {"type": "string"}, "subject": {"type": "string"},
+        "label": {"type": "string", "description": "Names the item in plain words, such as a hook's event, position and matcher; never a command, URL or header (spec FR-617)."},
+        "detail": {"type": "string"},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/findingSource"}}
+      }
+    }
+  }
+}

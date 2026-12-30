@@ -1,0 +1,9 @@
+Abri test, rule pack 0.8.0, comparison of saved scans
+
+Configuration homes
+  ~/.claude
+Projects
+  ~/projects/app
+
+Changes since the last scan
+  No scan of these homes and projects has been saved yet, so there is nothing to compare.

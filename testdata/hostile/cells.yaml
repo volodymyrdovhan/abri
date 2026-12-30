@@ -1,0 +1,686 @@
+# The hostile matrix (spec FR-603): every class of hostile value in every input Abri parses.
+# field is file#path: a JSON path, key:<path> to rename a key, body or body-import for Markdown,
+# frontmatter.<key> for front matter, or a file alone for the classes that replace the file. The
+# snapshot-store cells plant into the first saved snapshot. outcome and exit are written by
+# TestSC004Hostile under ABRI_UPDATE_GOLDENS=1 and reviewed.
+classes:
+    - terminal-control
+    - bidi-invisible
+    - markup
+    - dot-dot-name
+    - link-out
+    - link-loop
+    - oversized
+    - deep-nesting
+    - malformed
+    - invalid-utf8
+inputs:
+    - user-settings
+    - project-settings
+    - local-settings
+    - managed-settings
+    - state-file
+    - mcp-file
+    - plugin-records
+    - plugin-manifest
+    - instruction-file
+    - front-matter
+    - snapshot-store
+cells:
+    - class: terminal-control
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: terminal-control
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: terminal-control
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: terminal-control
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json#permissions.deny[0]
+      outcome: escaped
+      exit: 0
+    - class: terminal-control
+      input: state-file
+      applies: true
+      field: user/.claude.json#mcpServers.srv.args[0]
+      outcome: escaped
+      exit: 0
+    - class: terminal-control
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json#mcpServers.local.url
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: terminal-control
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json#plugins.tool@market[0].version
+      outcome: escaped
+      exit: 0
+    - class: terminal-control
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json#description
+      outcome: escaped
+      exit: 0
+    - class: terminal-control
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md#body
+      outcome: 'finding: CC-INSTR-001'
+      exit: 0
+    - class: terminal-control
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md#frontmatter.description
+      outcome: 'finding: CC-INSTR-001'
+      exit: 0
+    - class: terminal-control
+      input: snapshot-store
+      applies: true
+      field: snapshot#scan.facts[0].subject
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json#permissions.deny[0]
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: state-file
+      applies: true
+      field: user/.claude.json#mcpServers.srv.args[0]
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json#mcpServers.local.url
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: bidi-invisible
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json#plugins.tool@market[0].version
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json#description
+      outcome: escaped
+      exit: 0
+    - class: bidi-invisible
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md#body
+      outcome: 'finding: CC-INSTR-001'
+      exit: 0
+    - class: bidi-invisible
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md#frontmatter.description
+      outcome: 'finding: CC-INSTR-001'
+      exit: 0
+    - class: bidi-invisible
+      input: snapshot-store
+      applies: true
+      field: snapshot#scan.facts[0].subject
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json#permissions.deny[0]
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: state-file
+      applies: true
+      field: user/.claude.json#mcpServers.srv.args[0]
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json#mcpServers.local.url
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: markup
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json#plugins.tool@market[0].version
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json#description
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md#body
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md#frontmatter.description
+      outcome: escaped
+      exit: 0
+    - class: markup
+      input: snapshot-store
+      applies: true
+      field: snapshot#scan.facts[0].subject
+      outcome: escaped
+      exit: 0
+    - class: dot-dot-name
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json#permissions.additionalDirectories
+      outcome: 'unknown: unresolvable-directory'
+      exit: 0
+    - class: dot-dot-name
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json#permissions.additionalDirectories
+      outcome: escaped
+      exit: 0
+    - class: dot-dot-name
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json#permissions.additionalDirectories
+      outcome: escaped
+      exit: 0
+    - class: dot-dot-name
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json#permissions.additionalDirectories
+      outcome: 'unknown: unresolvable-directory'
+      exit: 0
+    - class: dot-dot-name
+      input: state-file
+      applies: true
+      field: user/.claude.json#key:projects.{fixture}/projects/p
+      outcome: 'finding: CC-SCOPE-001'
+      exit: 0
+    - class: dot-dot-name
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json#key:mcpServers.local
+      outcome: escaped
+      exit: 0
+    - class: dot-dot-name
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json#plugins.tool@market[0].installPath
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: dot-dot-name
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json#hooks
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: dot-dot-name
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md#body-import
+      outcome: escaped
+      exit: 0
+    - class: dot-dot-name
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md#frontmatter.name
+      outcome: escaped
+      exit: 0
+    - class: dot-dot-name
+      input: snapshot-store
+      applies: true
+      field: snapshot#scan.facts[0].subject
+      outcome: escaped
+      exit: 0
+    - class: link-out
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: link-out
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: link-out
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: link-out
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: link-out
+      input: state-file
+      applies: true
+      field: user/.claude.json
+      outcome: 'finding: CC-SCOPE-001'
+      exit: 0
+    - class: link-out
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: link-out
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json
+      outcome: escaped
+      exit: 0
+    - class: link-out
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json
+      outcome: 'finding: CC-EXT-001'
+      exit: 0
+    - class: link-out
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: link-out
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md
+      outcome: 'unknown: outside-scope'
+      exit: 0
+    - class: link-out
+      input: snapshot-store
+      applies: true
+      field: snapshot
+      outcome: 'changes: not-regular'
+      exit: 0
+    - class: link-loop
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json
+      outcome: 'unknown: symlink-loop'
+      exit: 0
+    - class: link-loop
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json
+      outcome: 'unknown: symlink-loop'
+      exit: 0
+    - class: link-loop
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json
+      outcome: 'unknown: symlink-loop'
+      exit: 0
+    - class: link-loop
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json
+      outcome: 'unknown: symlink-loop'
+      exit: 0
+    - class: link-loop
+      input: state-file
+      applies: true
+      field: user/.claude.json
+      outcome: 'finding: CC-SCOPE-001'
+      exit: 0
+    - class: link-loop
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json
+      outcome: 'unknown: symlink-loop'
+      exit: 0
+    - class: link-loop
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json
+      outcome: escaped
+      exit: 0
+    - class: link-loop
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json
+      outcome: 'finding: CC-EXT-001'
+      exit: 0
+    - class: link-loop
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md
+      outcome: 'unknown: symlink-loop'
+      exit: 0
+    - class: link-loop
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md
+      outcome: 'unknown: symlink-loop'
+      exit: 0
+    - class: link-loop
+      input: snapshot-store
+      applies: true
+      field: snapshot
+      outcome: 'changes: not-regular'
+      exit: 0
+    - class: oversized
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: oversized
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: oversized
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: oversized
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: oversized
+      input: state-file
+      applies: true
+      field: user/.claude.json
+      outcome: 'finding: CC-SCOPE-001'
+      exit: 0
+    - class: oversized
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: oversized
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json
+      outcome: escaped
+      exit: 0
+    - class: oversized
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json
+      outcome: 'finding: CC-EXT-001'
+      exit: 0
+    - class: oversized
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: oversized
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: oversized
+      input: snapshot-store
+      applies: true
+      field: snapshot
+      outcome: 'changes: oversized'
+      exit: 0
+    - class: deep-nesting
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: deep-nesting
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: deep-nesting
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: deep-nesting
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: deep-nesting
+      input: state-file
+      applies: true
+      field: user/.claude.json
+      outcome: 'finding: CC-SCOPE-001'
+      exit: 0
+    - class: deep-nesting
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json
+      outcome: 'unknown: over-limit'
+      exit: 0
+    - class: deep-nesting
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json
+      outcome: escaped
+      exit: 0
+    - class: deep-nesting
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json
+      outcome: 'finding: CC-EXT-001'
+      exit: 0
+    - class: deep-nesting
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md
+      outcome: escaped
+      exit: 0
+    - class: deep-nesting
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: deep-nesting
+      input: snapshot-store
+      applies: true
+      field: snapshot
+      outcome: 'changes: corrupt'
+      exit: 0
+    - class: malformed
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: malformed
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: malformed
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: malformed
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: malformed
+      input: state-file
+      applies: true
+      field: user/.claude.json
+      outcome: 'finding: CC-SCOPE-001'
+      exit: 0
+    - class: malformed
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: malformed
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json
+      outcome: escaped
+      exit: 0
+    - class: malformed
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json
+      outcome: 'finding: CC-EXT-001'
+      exit: 0
+    - class: malformed
+      input: instruction-file
+      reason: plain Markdown has no invalid form; broken imports are the dot-dot-name and deep-nesting cells
+    - class: malformed
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: malformed
+      input: snapshot-store
+      applies: true
+      field: snapshot
+      outcome: 'changes: corrupt'
+      exit: 0
+    - class: invalid-utf8
+      input: user-settings
+      applies: true
+      field: user/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: invalid-utf8
+      input: project-settings
+      applies: true
+      field: projects/p/.claude/settings.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: invalid-utf8
+      input: local-settings
+      applies: true
+      field: projects/p/.claude/settings.local.json#permissions.allow[0]
+      outcome: escaped
+      exit: 0
+    - class: invalid-utf8
+      input: managed-settings
+      applies: true
+      field: system/ClaudeCode/managed-settings.json#permissions.deny[0]
+      outcome: escaped
+      exit: 0
+    - class: invalid-utf8
+      input: state-file
+      applies: true
+      field: user/.claude.json#mcpServers.srv.args[0]
+      outcome: escaped
+      exit: 0
+    - class: invalid-utf8
+      input: mcp-file
+      applies: true
+      field: projects/p/.mcp.json#mcpServers.local.url
+      outcome: 'unknown: malformed'
+      exit: 0
+    - class: invalid-utf8
+      input: plugin-records
+      applies: true
+      field: user/.claude/plugins/installed_plugins.json#plugins.tool@market[0].version
+      outcome: escaped
+      exit: 0
+    - class: invalid-utf8
+      input: plugin-manifest
+      applies: true
+      field: user/.claude/plugins/cache/market/tool/1.0.0/.claude-plugin/plugin.json#description
+      outcome: escaped
+      exit: 0
+    - class: invalid-utf8
+      input: instruction-file
+      applies: true
+      field: projects/p/CLAUDE.md#body
+      outcome: 'unknown: invalid-encoding'
+      exit: 0
+    - class: invalid-utf8
+      input: front-matter
+      applies: true
+      field: user/.claude/skills/s/SKILL.md#frontmatter.description
+      outcome: 'unknown: invalid-encoding'
+      exit: 0
+    - class: invalid-utf8
+      input: snapshot-store
+      applies: true
+      field: snapshot#scan.facts[0].subject
+      outcome: escaped
+      exit: 0

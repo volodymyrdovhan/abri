@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "srv": {
+      "command": "serve",
+      "env": {
+        "API_TOKEN": "first-literal"
+      }
+    }
+  }
+}

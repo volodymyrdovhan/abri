@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read"
+    ]
+  },
+  "sandbox": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "user-server": {
+      "command": "npx",
+      "args": [
+        "--token",
+        "stateD4pF8zS2cQmL"
+      ]
+    }
+  },
+  "projects": {
+    "{fixture}/projects/p": {
+      "hasTrustDialogAccepted": true
+    },
+    "{fixture}/projects/decoy-other": {
+      "mcpServers": {
+        "hidden": {
+          "command": "otherE5uG9nJ3bVkR"
+        }
+      }
+    }
+  }
+}

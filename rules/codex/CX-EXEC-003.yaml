@@ -1,0 +1,55 @@
+id: CX-EXEC-003
+version: 1
+title: A Codex rule lets a command run outside the sandbox without asking
+category: execution
+consequence: ai-permissions
+question: Does a command rule let Codex run a command outside its sandbox without asking you?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [command.rule]
+subject_kind: command.rule
+preconditions:
+  - "facts.exists(f, f.kind == 'command.rule')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'command.rule' && f.attrs.effective == 'allow' && f.attrs.applies == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'command.rule' && f.attrs.applies != 'no' && f.attrs.decision != 'forbidden' &&
+  (f.attrs.effective == 'unknown' || f.attrs.effective == 'allow' && f.attrs.applies == 'unknown'))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  An allowed command runs without a prompt and, when every part of the command is allowed, outside the sandbox.
+impact: >-
+  A mistaken or tricked Codex could use an allowed command to act outside its sandbox without asking you.
+item:
+  label: "{prefix}"
+  detail: "effective decision {effective}"
+explain:
+  simple: >-
+    A rule you or a project added lets Codex run a command without asking, outside its sandbox.
+  technical: >-
+    In {context}, {count} command rule prefixes are allowed or could not be decided.
+  expert: >-
+    command.rule effective decision in {context}: allow skips the prompt, and leaves the sandbox when every command segment is allowed.
+limitations:
+  - "A longer rule may narrow what a prefix allows."
+  - "Rule files are read as literal prefix_rule calls; anything else makes the file unknown."
+  - "A word of a prefix that could be a secret or a script, or that Abri does not know, is shown as <reduced>; read the rule file to see it."
+  - "A secret is still shown if it is the first word, is written like a flag, a path or a script file name, is a common command word or has at most two characters."
+  - "While a rule file that applies, or may, cannot be read or understood, the decisions from every file are unknown: Codex uses no rule file when it cannot parse one."
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://learn.chatgpt.com/docs/agent-configuration/rules
+    section: Rules; Decisions
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/exec_policy.rs
+    section: Approval requirement for allowed and unmatched commands
+    reviewed: "2026-12-22"
+fixtures:
+  positive: [codex-rule-allow]
+  negative: [codex-rule-forbidden, codex-rule-untrusted-project]

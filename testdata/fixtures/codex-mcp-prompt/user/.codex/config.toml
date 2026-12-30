@@ -1,0 +1,4 @@
+sandbox_mode = "read-only"
+[mcp_servers.a]
+command = "tool"
+default_tools_approval_mode = "prompt"

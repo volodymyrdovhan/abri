@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "managed": {
+      "type": "stdio",
+      "command": "node",
+      "env": {
+        "REF": "${SAMPLE}"
+      }
+    }
+  }
+}

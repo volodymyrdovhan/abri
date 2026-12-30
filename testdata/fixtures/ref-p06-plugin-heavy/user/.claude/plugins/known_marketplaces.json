@@ -1,0 +1,15 @@
+{
+  "claude-plugins-official": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-plugins-official"
+    }
+  },
+  "market": {
+    "source": {
+      "source": "github",
+      "repo": "owner/market"
+    },
+    "autoUpdate": false
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "tool",
+  "version": "1.0.0",
+  "description": "A tool plugin",
+  "hooks": "./hooks/hooks.json"
+}

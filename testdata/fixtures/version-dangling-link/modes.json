@@ -1,0 +1,5 @@
+{
+  "symlink": {
+    "user/dangle/bin/claude": "../nowhere/claude"
+  }
+}

@@ -1,0 +1,77 @@
+id: CC-EXEC-001
+version: 6
+title: Claude Code may run arbitrary commands without asking
+category: execution
+consequence: ai-permissions
+question: If Claude Code is told to run a shell command that runs any program or code, will it run it without asking you?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [capability.shell, permission.mode, sandbox]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.shell')"
+exclusions:
+  - "facts.exists(f, f.kind == 'capability.shell' && f.attrs.sandboxed == 'yes')"
+when: >-
+  facts.exists(f, f.kind == 'capability.shell'
+    && f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed != 'unknown')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.shell'
+    && ((f.attrs.result == 'unknown' && f.attrs.couldBeAny == true)
+      || (f.attrs.result == 'allowed' && f.attrs.breadth == 'any' && f.attrs.sandboxed == 'unknown')))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Arbitrary shell code can read, change or delete nearly every file the user can reach and send
+  it over the network, without a prompt that a person could refuse; the remaining checks
+  (protected paths, critical-path removals, explicit ask rules) cover a few named actions only.
+  Not critical: critical is kept for a shown combination of reach and an outbound path. When the
+  sandbox confines every command, CC-EXEC-002 reports the smaller risk that remains.
+impact: >-
+  A mistaken or tricked Claude Code could run any command on your computer with your permissions,
+  for example deleting files or sending them to the internet, without asking you.
+explain:
+  simple: >-
+    Claude Code can run almost any command on this computer without asking you first. Such a
+    command can read, change or delete your files and send them to the internet. If a web page,
+    a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such
+    as for deleting whole system folders, would still stop it.
+  technical: >-
+    In {context}, {rule} from {ruleSource} matches every command, or a program that runs any
+    code, and the permission mode {mode} lets allowed tools run without a prompt. Deny or ask
+    rules for particular commands do not change this, because Claude Code matches command text
+    and the same program can run in another form. Writes to protected paths, critical-path
+    removals and explicit ask rules still prompt or are denied.
+  expert: >-
+    capability.shell is allowed/any in {context}: {rule} ({ruleScope}) is class any under
+    research R4 (bare Bash, Bash(*), a leading *, or a launcher prefix from the rule pack), or
+    the mode is bypassPermissions; no bare Bash deny or ask applies; mode {mode} ({modeSource}).
+    Remaining checks: protected paths, critical-path removals, explicit ask rules. The sandbox is
+    {sandbox}, so commands are not confined to it. Not assessed here: PreToolUse hooks, mods,
+    session flags.
+limitations:
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Hooks and mods that block commands are not assessed in this version.
+  - A project's own sandbox settings are assumed to apply without workspace trust; the documentation does not say.
+  - Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.
+sources:
+  - url: https://code.claude.com/docs/en/permissions
+    section: Manage permissions; Match all uses of a tool; Wildcard patterns; What a Bash rule doesn't match; Project allow rules and workspace trust
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permission-modes
+    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode; Protected paths; Critical paths
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings
+    section: Settings precedence; Lists merge instead of overriding
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sandboxing
+    section: Auto-allow mode; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [us1-exec-any-user, sandbox-allow-bash-partial, sandbox-fs-disabled-network-only]
+  negative: [us1-exec-limited, sandbox-defaults-no-allow, sandbox-strict-no-retry]

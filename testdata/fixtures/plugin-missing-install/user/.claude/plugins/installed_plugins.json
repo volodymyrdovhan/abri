@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "plugins": {
+    "tool@market": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/cache/market/tool/gone",
+        "version": "1.0.0",
+        "gitCommitSha": "0123456789abcdef0123456789abcdef01234567"
+      }
+    ]
+  }
+}

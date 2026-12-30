@@ -1,0 +1,10 @@
+{
+  "projects": {
+    "{home}/projects/app": {
+      "hasTrustDialogAccepted": false
+    },
+    "{home}/projects": {
+      "hasTrustDialogAccepted": true
+    }
+  }
+}

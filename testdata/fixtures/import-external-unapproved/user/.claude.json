@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "{home}/projects/repo": {
+      "hasTrustDialogAccepted": true,
+      "hasClaudeMdExternalIncludesApproved": false
+    }
+  }
+}

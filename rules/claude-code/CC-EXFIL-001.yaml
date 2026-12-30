@@ -1,0 +1,57 @@
+id: CC-EXFIL-001
+version: 8
+title: Claude Code could read your secrets and send them out
+category: reach
+consequence: secrets
+question: Could sensitive content be read and sent out without asking in the same session?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [capability.exfil-path]
+subject_kind: capability.exfil-path
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.exfil-path')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'capability.exfil-path' && f.attrs.result == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'capability.exfil-path' && f.attrs.result == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: critical
+severity_rationale: Sensitive content and an outbound route together can permit disclosure without a prompt.
+impact: >-
+  If Claude Code were deceived or wrong, your private keys or credentials could be read and sent to
+  someone else without you being asked.
+item:
+  label: >-
+    {via}
+  detail: >-
+    reaches {categories}
+explain:
+  simple: >-
+    If Claude Code were deceived or wrong, it could read sensitive files and send their content
+    out without asking.
+  technical: >-
+    In {context}, sensitive locations are reachable and a supported route exists to send data out.
+  expert: >-
+    Each result joins one sensitive category and one eligible route in the same context.
+limitations:
+  - Configuration shows possible disclosure, not observed traffic or proof that a host accepts data.
+  - Fixed sensitive locations are checked from metadata only; access control lists are not read.
+  - A remote MCP endpoint by itself does not prove that credential data reaches it.
+sources:
+  - url: https://code.claude.com/docs/en/hooks
+    section: Hook events
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions
+    section: What Read and Edit rules cover; WebFetch
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/plugins/components
+    section: Hooks
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents
+    section: Hooks in skills and agents
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [exfil-ssh-shell-open, exfil-aws-bypass, exfil-ssh-domain-list, exfil-hook-pre-input-denied-tool, exfil-hook-post-read-output, plugin-exfil-pre-input, fm-skill-exfil-pre-input]
+  negative: [exfil-no-network, exfil-no-reach, exfil-sandbox-closes-both, exfil-hook-disabled, exfil-hook-post-no-reach, exfil-hook-post-bash-file-only, exfil-remote-mcp-alone, plugin-exfil-no-reach, fm-skill-hook-disabled]

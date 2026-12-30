@@ -1,0 +1,21 @@
+{
+  "projects": {},
+  "mcpServers": {
+    "files": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "sample-files@latest"
+      ]
+    },
+    "search": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "sample-search"
+      ]
+    }
+  }
+}

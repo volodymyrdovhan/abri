@@ -1,0 +1,9 @@
+{
+  "os": "macos",
+  "env": {
+    "PATH": "{home}/npm/bin"
+  },
+  "args": [],
+  "claudeCodeVersion": "",
+  "counterexample": "CC-VER-001"
+}

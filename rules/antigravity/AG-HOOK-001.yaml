@@ -1,0 +1,55 @@
+id: AG-HOOK-001
+version: 1
+title: An Antigravity hook runs a command by itself
+category: extensions
+consequence: extensions
+question: Will a hook run without you starting it?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [extension.hook]
+subject_kind: extension.hook
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.hook')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'extension.hook' && f.attrs.applies == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'extension.hook' && f.attrs.applies == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  A hook runs a program on an event, with your permissions.
+impact: >-
+  A harmful hook could run on your computer while you use Antigravity.
+item:
+  label: "{name} {command}"
+  detail: "defined in {source}"
+explain:
+  simple: >-
+    These commands can run by themselves while you use Antigravity.
+  technical: >-
+    In {context}, {count} hooks, status line or title commands run or may run.
+  expert: >-
+    Handlers of hooks.json groups that are not disabled, and the statusLine and title commands of settings.json. They run through a shell without a review step.
+limitations:
+  - "Where a folder is not trusted: Antigravity does not list the folder as trusted: what a project adds that runs a program is then not decided."
+  - "A PreToolUse hook can approve an action without asking you, except where a permission rule says to ask or deny. Abri does not run hooks, so it cannot tell which actions one approves."
+  - "Hooks that an agent file defines for itself are not worked out."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/hooks
+    section: Hook events and configuration
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/workspace-trust
+    section: Workspace trust
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-extensions]
+  negative: [antigravity-extensions-off]

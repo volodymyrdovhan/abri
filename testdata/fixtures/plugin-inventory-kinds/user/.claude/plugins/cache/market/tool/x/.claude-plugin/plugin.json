@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "commands": [
+    "./extra/run.md"
+  ],
+  "lspServers": {
+    "gopls": {
+      "command": "gopls"
+    }
+  }
+}

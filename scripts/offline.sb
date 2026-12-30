@@ -1,0 +1,16 @@
+(version 1)
+; The sandbox `make verify-offline` runs Abri in (spec FR-606): everything is allowed except
+; network access and starting a new process, and either attempt kills the process, so a scan that
+; ignores the failed call is still caught. process-exec stays allowed because sandbox-exec execs
+; the target into its own process; every new process needs a fork, which is denied.
+(allow default)
+;
+; OUT is the sandboxed scan's own, newly made output folder. macOS 27 checks a hard link (how Abri
+; publishes a snapshot and a report) as a unix socket operation on the linked path, so without the
+; exception a scan that only writes its own files is killed. The exception covers regular files
+; only: binding or connecting a socket inside OUT is still denied, and IP traffic and system sockets
+; (DNS among them) are too. File writes are allowed by default (a known gap, not checked here).
+(deny network*
+	(require-not (require-all (subpath (param "OUT")) (vnode-type REGULAR-FILE)))
+	(with send-signal SIGKILL))
+(deny process-fork (with send-signal SIGKILL))

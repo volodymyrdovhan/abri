@@ -1,0 +1,4 @@
+[projects."{home}/work"]
+trust_level = "trusted"
+[sandbox_workspace_write]
+network_access = true

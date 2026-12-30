@@ -1,0 +1,49 @@
+id: AG-EXEC-003
+version: 1
+title: A permission rule lets Antigravity run a command without asking
+category: execution
+consequence: ai-permissions
+question: Does a permission rule let Antigravity run a command without asking you?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [command.rule]
+subject_kind: command.rule
+preconditions:
+  - "facts.exists(f, f.kind == 'command.rule')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'command.rule' && (f.attrs.action == 'command' || f.attrs.action == 'unsandboxed') && f.attrs.effective == 'allow')
+unknown_when: >-
+  facts.exists(f, f.kind == 'command.rule' && f.attrs.effective == 'unknown' && (f.attrs.action == 'unknown' || f.attrs.decision == 'allow' && (f.attrs.action == 'command' || f.attrs.action == 'unsandboxed')))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  An allowed command runs without a prompt, inside the sandbox or outside it.
+impact: >-
+  A mistaken or tricked Antigravity could use an allowed command to act on your computer without asking you.
+item:
+  label: "{prefix}"
+  detail: "effective decision {effective}; from {decision} rule"
+explain:
+  simple: >-
+    A rule lets Antigravity run these commands without asking you.
+  technical: >-
+    In {context}, {count} permission rules allow a command or could not be decided.
+  expert: >-
+    command.rule effective decision in {context}: deny over ask over allow, by leading words. An allow rule covers the command inside and outside the sandbox.
+limitations:
+  - "A longer ask or deny rule may narrow what a rule allows."
+  - "A rule written as a pattern is listed without its text."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/permissions
+    section: Permission rules, presets and precedence
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-rules]
+  negative: [antigravity-strict]

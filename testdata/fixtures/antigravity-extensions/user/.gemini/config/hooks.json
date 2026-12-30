@@ -1,0 +1,15 @@
+{
+  "format": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./format.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

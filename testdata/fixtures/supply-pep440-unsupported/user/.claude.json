@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "server": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "sample==1.0rc1",
+        "sample"
+      ]
+    }
+  }
+}

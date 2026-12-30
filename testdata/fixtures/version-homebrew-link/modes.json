@@ -1,0 +1,5 @@
+{
+  "symlink": {
+    "user/homebrew/bin/claude": "../Caskroom/claude-code/2.1.292/claude"
+  }
+}

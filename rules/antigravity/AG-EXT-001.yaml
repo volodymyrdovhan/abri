@@ -1,0 +1,54 @@
+id: AG-EXT-001
+version: 1
+title: Your Antigravity extensions can start programs, run commands or reach remote endpoints
+category: extension-capability
+consequence: extensions
+question: Which of your Antigravity MCP servers, hooks and plugins can start a program, run a command or reach a remote endpoint?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [extension.capability]
+subject_kind: extension.capability
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.capability')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'extension.capability' && f.attrs.applies == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'extension.capability' && f.attrs.applies == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: info
+severity_rationale: >-
+  This lists what the configuration shows each extension can do, so that a person can see it. It is not a risk by itself.
+impact: >-
+  No direct risk. This lists what the extensions can do: if Antigravity were deceived, or an extension were compromised, each one could start its program, run its command or send what it is given to its web address, with your permissions.
+item:
+  label: "{extension}: {capabilityText}"
+  detail: "{capability}"
+explain:
+  simple: >-
+    These extensions can do more than add text: each one in the list below can start a program, run a command or connect to a remote endpoint.
+  technical: >-
+    In {context}, the configuration of each listed extension shows the capability named beside it.
+  expert: >-
+    extension.capability facts: a stdio MCP server gives starts-program, an HTTP one remote-endpoint, a hook, status line or title command runs-command.
+limitations:
+  - "This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection."
+  - "Skills, agents and rules are not listed here, and neither are the background programs a plugin may bring."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/mcp
+    section: MCP server configuration
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/hooks
+    section: Hook events and configuration
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/build-plugins
+    section: Plugin structure
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-extensions]
+  negative: [antigravity-extensions-off]

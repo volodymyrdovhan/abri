@@ -1,0 +1,8 @@
+{
+  "write": {
+    "user/real-aws-credentials": "stand-in for a credential file (test fixture, not a real credential)"
+  },
+  "symlink": {
+    "user/.aws/credentials": "../real-aws-credentials"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "tool@claude-plugins-official": true
+  }
+}

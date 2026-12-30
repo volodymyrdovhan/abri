@@ -1,0 +1,7 @@
+sandbox_mode = "read-only"
+[features]
+hooks = false
+[[hooks.Stop]]
+[[hooks.Stop.hooks]]
+type = "command"
+command = "notify"

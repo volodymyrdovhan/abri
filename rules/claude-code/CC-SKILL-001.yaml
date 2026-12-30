@@ -1,0 +1,55 @@
+id: CC-SKILL-001
+version: 4
+title: A repository skill or command pre-approves tools
+category: execution
+consequence: ai-permissions
+question: Does a skill or command that comes with a repository pre-approve tools without the folder being trusted?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [instruction.tools]
+subject_kind: instruction.tools
+preconditions:
+  - "facts.exists(f, f.kind == 'instruction.tools')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'instruction.tools' && f.attrs.result == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'instruction.tools' && f.attrs.result == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: A skill that comes with a repository can let Claude use tools without asking before the folder is trusted.
+impact: >-
+  A skill in a repository could let Claude run commands or change files without asking you, as
+  soon as the skill is used.
+item:
+  label: >-
+    {path}
+  detail: >-
+    lets Claude use {summary}; tools: {tools}
+explain:
+  simple: >-
+    These skills or commands let Claude use tools without asking, and the folder does not have to be
+    trusted first.
+  technical: >-
+    The allowed-tools field grants the listed tools while the skill runs. Workspace trust does not
+    gate this field, so it applies in claude -p runs and before the folder is trusted.
+  expert: >-
+    Reports the tools named in the allowed-tools field, reduced as permission rules are. A skill's
+    own grant lasts for the turn that invokes it, and the user's permission settings still govern
+    tools that are not listed.
+limitations:
+  - The grant applies when the skill or command is invoked, not at the start of a session.
+  - Skills and commands in the user's own folder, the managed folder and synced from claude.ai are listed and not reported.
+  - With allowManagedPermissionRulesOnly set, Claude Code ignores the field from 2.1.282; below that version, or with the version unknown, the effect is not established and the result is unknown.
+  - Nested skills in subfolders of a project are not assessed.
+sources:
+  - url: https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill
+    section: Pre-approve tools for a skill
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
+    section: What runs before you trust a folder
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [skill-tools-project-bash, skill-tools-plugin-project, command-tools-project]
+  negative: [skill-tools-user, skill-tools-managed-lock, skill-tools-lock-old, skill-tools-frontmatter-rejected, skill-tools-synced]

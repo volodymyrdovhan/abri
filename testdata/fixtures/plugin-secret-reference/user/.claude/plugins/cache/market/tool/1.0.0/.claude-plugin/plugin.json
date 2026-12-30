@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "userConfig": {
+    "API_KEY": {
+      "type": "string",
+      "sensitive": true
+    }
+  }
+}

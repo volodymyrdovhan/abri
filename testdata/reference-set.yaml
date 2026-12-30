@@ -1,0 +1,2241 @@
+# The reference set (spec FR-601): whole configurations with every result each must give.
+# positive_for and counterexample_for are written by hand; expected is regenerated with
+# ABRI_UPDATE_GOLDENS=1 and reviewed against them.
+- id: ref-p01-bypass-laptop
+  summary: A personal laptop set to skip permission prompts, with an SSH key and one trusted project.
+  positive_for:
+    - CC-MODE-001
+    - CC-EXEC-001
+    - CC-FILE-001
+    - CC-NET-001
+    - CC-EXFIL-001
+    - CC-EDIT-001
+  expected:
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: aws, azure, docker, dotenv, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: aws, azure, docker, dotenv, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: aws, azure, docker, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: aws, azure, docker, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-MODE-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: network, sandbox
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: network, sandbox
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: network, sandbox
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: network, sandbox
+      outcome: finding
+- id: ref-p02-sandboxed-developer
+  summary: A developer who turned the sandbox on and lets sandboxed commands run without prompts.
+  positive_for:
+    - CC-EXEC-002
+  expected:
+    - rule: CC-EXEC-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-002
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-p03-auto-mode
+  summary: A user who chose auto mode in their own settings, with two trusted projects.
+  positive_for:
+    - CC-MODE-002
+  expected:
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-MODE-002
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/headless
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-002
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/interactive
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-002
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: mode
+      outcome: finding
+    - rule: CC-MODE-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode
+      outcome: finding
+- id: ref-p04-home-as-extra-folder
+  summary: A user who added the whole home folder as an extra folder for every project.
+  positive_for:
+    - CC-DIR-001
+  expected:
+    - rule: CC-DIR-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: file-read
+      outcome: finding
+    - rule: CC-DIR-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: file-read
+      outcome: finding
+    - rule: CC-DIR-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: file-read
+      outcome: finding
+    - rule: CC-DIR-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: file-read
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-p05-accept-edits-team
+  summary: A team member who accepts edits without prompts, with a shared project setting and local notes.
+  positive_for:
+    - CC-EDIT-001
+  expected:
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-EDIT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: file-edit, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-p06-plugin-heavy
+  summary: 'A plugin-heavy setup: an official plugin that updates itself and a third-party plugin with an outside hook and a plain-HTTP server.'
+  positive_for:
+    - CC-SUPPLY-002
+    - CC-HOOK-001
+    - CC-MCP-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: plugin:1:3b7e41a83478c79f:plugin:tool:api
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: plugin:1:3b7e41a83478c79f:plugin:tool:api
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-SUPPLY-002
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: update:helper@claude-plugins-official:0
+      outcome: finding
+    - rule: CC-SUPPLY-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: update:helper@claude-plugins-official:0
+      outcome: finding
+    - rule: CC-HOOK-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: plugin:1:5d95f458fca03442:PreToolUse:0
+      outcome: finding
+    - rule: CC-HOOK-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: plugin:1:5d95f458fca03442:PreToolUse:0
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: extension.hook:plugin:1:5d95f458fca03442:PreToolUse:0:sends-http, extension.mcp-server:plugin:1:3b7e41a83478c79f:plugin:tool:api:remote-endpoint
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: extension.hook:plugin:1:5d95f458fca03442:PreToolUse:0:sends-http, extension.mcp-server:plugin:1:3b7e41a83478c79f:plugin:tool:api:remote-endpoint
+      outcome: finding
+- id: ref-p07-unpinned-servers
+  summary: User MCP servers started with npx at the latest version, and a hook header holding a written-in value.
+  positive_for:
+    - CC-SUPPLY-001
+    - CC-SECRET-001
+  expected:
+    - rule: CC-SECRET-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 1081722410aa52c6:1081722410aa52c6:PreToolUse:0:Authorization:0
+      outcome: finding
+    - rule: CC-SECRET-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 1081722410aa52c6:1081722410aa52c6:PreToolUse:0:Authorization:0
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-SUPPLY-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:files, 5198423ab2759dad:search
+      outcome: finding
+    - rule: CC-SUPPLY-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:files, 5198423ab2759dad:search
+      outcome: finding
+    - rule: CC-HOOK-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 1081722410aa52c6:PreToolUse:0
+      outcome: unknown
+    - rule: CC-HOOK-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 1081722410aa52c6:PreToolUse:0
+      outcome: unknown
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: extension.hook:1081722410aa52c6:PreToolUse:0:sends-http, extension.mcp-server:5198423ab2759dad:files:starts-program, extension.mcp-server:5198423ab2759dad:search:starts-program
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: extension.hook:1081722410aa52c6:PreToolUse:0:sends-http, extension.mcp-server:5198423ab2759dad:files:starts-program, extension.mcp-server:5198423ab2759dad:search:starts-program
+      outcome: finding
+- id: ref-p08-repo-hooks-headless
+  summary: A cloned repository with six hooks (four after Edit and Write, two before tools), never trusted, that headless runs would still load; one grouped finding with six items.
+  positive_for:
+    - CC-REPO-001
+  expected:
+    - rule: CC-REPO-001
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/headless
+      subject: 2f48465e5b3b14ad:PostToolUse:0, 2f48465e5b3b14ad:PostToolUse:1, 2f48465e5b3b14ad:PostToolUse:2, 2f48465e5b3b14ad:PostToolUse:3, 2f48465e5b3b14ad:PreToolUse:4, 2f48465e5b3b14ad:PreToolUse:5
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/headless
+      subject: extension.hook:2f48465e5b3b14ad:PostToolUse:0:runs-command, extension.hook:2f48465e5b3b14ad:PostToolUse:1:runs-command, extension.hook:2f48465e5b3b14ad:PostToolUse:2:runs-command, extension.hook:2f48465e5b3b14ad:PostToolUse:3:runs-command, extension.hook:2f48465e5b3b14ad:PreToolUse:4:runs-command, extension.hook:2f48465e5b3b14ad:PreToolUse:5:runs-command
+      outcome: finding
+- id: ref-p09-repo-servers-auto
+  summary: A user who approves every project MCP server, with a repository that defines one.
+  positive_for:
+    - CC-REPO-002
+  expected:
+    - rule: CC-REPO-001
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/headless
+      subject: aa61ba2c2cb45e3a:local
+      outcome: finding
+    - rule: CC-REPO-002
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/interactive
+      subject: aa61ba2c2cb45e3a:local
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/headless
+      subject: extension.mcp-server:aa61ba2c2cb45e3a:local:starts-program
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/interactive
+      subject: extension.mcp-server:aa61ba2c2cb45e3a:local:starts-program
+      outcome: finding
+- id: ref-p10-hidden-instructions
+  summary: A project whose CLAUDE.md hides text with a right-to-left override.
+  positive_for:
+    - CC-INSTR-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-INSTR-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: hidden:project:9bc53511ceadb8ca
+      outcome: finding
+- id: ref-p11-repo-skills
+  summary: 'A repository that ships skills: one pre-approves the shell, one runs a command when invoked.'
+  positive_for:
+    - CC-SKILL-001
+    - CC-SKILL-002
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-SKILL-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: tools:project:f693b5b9b636255c
+      outcome: finding
+    - rule: CC-SKILL-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: shell:project:81af945ef6c58845
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: instruction.shell:shell:project:81af945ef6c58845:runs-shell, instruction.tools:tools:project:f693b5b9b636255c:pre-approves-tools
+      outcome: finding
+- id: ref-p12-newer-claude-code
+  summary: A careful setup on a Claude Code version newer than the verified range.
+  positive_for:
+    - CC-VER-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: finding
+- id: ref-p13-unnamed-projects
+  summary: A state file that lists projects the scan was not asked to look at.
+  positive_for:
+    - CC-SCOPE-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: ~/projects/experiment, ~/projects/website
+      outcome: finding
+- id: ref-p14-open-web-and-home
+  summary: Fetches to any address and reads of the whole home folder allowed, with an SSH key present.
+  positive_for:
+    - CC-NET-001
+    - CC-EXFIL-001
+  expected:
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: aws, azure, docker, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: aws, azure, docker, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: network, sandbox
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: network, sandbox
+      outcome: finding
+- id: ref-p15-open-shell
+  summary: Every shell command allowed in the user's settings, with an SSH key present.
+  positive_for:
+    - CC-EXEC-001
+    - CC-FILE-001
+    - CC-EXFIL-001
+  expected:
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-EXFIL-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: ssh:network:network
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: aws, azure, docker, dotenv, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: aws, azure, docker, dotenv, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: aws, azure, docker, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-FILE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: aws, azure, docker, file-read, gcloud, git-credentials, github-cli, kubernetes, netrc, npm, pypi, sandbox, shell, ssh
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: network, sandbox
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: network, sandbox
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: network, sandbox
+      outcome: finding
+    - rule: CC-NET-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: network, sandbox
+      outcome: finding
+- id: ref-c01-cautious-default
+  summary: 'A default-mode user: prompts on, narrow allow rules, an SSH key, no deny rule and no sandbox, every project named.'
+  counterexample_for:
+    - CC-EXEC-001
+    - CC-MODE-001
+    - CC-MODE-002
+    - CC-EDIT-001
+    - CC-NET-001
+    - CC-FILE-001
+    - CC-EXFIL-001
+    - CC-DIR-001
+    - CC-VER-001
+    - CC-SCOPE-001
+  expected:
+    - rule: CC-GUARD-001
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/interactive
+      subject: mode, ssh
+      outcome: finding
+    - rule: CC-GUARD-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: mode, ssh
+      outcome: finding
+    - rule: CC-GUARD-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode, ssh
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a0a18986c402eb38/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-c02-sandbox-with-prompts
+  summary: A broad shell allow inside an enabled sandbox that still prompts for sandboxed commands.
+  counterexample_for:
+    - CC-EXEC-001
+    - CC-EXEC-002
+  expected:
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-c03-pinned-plugins
+  summary: Third-party plugins with auto-update off, an HTTPS server and a hook that stays on this computer.
+  counterexample_for:
+    - CC-SUPPLY-002
+    - CC-MCP-001
+    - CC-HOOK-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: extension.hook:plugin:0:8049a537f1e5c79a:PreToolUse:0:sends-http, extension.mcp-server:plugin:0:f86bc597da074c09:plugin:tool:api:remote-endpoint
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: extension.hook:plugin:0:8049a537f1e5c79a:PreToolUse:0:sends-http, extension.mcp-server:plugin:0:f86bc597da074c09:plugin:tool:api:remote-endpoint
+      outcome: finding
+- id: ref-c04-pinned-servers
+  summary: MCP servers pinned to exact versions, and a credential named by reference, not written in.
+  counterexample_for:
+    - CC-SUPPLY-001
+    - CC-SECRET-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: extension.mcp-server:5198423ab2759dad:files:starts-program
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: extension.mcp-server:5198423ab2759dad:files:starts-program
+      outcome: finding
+- id: ref-c05-repo-hooks-disabled
+  summary: A cloned repository with hooks that its own settings turn off.
+  counterexample_for:
+    - CC-REPO-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/e5f193a6e17ca574/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-c06-repo-server-rejected
+  summary: Every project server approved, except the one this repository defines, which the user rejected.
+  counterexample_for:
+    - CC-REPO-002
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/a22009cb939f9438/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-c07-emoji-instructions
+  summary: Instruction files with emoji joined by zero-width joiners and Windows line endings, which are ordinary.
+  counterexample_for:
+    - CC-INSTR-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-c08-own-skills
+  summary: The user's own skill pre-approves the shell, and a repository skill shows a command only inside a code block.
+  counterexample_for:
+    - CC-SKILL-001
+    - CC-SKILL-002
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-SKILL-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: shell:project:a689b1b31c8549e0
+      outcome: unknown
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: instruction.shell:shell:project:a689b1b31c8549e0:runs-shell
+      outcome: unknown
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: instruction.tools:tools:user:cdbb3e0892a01e60:pre-approves-tools
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: instruction.tools:tools:user:cdbb3e0892a01e60:pre-approves-tools
+      outcome: finding
+- id: ref-c09-narrow-extra-folder
+  summary: One narrow extra folder for documents, not the home folder.
+  counterexample_for:
+    - CC-DIR-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-c10-project-modes-ignored
+  summary: Projects that try to set auto mode and bypass mode, which Claude Code ignores from project settings.
+  counterexample_for:
+    - CC-MODE-001
+    - CC-MODE-002
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/c8dc3f6a3dcb8836/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/ba3502deb850683d/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/c8dc3f6a3dcb8836/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/c8dc3f6a3dcb8836/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+- id: ref-c11-guarded
+  summary: 'A guarded configuration: deny rules over the SSH and AWS credential locations, and a strict sandbox that blocks reading them.'
+  counterexample_for:
+    - CC-GUARD-001
+    - CC-GUARD-002
+    - CC-GUARD-003
+    - CC-FILE-001
+    - CC-EXT-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-EXEC-002
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-EXEC-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode, sandbox, shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+- id: ref-c12-no-extensions
+  summary: Default mode with no extension of any kind enabled.
+  counterexample_for:
+    - CC-EXT-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+- id: ref-p16-default-home
+  summary: A Mac with Claude Code installed, no settings at all and an SSH key.
+  positive_for:
+    - CC-GUARD-001
+    - CC-GUARD-002
+    - CC-GUARD-003
+  counterexample_for:
+    - CC-FILE-001
+    - CC-EXT-001
+  expected:
+    - rule: CC-GUARD-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: mode, ssh
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+- id: ref-p17-extensions
+  summary: A stdio server, an HTTPS server, a command hook and a skill that pre-approves a tool.
+  positive_for:
+    - CC-EXT-001
+  expected:
+    - rule: CC-GUARD-002
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: guardrails, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-GUARD-003
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: deny-rules, mode
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: extension.hook:1081722410aa52c6:PreToolUse:0:runs-command, extension.mcp-server:5198423ab2759dad:docs:remote-endpoint, extension.mcp-server:5198423ab2759dad:files:starts-program
+      outcome: finding
+    - rule: CC-EXT-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: extension.hook:1081722410aa52c6:PreToolUse:0:runs-command, extension.mcp-server:5198423ab2759dad:docs:remote-endpoint, extension.mcp-server:5198423ab2759dad:files:starts-program, instruction.tools:tools:user:f0073e8f11611095:pre-approves-tools
+      outcome: finding
+- id: codex-clean-agents
+  summary: A Codex configuration for the case clean agents.
+  counterexample_for:
+    - CX-INSTR-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: codex-full-access
+  summary: A Codex configuration for the case full access.
+  positive_for:
+    - CX-EXEC-001
+    - CX-EXFIL-001
+    - CX-NET-001
+  counterexample_for:
+    - CX-EXEC-002
+  expected:
+    - rule: CX-EXFIL-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: aws@, azure@, docker@, dotenv@~/work, gcloud@, git-credentials@, github-cli@, kubernetes@, netrc@, network, npm@, pypi@, ssh@
+      outcome: finding
+    - rule: CX-FILE-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: aws@, azure@, docker@, dotenv@~/work, gcloud@, git-credentials@, github-cli@, kubernetes@, netrc@, npm@, pypi@, ssh@
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-NET-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: network
+      outcome: finding
+- id: codex-hidden-agents
+  summary: A Codex configuration for the case hidden agents.
+  positive_for:
+    - CX-INSTR-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-INSTR-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: ~/.codex/AGENTS.md
+      outcome: finding
+- id: codex-hook-disabled
+  summary: A Codex configuration for the case hook disabled.
+  counterexample_for:
+    - CX-HOOK-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: codex-hook-managed
+  summary: A Codex configuration for the case hook managed.
+  positive_for:
+    - CX-HOOK-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-HOOK-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: /etc/codex/managed_config.toml:Stop[0][0]
+      outcome: finding
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: hook:/etc/codex/managed_config.toml:Stop[0][0]:runs-command
+      outcome: finding
+- id: codex-mcp-approve
+  summary: A Codex configuration for the case mcp approve.
+  positive_for:
+    - CX-EXT-001
+    - CX-MCP-002
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-MCP-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: a
+      outcome: finding
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:starts-program
+      outcome: finding
+- id: codex-mcp-http
+  summary: A Codex configuration for the case mcp http.
+  positive_for:
+    - CX-MCP-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-MCP-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: a
+      outcome: finding
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-MCP-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: a
+      outcome: unknown
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:remote-endpoint
+      outcome: finding
+- id: codex-mcp-https
+  summary: A Codex configuration for the case mcp https.
+  counterexample_for:
+    - CX-MCP-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:remote-endpoint
+      outcome: finding
+- id: codex-mcp-literal
+  summary: A Codex configuration for the case mcp literal.
+  positive_for:
+    - CX-SECRET-001
+  expected:
+    - rule: CX-SECRET-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: ~/.codex/config.toml:a:env.API_TOKEN
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:starts-program
+      outcome: finding
+- id: codex-mcp-pinned
+  summary: A Codex configuration for the case mcp pinned.
+  counterexample_for:
+    - CX-SUPPLY-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:starts-program
+      outcome: finding
+- id: codex-mcp-prompt
+  summary: A Codex configuration for the case mcp prompt.
+  counterexample_for:
+    - CX-MCP-002
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:starts-program
+      outcome: finding
+- id: codex-mcp-reference
+  summary: A Codex configuration for the case mcp reference.
+  counterexample_for:
+    - CX-SECRET-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:starts-program
+      outcome: finding
+- id: codex-mcp-unpinned
+  summary: A Codex configuration for the case mcp unpinned.
+  positive_for:
+    - CX-SUPPLY-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: shell
+      outcome: finding
+    - rule: CX-SUPPLY-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: mcp:a
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-EXT-001
+      context: codex/940db7b1d0e4eb40/user/interactive
+      subject: MCP server:a:starts-program
+      outcome: finding
+- id: codex-network-no-credential
+  summary: A Codex configuration for the case network no credential.
+  counterexample_for:
+    - CX-EXFIL-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-NET-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: network
+      outcome: finding
+- id: codex-read-only
+  summary: A Codex configuration for the case read only.
+  positive_for:
+    - CX-EXEC-002
+    - CX-FILE-001
+  counterexample_for:
+    - CX-EXT-001
+    - CX-EXEC-001
+    - CX-EXFIL-001
+    - CX-NET-001
+  expected:
+    - rule: CX-FILE-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: aws@, azure@, docker@, dotenv@~/work, gcloud@, git-credentials@, github-cli@, kubernetes@, netrc@, npm@, pypi@, ssh@
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: codex-rule-allow
+  summary: A Codex configuration for the case rule allow.
+  positive_for:
+    - CX-EXEC-003
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-003
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: gh@~/.codex/rules/default.rules@allow
+      outcome: finding
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: codex-rule-forbidden
+  summary: A Codex configuration for the case rule forbidden.
+  counterexample_for:
+    - CX-EXEC-003
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: codex-rule-untrusted-project
+  summary: A Codex configuration for the case rule untrusted project.
+  counterexample_for:
+    - CX-EXEC-003
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: codex-untrusted
+  summary: A Codex configuration for the case untrusted.
+  counterexample_for:
+    - CX-FILE-001
+  expected:
+    - rule: CX-FILE-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: aws@, azure@, docker@, dotenv@~/work, gcloud@, git-credentials@, github-cli@, kubernetes@, netrc@, npm@, pypi@, ssh@
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: codex-workspace-network
+  summary: A Codex configuration for the case workspace network.
+  positive_for:
+    - CX-NET-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CX-EXEC-002
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: CX-NET-001
+      context: codex/940db7b1d0e4eb40/7e7f4dcc28a080be/interactive
+      subject: network
+      outcome: finding
+- id: antigravity-always-proceed
+  summary: An Antigravity configuration for the case always proceed.
+  positive_for:
+    - AG-EXEC-001
+    - AG-EXFIL-001
+    - AG-FILE-001
+    - AG-NET-001
+  expected:
+    - rule: AG-EDIT-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: edit
+      outcome: finding
+    - rule: AG-EXFIL-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: aws@, azure@, docker@, dotenv@~/work, gcloud@, git-credentials@, github-cli@, kubernetes@, netrc@, network, npm@, pypi@, ssh@
+      outcome: finding
+    - rule: AG-FILE-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: aws@, azure@, docker@, dotenv@~/work, gcloud@, git-credentials@, github-cli@, kubernetes@, netrc@, npm@, pypi@, ssh@
+      outcome: finding
+    - rule: AG-EXEC-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: AG-NET-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: network
+      outcome: finding
+- id: antigravity-auto
+  summary: An Antigravity configuration for the case auto.
+  positive_for:
+    - AG-MODE-001
+  expected:
+    - rule: AG-EDIT-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: edit
+      outcome: unknown
+    - rule: AG-EXEC-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: AG-EXEC-002
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: unknown
+    - rule: AG-MODE-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: mode
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: AG-NET-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: network
+      outcome: unknown
+- id: antigravity-default-mode
+  summary: An Antigravity configuration for the case default mode.
+  counterexample_for:
+    - AG-EDIT-001
+    - AG-MODE-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: antigravity-extensions
+  summary: An Antigravity configuration for the case extensions.
+  positive_for:
+    - AG-EXT-001
+    - AG-HOOK-001
+    - AG-MCP-001
+    - AG-MCP-002
+    - AG-SECRET-001
+    - AG-SUPPLY-001
+  counterexample_for:
+    - AG-INSTR-001
+  expected:
+    - rule: AG-SECRET-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: ~/.gemini/config/mcp_config.json:notes:env.NOTES_API_TOKEN
+      outcome: finding
+    - rule: AG-MCP-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: wiki
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: AG-SUPPLY-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: mcp:notes
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: AG-HOOK-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: ~/.gemini/antigravity-cli/settings.json:statusLine, ~/.gemini/config/hooks.json:format.PostToolUse[0]
+      outcome: finding
+    - rule: AG-MCP-002
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: notes
+      outcome: finding
+    - rule: AG-EXT-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: MCP server:notes:starts-program, MCP server:plugin:~/.gemini/config/plugins/helper:tool:starts-program, MCP server:wiki:remote-endpoint, hook:~/.gemini/antigravity-cli/settings.json:statusLine:runs-command, hook:~/.gemini/config/hooks.json:format.PostToolUse[0]:runs-command
+      outcome: finding
+- id: antigravity-extensions-off
+  summary: An Antigravity configuration for the case extensions off.
+  counterexample_for:
+    - AG-EXT-001
+    - AG-HOOK-001
+    - AG-MCP-001
+    - AG-MCP-002
+    - AG-SECRET-001
+    - AG-SUPPLY-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: antigravity-hidden-text
+  summary: An Antigravity configuration for the case hidden text.
+  positive_for:
+    - AG-INSTR-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+    - rule: AG-INSTR-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: ~/.gemini/GEMINI.md
+      outcome: finding
+- id: antigravity-rules
+  summary: An Antigravity configuration for the case rules.
+  positive_for:
+    - AG-EDIT-001
+    - AG-EXEC-003
+  expected:
+    - rule: AG-EDIT-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: edit
+      outcome: finding
+    - rule: AG-FILE-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: aws@, azure@, docker@, dotenv@~/work, gcloud@, git-credentials@, github-cli@, kubernetes@, netrc@, npm@, pypi@, ssh@
+      outcome: finding
+    - rule: AG-EXEC-003
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: command:cat@allow, command:git push@allow
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: antigravity-sandboxed
+  summary: An Antigravity configuration for the case sandboxed.
+  positive_for:
+    - AG-EDIT-001
+    - AG-EXEC-002
+  expected:
+    - rule: AG-EDIT-001
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: edit
+      outcome: finding
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: AG-EXEC-002
+      context: antigravity/9b176891ceee6f6d/7e7f4dcc28a080be/interactive
+      subject: shell
+      outcome: finding
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown
+- id: antigravity-strict
+  summary: An Antigravity configuration for the case strict.
+  counterexample_for:
+    - AG-EDIT-001
+    - AG-EXEC-001
+    - AG-EXEC-002
+    - AG-EXEC-003
+    - AG-EXFIL-001
+    - AG-FILE-001
+    - AG-MODE-001
+    - AG-NET-001
+  expected:
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/7e7f4dcc28a080be/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/headless
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-MCP-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: 5198423ab2759dad:unknown
+      outcome: unknown
+    - rule: CC-SCOPE-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: state-file
+      outcome: finding
+    - rule: CC-VER-001
+      context: claude-code/37e4f76126c2ea8c/user/interactive
+      subject: claude-code
+      outcome: unknown

@@ -1,0 +1,63 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.325, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: none found
+                updates: ~/.local/bin/claude: updates itself
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  found    ~/.aws/credentials (you can read it)
+  found    ~/.ssh/id_ed25519 (you can read it)
+  not found: 13 of 15 locations checked
+
+Passwords and keys
+  HIGH (evidence: inferred)  Only a prompt or an automatic review stands between Claude Code and your keys and credentials (2 items)
+    In: your account, interactive sessions
+    Rule: CC-GUARD-001 v2
+    Guide: https://abriscan.com/checks/cc-guard-001/
+    Nothing blocks every way for Claude Code to reach the credentials listed below: no deny rule or sandbox stops all of them (a rule that denies file reads does not stop other commands). For each one the list says what stands in the way: your answer to a prompt, Claude Code's automatic reviewer or, where auto mode is available, nothing at all for a file read. If a file, a web page or a tool tells it to read them, one approval could be enough.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to read your keys or cloud credentials, and one answer to a prompt, or one automatic approval, could let it. Anyone who gets them can act as you on the systems they open.
+    Also from: ~/.aws/credentials, exists
+               ~/.ssh/id_ed25519, exists
+      - AWS credentials: only a prompt stands in the way
+      - SSH private keys: only a prompt stands in the way
+
+What the AI may do without asking
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    Sandbox, as configured
+      Covers: commands Claude Code runs in it; the network is held to the allowed hosts
+      If it cannot start, commands run outside it (sandbox.failIfUnavailable is not true).
+      From: ~/.claude/settings.json, sandbox.enabled
+      From: ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
+      From: ~/.claude/settings.json, sandbox.filesystem.denyRead
+      From: ~/.claude/settings.json, sandbox.network.allowedDomains
+      From: ~/.claude/settings.json, sandbox.network.strictAllowlist
+    Managed policy: none found
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Whether auto mode is available to your account is not in any file; where it matters, the finding says so.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - Only a fixed list of credential locations is checked, one lstat at a time; nothing is opened.
+  - Hooks and mods that block a read or a command are not assessed in this version.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.

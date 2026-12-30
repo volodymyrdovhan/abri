@@ -1,0 +1,8 @@
+{
+  "managedSourcesBehavior": "merge",
+  "permissions": {
+    "deny": [
+      "Bash"
+    ]
+  }
+}

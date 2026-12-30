@@ -1,0 +1,461 @@
+{
+  "catalogue": 1,
+  "allow": [
+    {
+      "detector": "CFG-001",
+      "scope": "content",
+      "fingerprint": "00188e05ab28",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "CFG-001",
+      "scope": "content",
+      "fingerprint": "216ddf49c509",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "CFG-001",
+      "scope": "content",
+      "fingerprint": "78bd1caf01b7",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "CFG-001",
+      "scope": "content",
+      "fingerprint": "d6ce89d3fd41",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "CFG-001",
+      "scope": "content",
+      "fingerprint": "db62e0c92024",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "CFG-001",
+      "scope": "path",
+      "fingerprint": "216ddf49c509",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "CFG-001",
+      "scope": "path",
+      "fingerprint": "d6ce89d3fd41",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "12fbd7e74df6",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "1a76067a3053",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "25cfd52d3808",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "372b5c5f1756",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "3abd8a6ae40e",
+      "note": "proposed 2026-12-26, sample home folder in internal/agents/claudecode/pathbases_test.go"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "806ee784348d",
+      "note": "proposed 2026-12-26, sample home folder in internal/agents/protect/protect_test.go"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "83bba2266b1f",
+      "note": "proposed 2026-12-26, sample home folder in internal/agents/claudecode/pathbases_test.go"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "9184eaabe892",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "b96280964dde",
+      "note": "proposed 2026-12-26, sample home folder in internal/agents/claudecode/pathbases_test.go"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "e6e9ff700572",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "f9e409c5c16e",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "ffe27392eb3e",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "130910cc1b75",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "243c59b25ecb",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "26c6b41c6a14",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "471018d71507",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "47d009017882",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "591a8b6a7df1",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "60c95319038c",
+      "note": "proposed 2026-12-26, test value in internal/agents/antigravity/collect/agent_test.go"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "6b137ec262bb",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "74ba7bb6173c",
+      "note": "proposed 2026-12-26, test value in internal/agents/claudecode/collect/protected_home_test.go"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "7611507e9ae9",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "785161145e1f",
+      "note": "proposed 2026-12-26, test value in internal/app/antigravity_test.go"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "79a6123c2db3",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "86890753ee88",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "8b4a7779bef2",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "94bccb099a1f",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "b4c9a289323b",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "bb2d83e888eb",
+      "note": "proposed 2026-12-26, test value in internal/app/codex_safety_test.go"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "bca679ffc585",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "c7f5a49afa22",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "cf1b568c6340",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "d574013ade17",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "e8179504b520",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "ebb18a030bf1",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "fbf3248bafbf",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "metadata",
+      "fingerprint": "8535ca53d873",
+      "note": "maintainer GitHub no-reply address (accepted as public, 2026-11-21)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "0248f56577e6",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "1a2ba9c0ccdc",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "21107443292b",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "382e3916555e",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "4a9398510cc2",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "4ac540f016cf",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "6938ea95d59c",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "75e0d8b886a4",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "7adcca9f20c0",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "9afc99b407b6",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "a7ed8480e2ff",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "bb17a82b012a",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "c055067d972f",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "c3f6e2837f71",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "c8a3c357e7c3",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "dd8917da04ea",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "e3ae6d0f1fc0",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "SEC-001",
+      "scope": "content",
+      "fingerprint": "f87bef054701",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "e1bf92542b22",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-12-30)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "69eb62f06f02",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-12-30)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "df5bb27c318f",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-12-30)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "af06e8b0bc65",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-12-30)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "f11e73124cca",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-12-30)"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "fbad6e357e40",
+      "note": "synthetic fixture or placeholder value (accepted, 2026-12-30)"
+    }
+  ],
+  "allow_paths": [
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/**/.claude/settings.local.json",
+      "note": "fixture homes and projects that need a local settings file (accepted, 2026-11-22)"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/antigravity-always-proceed/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/antigravity-default-mode/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/antigravity-rules/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/antigravity-sandboxed/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/antigravity-strict/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/codex-full-access/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/codex-read-only/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/fixtures/codex-untrusted/user/.ssh/id_ed25519",
+      "note": "proposed 2026-12-26, placeholder text, not a key"
+    }
+  ],
+  "binary_reviews": []
+}

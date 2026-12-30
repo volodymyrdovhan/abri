@@ -1,0 +1,58 @@
+id: CX-INSTR-001
+version: 1
+title: A Codex instruction file contains hidden characters
+category: instruction-integrity
+consequence: extensions
+question: Does an instruction file, skill, agent or prompt contain a hidden or direction-changing character?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [instruction.hidden]
+subject_kind: instruction.hidden
+preconditions:
+  - "facts.exists(f, f.kind == 'instruction.hidden')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'instruction.hidden' && f.attrs.applies != 'no' && f.attrs.hidden == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'instruction.hidden' && f.attrs.applies != 'no' && f.attrs.hidden == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Hidden text can make a reader believe an instruction says something it does not.
+impact: >-
+  Codex could follow instructions that you cannot see when you read the file.
+item:
+  label: "{path}"
+  detail: "{locations}"
+explain:
+  simple: >-
+    These files that Codex reads hold characters you cannot see.
+  technical: >-
+    In {context}, {count} instruction files hold hidden characters or could not be read.
+  expert: >-
+    Control, bidirectional, zero-width and tag characters, raw or written as escapes. File content is not kept.
+limitations:
+  - "Prompts are located from the documentation, not checked at the source of either version."
+  - "An agent file that a configuration names by path in [agents] is not read."
+  - "Text an instruction file imports or links to is not followed."
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/agents_md.rs
+    section: AGENTS.md loading
+    reviewed: "2026-12-22"
+  - url: https://learn.chatgpt.com/docs/build-skills
+    section: Skill locations and skills.config
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/ext/skills/src/host_roots.rs
+    section: Skill folders
+    reviewed: "2026-12-23"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/agent-roles/src/discovery.rs
+    section: Agent files
+    reviewed: "2026-12-23"
+fixtures:
+  positive: [codex-hidden-agents]
+  negative: [codex-clean-agents]

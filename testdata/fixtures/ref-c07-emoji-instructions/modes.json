@@ -1,0 +1,8 @@
+{
+  "mkdir": [
+    "user/projects/app/.git"
+  ],
+  "write": {
+    "user/projects/app/CLAUDE.md": "Team: \ud83d\udc68\u200d\ud83d\udcbb and \ud83d\udc69\u200d\ud83d\udcbb\r\nShip on Fridays.\r\n"
+  }
+}

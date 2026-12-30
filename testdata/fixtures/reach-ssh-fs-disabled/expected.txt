@@ -1,0 +1,82 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: none found
+                updates: ~/.local/bin/claude: updates itself
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  found    ~/.ssh/id_ed25519 (you can read it)
+  not found: 14 of 15 locations checked
+
+Passwords and keys
+  HIGH (evidence: configured)  Claude Code can read your keys and credentials without asking
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-FILE-001 v5
+    Guide: https://abriscan.com/checks/cc-file-001/
+    From: ~/.claude/settings.json, sandbox.enabled
+          ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
+          ~/.claude/settings.json, sandbox.filesystem.disabled
+          ~/.claude/settings.json, sandbox.filesystem.denyRead
+          ~/.ssh/id_ed25519, exists
+    Claude Code can read SSH private keys on this computer without asking you. If a file, a web page or a tool tells it to, it could read them.
+    What could happen: If Claude Code were deceived or wrong, it could read your keys or cloud credentials without asking. Anyone who gets them can act as you on the systems they open.
+
+What the AI may do without asking
+  HIGH (evidence: configured)  Claude Code may run arbitrary commands without asking
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-EXEC-001 v6
+    Guide: https://abriscan.com/checks/cc-exec-001/
+    From: ~/.claude/settings.json, sandbox.enabled
+          ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
+          ~/.claude/settings.json, sandbox.filesystem.disabled
+          ~/.claude/settings.json, sandbox.filesystem.denyRead
+          ~/.claude/settings.json, permissions.defaultMode (decides)
+    Claude Code can run almost any command on this computer without asking you first. Such a command can read, change or delete your files and send them to the internet. If a web page, a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such as for deleting whole system folders, would still stop it.
+    What could happen: A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    Sandbox for the network only, as configured
+      Covers: the network access of commands; file isolation is off
+      If it cannot start, commands run outside it (sandbox.failIfUnavailable is not true).
+      From: ~/.claude/settings.json, sandbox.enabled
+      From: ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
+      From: ~/.claude/settings.json, sandbox.filesystem.disabled
+      From: ~/.claude/settings.json, sandbox.filesystem.denyRead
+    Managed policy: none found
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Key files with other names are not found; only the fixed list of locations is checked.
+  - Broad shell rules other than cat, head, tail, sed and tee are not examined.
+  - A deny pattern that does not clearly cover a location is ignored, and an allow pattern that might cover it makes the result not decided.
+  - Where the only doubt is whether auto mode is available to your account, CC-GUARD-001 reports the credential instead of this rule.
+  - Locations are checked one lstat at a time and never opened, so one changed while the scan runs may be described as it was.
+  - Access control lists are not read; permission bits that allow access are taken as readable, and bits that deny make the result not decided.
+  - Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Hooks and mods that block commands are not assessed in this version.
+  - A project's own sandbox settings are assumed to apply without workspace trust; the documentation does not say.
+  - Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.

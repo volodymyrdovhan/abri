@@ -1,0 +1,47 @@
+id: AG-EXFIL-001
+version: 1
+title: Antigravity could read your secrets and send them out
+category: reach
+consequence: secrets
+question: Could Antigravity read a credential and send it out without asking you?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [capability.network, resource.sensitive]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.network')"
+exclusions: []
+when: >-
+  facts.exists(n, n.kind == 'capability.network' && n.attrs.result == 'allowed') && facts.exists(s, s.kind == 'resource.sensitive' && s.attrs.reachable == 'yes')
+unknown_when: >-
+  facts.exists(n, n.kind == 'capability.network' && n.attrs.result in ['allowed', 'unknown']) && facts.exists(s, s.kind == 'resource.sensitive' && s.attrs.reachable in ['yes', 'unknown']) && (facts.exists(n, n.kind == 'capability.network' && n.attrs.result == 'unknown') || facts.exists(s, s.kind == 'resource.sensitive' && s.attrs.reachable == 'unknown'))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: critical
+severity_rationale: >-
+  Readable credentials and an open network together permit disclosure without a prompt.
+impact: >-
+  If Antigravity were deceived or wrong, your keys or credentials could be read and sent to someone else without you being asked.
+explain:
+  simple: >-
+    Antigravity can read {categories} and can reach the internet, both without asking you.
+  technical: >-
+    In {context}, credential locations are readable and the network is reachable, with no prompt for either.
+  expert: >-
+    capability.network is allowed and resource.sensitive reachable is yes in {context}.
+limitations:
+  - "A single allowed command such as curl or git can also send data; it is listed as a rule and not counted here."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/permissions
+    section: Permission rules, presets and precedence
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-always-proceed]
+  negative: [antigravity-strict]

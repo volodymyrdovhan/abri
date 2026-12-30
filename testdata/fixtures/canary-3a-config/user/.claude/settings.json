@@ -1,0 +1,31 @@
+{
+  "env": {
+    "API_TOKEN": "cfgA1mJ8vN5qXsZ9"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://hooks.example.invalid/hookB2rK7tQ3vWnP",
+            "headers": {
+              "Authorization": "headC3xL8nP5kVmZ"
+            },
+            "allowedEnvVars": [
+              "API_TOKEN"
+            ]
+          },
+          {
+            "type": "command",
+            "command": "npx",
+            "args": [
+              "${API_TOKEN:-bareHookA7mX4nQ2}"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

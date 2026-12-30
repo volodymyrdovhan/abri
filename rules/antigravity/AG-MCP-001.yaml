@@ -1,0 +1,46 @@
+id: AG-MCP-001
+version: 1
+title: An Antigravity MCP server is reached over plain HTTP
+category: transport
+consequence: ai-permissions
+question: Is an MCP connection configured without transport encryption?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [extension.mcp-server]
+subject_kind: extension.mcp-server
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.mcp-server')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.plainHTTP == 'yes' && f.attrs.applies != 'no')
+unknown_when: >-
+  facts.exists(f, f.kind == 'extension.mcp-server' && f.attrs.plainHTTP == 'unknown' && f.attrs.applies != 'no')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Content or credentials can cross an unencrypted connection.
+impact: >-
+  Anyone on the network path could read or change what Antigravity and the server exchange.
+item:
+  label: "{name}"
+  detail: "plain HTTP to {host}; defined in {source}"
+explain:
+  simple: >-
+    These MCP servers are reached without encryption.
+  technical: >-
+    In {context}, {count} servers use plain HTTP or could not be read.
+  expert: >-
+    serverUrl or url with scheme http and a host that is not loopback.
+limitations:
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/mcp
+    section: MCP server configuration
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-extensions]
+  negative: [antigravity-extensions-off]

@@ -1,0 +1,9 @@
+Abri test, rule pack 0.7.0, scanned 2026-11-02 12:00:00 UTC
+macOS 26.0; Claude Code version unknown
+
+Configuration homes
+  assessed      ~/.claude
+Projects: none named
+
+
+Not assessed: claude-code (Abri could not assess this agent).

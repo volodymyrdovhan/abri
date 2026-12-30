@@ -1,0 +1,20 @@
+{
+  "agentMode": "",
+  "trustedWorkspaces": [
+    "{home}/work"
+  ],
+  "permissions": {
+    "allow": [
+      "command(git push)",
+      "command(cat)",
+      "read_url(example.com)",
+      "write_file(/srv/shared)"
+    ],
+    "ask": [
+      "command(git push origin)"
+    ],
+    "deny": [
+      "command(sudo)"
+    ]
+  }
+}

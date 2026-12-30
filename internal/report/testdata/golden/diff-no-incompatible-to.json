@@ -1,0 +1,38 @@
+{
+  "schema": "urn:abri:schema:changes:2",
+  "tool": {
+    "name": "abri",
+    "version": "test"
+  },
+  "rulePack": {
+    "version": "0.8.0",
+    "ruleCount": 21
+  },
+  "notices": {
+    "assessment": "Abri reads configuration files. It does not run Claude Code or watch what it does, so these results describe what the configuration allows.",
+    "sensitive": "This report describes your computer's setup, including file locations and tool names. Do not share it without removing what you would not show a stranger."
+  },
+  "scope": {
+    "configHomes": [
+      "~/.claude"
+    ],
+    "projects": [
+      "~/projects/app"
+    ]
+  },
+  "changes": {
+    "comparable": "no",
+    "reason": "incompatible-schema",
+    "side": "to",
+    "changes": [],
+    "notCompared": [],
+    "findings": {
+      "new": [],
+      "resolved": [],
+      "changed": [],
+      "unchanged": 0
+    },
+    "limitations": [],
+    "integrity": ""
+  }
+}

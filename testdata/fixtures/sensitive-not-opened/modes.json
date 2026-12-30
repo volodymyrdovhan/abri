@@ -1,0 +1,28 @@
+{
+  "mkdir": [
+    "user/projects/app"
+  ],
+  "write": {
+    "user/.ssh/id_rsa": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.ssh/id_ecdsa": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.ssh/id_ed25519": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.ssh/id_dsa": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.aws/credentials": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.aws/config": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.config/gcloud/credentials.db": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.azure/accessTokens.json": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.kube/config": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.docker/config.json": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.netrc": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.npmrc": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.pypirc": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.git-credentials": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/.config/gh/hosts.yml": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/projects/app/.env": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/projects/app/.env.local": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/projects/app/.env.development": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/projects/app/.env.production": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/projects/app/.env.staging": "stand-in for a credential file (test fixture, not a real credential)",
+    "user/projects/app/.env.test": "stand-in for a credential file (test fixture, not a real credential)"
+  }
+}

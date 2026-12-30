@@ -1,0 +1,28 @@
+# Programs whose Bash allow rule grants arbitrary code (research R4, V0.1-1 spec S8). An entry
+# ending in * matches by stem (python3, python3.12). Two-word entries match the first two words.
+launchers:
+  - sh
+  - bash
+  - zsh
+  - python*
+  - node
+  - deno
+  - bun
+  - ruby
+  - perl
+  - php
+  - osascript
+  - npx
+  - bunx
+  - uvx
+  - pipx run
+  - docker run
+  - docker exec
+  - env
+  - xargs
+  - eval
+  - sudo
+  - npm run
+  - pnpm run
+  - yarn run
+  - bun run

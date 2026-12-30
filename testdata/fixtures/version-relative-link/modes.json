@@ -1,0 +1,5 @@
+{
+  "symlink": {
+    "user/.local/bin/claude": "../share/claude/versions/2.1.292"
+  }
+}

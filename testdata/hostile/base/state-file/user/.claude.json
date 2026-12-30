@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "{fixture}/projects/p": {
+      "hasTrustDialogAccepted": true
+    }
+  },
+  "mcpServers": {
+    "srv": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "server.js"
+      ]
+    }
+  }
+}

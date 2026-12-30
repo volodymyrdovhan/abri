@@ -1,0 +1,19 @@
+{
+  "market": {
+    "source": {
+      "source": "git",
+      "url": "https://user:secretpass@git.example.test/0123456789abcdef0123456789abcdef01234567/repo.git",
+      "ref": "fedcba9876543210fedcba9876543210fedcba98",
+      "sha": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "autoUpdate": true
+  },
+  "m-fedcba9876543210fedcba9876543210fedcba98": {
+    "source": {
+      "source": "github",
+      "repo": "owner/fedcba9876",
+      "ref": "0123456789abcdef0123456789abcdef01234567",
+      "sha": "fedcba9876543210fedcba9876543210fedcba98"
+    }
+  }
+}

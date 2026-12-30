@@ -1,0 +1,9 @@
+{
+  "os": "macos",
+  "env": {},
+  "args": [
+    "--project",
+    "{fixture}/work/app"
+  ],
+  "claudeCodeVersion": "2.1.292"
+}

@@ -1,0 +1,14 @@
+{
+  "agentMode": "",
+  "trustedWorkspaces": [
+    "{home}/work"
+  ],
+  "permissions": {
+    "allow": [
+      "mcp(notes/*)"
+    ]
+  },
+  "statusLine": {
+    "command": "~/bin/status.sh"
+  }
+}

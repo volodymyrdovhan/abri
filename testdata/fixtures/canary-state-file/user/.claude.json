@@ -1,0 +1,31 @@
+{
+  "oauthAccount": {
+    "emailAddress": "xK3vQ9mT2pLw@example.invalid",
+    "organizationName": "xK3vQ9mT2pLw"
+  },
+  "userID": "yH7nB4rZ8sFd",
+  "history": [
+    "run the zW1cJ6gV5aNe migration"
+  ],
+  "projects": {
+    "{home}/projects/app": {
+      "hasTrustDialogAccepted": true,
+      "lastSessionFirstPrompt": "uP2tM8kX9bQy",
+      "mcpServers": {
+        "x": {
+          "command": "vR5dL3hC7fSz",
+          "env": {
+            "TOKEN": "tG4wY1jN6mKa"
+          }
+        }
+      }
+    },
+    "{home}/projects/other": {
+      "mcpServers": {
+        "y": {
+          "url": "https://vR5dL3hC7fSz.invalid"
+        }
+      }
+    }
+  }
+}

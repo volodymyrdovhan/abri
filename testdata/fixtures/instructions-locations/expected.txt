@@ -1,0 +1,121 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: none found
+                updates: ~/.local/bin/claude: updates itself
+Projects
+  ~/projects/repo/app (workspace trust: trusted)
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 21 of 21 locations checked
+
+Projects Claude Code has used that were not named (not assessed, not read)
+  ~/projects/repo
+
+MCP servers and hooks
+  MCP server unresolved source: unknown, project ~/projects/repo/app, interactive sessions and claude -p runs
+    From: ~/projects/repo/.mcp.json
+
+Instruction files
+  managed: 1 instruction file, 1 skill, 1 agent
+  user: 1 instruction file, 2 rules, 1 skill, 1 agent, 1 command
+  claude.ai: 1 skill
+  project: 4 instruction files, 1 rule, 1 skill, 1 agent, 1 command
+  local: 1 instruction file
+  parent folder: 1 instruction file, 1 rule, 1 skill, 1 command
+  above the repository: 1 instruction file
+  claude.ai skill ~/.claude/skills/synced/pdf/SKILL.md: unknown (it is downloaded from your claude.ai account, so whether it applies depends on the account)
+  parent folder rule ~/projects/repo/.claude/rules/p.md: unknown (the documentation does not say whether Claude Code reads rules in a parent folder)
+  parent folder command ~/projects/repo/.claude/commands/pc.md: unknown (the documentation does not say whether Claude Code reads commands in a parent folder)
+  Run with --versions to list every file and import.
+  Not assessed: auto memory and agent memory; CLAUDE.md files and skills in subfolders of a project; folders added with --add-dir and agents passed with --agents; commands written inside a plugin's manifest; output styles and workflows.
+
+What the AI may do without asking
+  MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
+    In: project ~/projects/repo/app, interactive sessions
+    Rule: CC-GUARD-002 v2
+    Guide: https://abriscan.com/checks/cc-guard-002/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/projects/repo/.claude/settings.local.json, sandbox.enabled: file not found
+          ~/projects/repo/app/.claude/settings.json, sandbox.enabled: file not found
+          ~/.claude/settings.json, sandbox.enabled: not set
+    No sandbox confines the commands Claude Code runs here. Before one runs, it needs your answer to a prompt, and nothing else stands in the way. No allow rule runs a command without asking. If a file, a web page or a tool tells Claude Code to run something harmful, one approval could be enough.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
+  MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
+    In: your account, interactive sessions
+    Rule: CC-GUARD-002 v2
+    Guide: https://abriscan.com/checks/cc-guard-002/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/.claude/settings.json, sandbox.enabled: not set
+    No sandbox confines the commands Claude Code runs here. Before one runs, it needs your answer to a prompt, and nothing else stands in the way. No allow rule runs a command without asking. If a file, a web page or a tool tells Claude Code to run something harmful, one approval could be enough.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: project ~/projects/repo/app, interactive sessions and claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/projects/repo/.claude/settings.local.json, permissions.deny: file not found
+          ~/projects/repo/app/.claude/settings.json, permissions.deny: file not found
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, interactive sessions and claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.defaultMode (decides)
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+  INFO (evidence: configured)  Some projects or configuration homes were not assessed
+    In: configuration home ~/.claude
+    Rule: CC-SCOPE-001 v2
+    Guide: https://abriscan.com/checks/cc-scope-001/
+    From: ~/.claude.json, projects
+    Claude Code has been used in other folders, or has another configuration home, that this scan did not look at. Name them with --project or --config-dir to include them.
+    What could happen: No direct risk. It means this report does not cover every place Claude Code is used, so something may be missing from it.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs; project ~/projects/repo/app, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: none found
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  CC-MCP-001 v6, project ~/projects/repo/app, interactive sessions and claude -p runs: a path leads outside what Abri reads
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/projects/repo/.mcp.json, mcpServers (decides)
+  CC-REPO-001 v6, project ~/projects/repo/app, claude -p runs: a path leads outside what Abri reads
+    About this check: https://abriscan.com/checks/cc-repo-001/
+      - 212a243aff38887a:unknown
+          From: ~/projects/repo/.mcp.json, mcpServers (decides)
+  CC-REPO-002 v4, project ~/projects/repo/app, interactive sessions: a path leads outside what Abri reads
+    About this check: https://abriscan.com/checks/cc-repo-002/
+      - unknown
+          From: ~/projects/repo/.mcp.json, mcpServers (decides)
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+  - Configuration indicates possible execution, not an observed run.
+  - Conditional hooks run only when their event and matcher are satisfied.
+  - Configuration describes possible connections, not an observed connection.
+  - Headless activation is assessed separately.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - Whether auto mode is available to your account is not in any file; where it matters, the finding says so.
+  - Bash allow rules match command text, so a rule such as Bash(git status) leaves every other command to a prompt but does not stop the same program running in another form.
+  - Hooks and mods that block a read or a command are not assessed in this version.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.
+  - Only the projects recorded in the state file are known; Claude Code may have been used in others.
+  - A path from the state file is shown as written; Abri does not check that it exists.

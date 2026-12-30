@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "server": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "sample@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  }
+}

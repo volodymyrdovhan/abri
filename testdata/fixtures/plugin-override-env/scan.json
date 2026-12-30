@@ -1,0 +1,8 @@
+{
+  "os": "macos",
+  "env": {
+    "CLAUDE_CODE_PLUGIN_CACHE_DIR": "{home}/decoy-cache"
+  },
+  "args": [],
+  "claudeCodeVersion": "2.1.292"
+}

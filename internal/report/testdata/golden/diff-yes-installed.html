@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-hzzxnPhDg0SKvDiaLkvYePFO4NrcaDMTHFavyCYnPRE='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMyAyNCI+PHBhdGggZmlsbD0iI2ZmNzg0OSIgZD0iTTAgMjQgNy44MiAwaDUuNTJMNS43NSAyNEg5LjJMMTUuNjQgMy42IDIzIDI0aC01Ljk4bC0yLjA3LTcuMi0yLjMgNy4yWiIvPjwvc3ZnPg==">
+<title>Abri comparison</title>
+<style>{stylesheet}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the comparison</a>
+<div class="page">
+<header>
+<h1>Abri comparison of saved scans</h1>
+<p class="meta">About Abri and its checks: <a href="https://abriscan.com/" target="_blank" rel="noreferrer noopener">abriscan.com</a></p>
+<p class="meta">Abri test, rule pack 0.8.0</p>
+<div class="notices">
+<p><strong>Configuration assessment.</strong> Abri reads configuration files. It does not run Claude Code or watch what it does, so these results describe what the configuration allows.</p>
+<p><strong>Sensitive.</strong> This report describes your computer&#39;s setup, including file locations and tool names. Do not share it without removing what you would not show a stranger.</p>
+</div>
+</header>
+<nav aria-label="Contents">
+<ul>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#changes">Changes since the last scan</a></li>
+</ul>
+</nav>
+<main id="main" tabindex="-1">
+<section aria-labelledby="scope">
+<h2 id="scope">Scope</h2>
+<h3>Configuration homes</h3>
+<ul>
+<li>~/.claude</li>
+</ul>
+<h3>Projects</h3>
+<ul>
+<li>~/projects/app</li>
+</ul>
+</section>
+<section aria-labelledby="changes">
+<h2 id="changes">Changes since the last scan</h2>
+<p>5 changes since the scan of 2026-11-01 09:00:00 UTC.</p>
+<p>Abri changed from 0.1.0 to 0.2.0 between the two scans, so some differences may come from the tool.</p>
+<p>The rule pack changed from 0.7.0 to 0.8.0 between the two scans, so some differences may come from the rules.</p>
+<p>This comparison used the rule pack installed now (0.9.0), not the one that made the later scan (0.8.0), so its directions may differ from the ones that scan reported.</p>
+<p>This comparison was made by Abri 0.3.0, installed now; the later scan was made by Abri 0.2.0.</p>
+<h3 id="changes-widened">Widened: the agent can do more</h3>
+<div class="scroll" role="region" aria-label="Widened: the agent can do more" tabindex="0">
+<table>
+<caption>Widened: the agent can do more</caption>
+<thead><tr><th scope="col">Change</th><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In</th><th scope="col">Why</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td>added</td><td>MCP server</td><td>github</td><td>your account, interactive sessions</td><td>the rule pack reads adding this kind of item as widened</td><td><ul>
+<li>From: ~/.claude.json, mcpServers.github (decides)</li>
+</ul></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="changes-unknown">Unknown effect: Abri cannot say whether the agent can do more or less</h3>
+<div class="scroll" role="region" aria-label="Unknown effect: Abri cannot say whether the agent can do more or less" tabindex="0">
+<table>
+<caption>Unknown effect: Abri cannot say whether the agent can do more or less</caption>
+<thead><tr><th scope="col">Change</th><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In</th><th scope="col">Why</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td>changed</td><td>Permission mode</td><td>Permission mode</td><td>your account, interactive sessions</td><td>mixed</td><td><ul>
+<li>mode: default to acceptEdits</li>
+<li>bypass: available to disabled</li>
+</ul></td></tr>
+<tr><td>changed</td><td>Component version</td><td>claude-code</td><td>your account, interactive sessions</td><td>version changed</td><td><ul>
+<li>version upgraded, from 1.0.0 to 1.1.0</li>
+<li>the file or configuration content changed</li>
+</ul></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="changes-narrowed">Narrowed: the agent can do less</h3>
+<div class="scroll" role="region" aria-label="Narrowed: the agent can do less" tabindex="0">
+<table>
+<caption>Narrowed: the agent can do less</caption>
+<thead><tr><th scope="col">Change</th><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In</th><th scope="col">Why</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td>changed</td><td>Sandbox</td><td>Sandbox</td><td>your account, interactive sessions</td><td>enabled went from false to true, which is narrower</td><td><ul>
+<li>enabled: false to true</li>
+</ul></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="changes-neutral">No security meaning</h3>
+<div class="scroll" role="region" aria-label="No security meaning" tabindex="0">
+<table>
+<caption>No security meaning</caption>
+<thead><tr><th scope="col">Change</th><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In</th><th scope="col">Why</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td>changed</td><td>Hook</td><td>PreToolUse</td><td>your account, interactive sessions</td><td>order only</td><td><ul>
+<li>events: a, b to b, a</li>
+</ul></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="changes-not-compared">Content not compared (this is not a change)</h3>
+<ul>
+<li>Instruction file: CLAUDE.md (one of the two scans has no content identity for it)</li>
+<li>Instruction file: AGENTS.md (the way Abri computes content identities changed)</li>
+<li>Instruction file: rules/a.md (Abri&#39;s list of credential names changed)</li>
+</ul>
+<h3 id="changes-findings-new">New findings</h3>
+<ul>
+<li>HIGH: Claude Code may run commands without asking (Bash) - <a href="https://abriscan.com/checks/cc-exec-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXEC-001</a></li>
+</ul>
+<h3 id="changes-findings-resolved">Findings that went away</h3>
+<ul>
+<li>INFO: Some places were not read (Bash) - <a href="https://abriscan.com/checks/cc-exec-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXEC-001</a></li>
+</ul>
+<h3 id="changes-findings-changed">Findings whose result changed</h3>
+<ul>
+<li>MEDIUM: Permission mode could not be decided (Bash); before: could not decide - <a href="https://abriscan.com/checks/cc-exec-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXEC-001</a></li>
+</ul>
+<p>4 finding items are unchanged.</p>
+<h3 id="changes-limitations">Limitations of this comparison</h3>
+<ul>
+<li>A change to Claude Code or to an MCP server that keeps the same version cannot be seen, because Abri does not read their files.</li>
+<li>A change only to a value that Abri reduces before comparing, such as a credential, cannot be seen. Someone who holds a saved snapshot may be able to guess short or common file contents from it.</li>
+</ul>
+<p>Any program running as you can alter the saved snapshots, so this comparison shows what the saved scan said, not proof of what the files held.</p>
+</section>
+</main>
+<footer>
+<p>Schema urn:abri:schema:changes:2; rule pack 0.8.0.</p>
+</footer>
+</div>
+</body>
+</html>

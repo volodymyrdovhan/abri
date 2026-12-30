@@ -1,0 +1,53 @@
+id: CX-HOOK-001
+version: 1
+title: A Codex hook runs a command by itself
+category: extensions
+consequence: extensions
+question: Will a hook run without you starting it?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [extension.hook]
+subject_kind: extension.hook
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.hook')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'extension.hook' && f.attrs.applies == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'extension.hook' && f.attrs.applies == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  A hook runs a program on an event, with your permissions.
+impact: >-
+  A harmful hook could run on your computer while you use Codex.
+item:
+  label: "{name} {command}"
+  detail: "defined in {source}"
+explain:
+  simple: >-
+    These hooks can run by themselves while you use Codex.
+  technical: >-
+    In {context}, {count} hooks run or may run on Codex events.
+  expert: >-
+    Managed hooks and the notify program run; other hooks run after a review recorded by hash, which is not checked, so they are unknown.
+limitations:
+  - "In a linked git worktree Codex takes a project's hooks from the main checkout, which Abri does not open, so they are unknown."
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://learn.chatgpt.com/docs/hooks
+    section: Hook locations and review
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/hooks/src/engine/discovery.rs
+    section: Hook discovery and trust
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/hooks/src/registry.rs
+    section: The notify program
+    reviewed: "2026-12-23"
+fixtures:
+  positive: [codex-hook-managed]
+  negative: [codex-hook-disabled]

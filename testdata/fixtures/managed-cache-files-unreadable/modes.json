@@ -1,0 +1,5 @@
+{
+  "symlink": {
+    "system/ClaudeCode/managed-settings.json": "../../outside/decoy-managed-settings.json"
+  }
+}

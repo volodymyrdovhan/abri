@@ -1,0 +1,12 @@
+{
+  "mkdir": [
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/.git": "gitdir: /nowhere/at/all\n",
+    "user/projects/repo/CLAUDE.md": "Notes.\n",
+    "user/projects/repo/.claude/skills/own/SKILL.md": "skill\n",
+    "user/projects/repo/.claude/agents/helper.md": "agent\n",
+    "user/projects/repo/.claude/commands/deploy.md": "command\n"
+  }
+}

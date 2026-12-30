@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "project-server": {
+      "type": "http",
+      "url": "https://user:projF6vH2pK4cWrS@server.example.invalid/projG7wJ3rL5dXsT?token=projH8xK4sM6eYtU#projJ9yL5tN7fZuV",
+      "headers": {
+        "Authorization": "projK1zM6vP8gAwW"
+      },
+      "env": {
+        "API_KEY": "projL2aN7wQ9hBxX"
+      },
+      "args": [
+        "--token",
+        "projM3bP8xR1jCyY"
+      ]
+    },
+    "stdio-server": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "${API_TOKEN:-bareMcpB9pL5sR3}",
+        "https://example.invalid/?api%5Fkey=encodedKeyC8rT6wV4",
+        "https://user:first@multiAtD4vR8tK6@example.invalid/"
+      ]
+    }
+  }
+}

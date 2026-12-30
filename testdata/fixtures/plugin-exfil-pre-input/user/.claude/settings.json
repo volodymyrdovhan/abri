@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "tool@market": true
+  },
+  "permissions": {
+    "allow": [
+      "Read(~/**)"
+    ],
+    "deny": [
+      "Bash"
+    ]
+  }
+}

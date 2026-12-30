@@ -1,0 +1,65 @@
+id: CC-REPO-001
+version: 6
+title: Repository code can run in headless sessions
+category: execution
+consequence: ai-permissions
+question: Can repository code run before you trust the project?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [extension.repository-entry]
+subject_kind: extension.repository-entry
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.repository-entry')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'extension.repository-entry' && f.attrs.result == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'extension.repository-entry' && f.attrs.result == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: Repository-controlled code can run with your permissions.
+impact: >-
+  A repository you cloned could run a program on your computer, with your permissions, as soon as
+  Claude Code runs unattended in it, for example in a script or a scheduled job. You would not get
+  the chance to approve it first.
+item:
+  label: >-
+    {label}
+  detail: >-
+    defined in {source}; approval is {approval}
+explain:
+  simple: >-
+    This repository defines hooks or servers that Claude Code can start by itself when it runs
+    unattended, for example with claude -p in a script, without asking you to trust the folder
+    first.
+  technical: >-
+    In {context}, entries defined by the repository's own files can run before the folder's trust is
+    accepted, because unattended runs do not show the trust prompt. Each item shows where it is
+    defined and whether it needs approval.
+  expert: >-
+    The repository entries (hooks, and MCP servers where no approval applies) may activate before
+    exact project trust. Each item gives its source key and the approval state read from settings
+    and the state file.
+limitations:
+  - Configuration indicates possible execution, not an observed run.
+  - Conditional hooks run only when their event and matcher are satisfied.
+sources:
+  - url: https://code.claude.com/docs/en/permissions
+    section: What runs before you trust a folder
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/hooks
+    section: Hook locations
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/plugins/loading
+    section: Trust check and component limits for repository plugins
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents
+    section: Hooks in skills and agents
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
+    section: What runs before you trust a folder
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [repo-headless-hook, repo-headless-trusted-parent, fm-project-skill-repo-headless]
+  negative: [repo-interactive-untrusted, repo-headless-disabled, plugin-repo-untrusted, fm-project-agent-untrusted, fm-project-agent-trusted]

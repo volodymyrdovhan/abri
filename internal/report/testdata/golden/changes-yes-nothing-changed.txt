@@ -1,0 +1,19 @@
+Abri test, rule pack 0.7.0, scanned 2026-11-02 12:00:00 UTC
+macOS 26.0; Claude Code version 2.1.300, inside the range Abri has checked
+
+Changes since the last scan
+  Nothing changed since the scan of 2026-11-01 09:00:00 UTC.
+
+  1 finding item is unchanged.
+
+  Limitations of this comparison
+    - A change to Claude Code or to an MCP server that keeps the same version cannot be seen, because Abri does not read their files.
+    - A change only to a value that Abri reduces before comparing, such as a credential, cannot be seen. Someone who holds a saved snapshot may be able to guess short or common file contents from it.
+
+  Note: Any program running as you can alter the saved snapshots, so this comparison shows what the saved scan said, not proof of what the files held.
+
+Configuration homes
+  assessed      ~/.claude
+Projects: none named
+
+No findings.

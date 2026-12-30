@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-hzzxnPhDg0SKvDiaLkvYePFO4NrcaDMTHFavyCYnPRE='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMyAyNCI+PHBhdGggZmlsbD0iI2ZmNzg0OSIgZD0iTTAgMjQgNy44MiAwaDUuNTJMNS43NSAyNEg5LjJMMTUuNjQgMy42IDIzIDI0aC01Ljk4bC0yLjA3LTcuMi0yLjMgNy4yWiIvPjwvc3ZnPg==">
+<title>Abri report</title>
+<style>{stylesheet}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<div class="page">
+<header>
+<h1>Abri report</h1>
+<p class="meta">About Abri and its checks: <a href="https://abriscan.com/" target="_blank" rel="noreferrer noopener">abriscan.com</a></p>
+<dl class="run">
+<dt>Scanned</dt><dd>2026-11-02 12:00:00 UTC</dd>
+<dt>Abri</dt><dd>test, rule pack 0.7.0</dd>
+<dt>Computer</dt><dd>macOS 26.0</dd>
+<dt>Agents</dt><dd>Claude Code version 2.1.300, inside the range Abri has checked</dd>
+</dl>
+<div class="notices">
+<p><strong>Configuration assessment.</strong> Abri reads configuration files. It does not run Claude Code or watch what it does, so these results describe what the configuration allows.</p>
+<p><strong>Sensitive.</strong> This report describes your computer&#39;s setup, including file locations and tool names. Do not share it without removing what you would not show a stranger.</p>
+</div>
+</header>
+<fieldset class="levels">
+<legend>Explanation level</legend>
+<input type="radio" name="level" id="level-simple" checked><label for="level-simple">Simple</label>
+<input type="radio" name="level" id="level-technical"><label for="level-technical">Technical</label>
+<input type="radio" name="level" id="level-expert"><label for="level-expert">Expert</label>
+</fieldset>
+<nav aria-label="Contents">
+<ul class="contents">
+<li><a href="#summary">Summary</a></li>
+<li><a href="#consequence-extensions">Extensions</a> (1)</li>
+<li><a href="#undecided">Could not decide</a> (1)</li>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#inventory">Inventory</a></li>
+</ul>
+</nav>
+<main id="main" tabindex="-1">
+<section aria-labelledby="summary">
+<h2 id="summary">Summary</h2>
+<p>No confirmed findings; some results could not be decided (below).</p>
+<p>Abri reads configuration files. It does not run Claude Code or watch what it does, so these results describe what the configuration allows.</p>
+</section>
+<section aria-labelledby="consequence-extensions">
+<h2 id="consequence-extensions">Extensions</h2>
+<article class="finding" aria-labelledby="f-3333cccc4444dddd-title">
+<h3 id="f-3333cccc4444dddd-title"><span class="badge sev-info">INFO</span>Some places were not read</h3>
+<p class="meta">Severity INFO, evidence: configured</p>
+<p class="meta">In: configuration home ~/.claude</p>
+<p class="meta">Rule: CC-SCOPE-001 v1 - <a href="https://abriscan.com/checks/cc-scope-001/" target="_blank" rel="noreferrer noopener">Guide for CC-SCOPE-001</a></p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>Abri did not look in every place Claude Code reads.</p></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>Projects not named on the command line were not assessed.</p></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>Only the named projects and homes were read.</p></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude.json, projects</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/settings" rel="noreferrer noopener">Settings files</a> (reviewed 2026-10-26)</li>
+</ul>
+</details>
+</article>
+</section>
+<section aria-labelledby="undecided">
+<h2 id="undecided">Could not decide</h2>
+<article class="finding" aria-labelledby="f-5555eeee6666ffff-title">
+<h3 id="f-5555eeee6666ffff-title">Permission mode could not be decided</h3>
+<p class="meta">Could not decide: a managed configuration profile is present, and Abri does not read it (evidence: unknown)</p>
+<p class="meta">In: your account, interactive sessions</p>
+<p class="meta">Rule: CC-MODE-001 v2 - <a href="https://abriscan.com/checks/cc-mode-001/" target="_blank" rel="noreferrer noopener">About the CC-MODE-001 check</a></p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>Abri could not tell which mode Claude Code starts in.</p></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>A managed configuration profile is present and is not read.</p></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>managed-profile-not-interpreted.</p></div>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Permission modes</a> (reviewed 2026-10-26)</li>
+</ul>
+</details>
+</article>
+</section>
+<section aria-labelledby="scope">
+<details class="fold">
+<summary><h2 id="scope">Scope</h2></summary>
+<h3>Configuration homes</h3>
+<ul>
+<li>Assessed: ~/.claude</li>
+</ul>
+<p>Projects: none named.</p>
+</details>
+</section>
+<section aria-labelledby="inventory">
+<details class="fold">
+<summary><h2 id="inventory">Inventory</h2></summary>
+<p>No inventory entries.</p>
+</details>
+</section>
+</main>
+<footer>
+<p>Schema urn:abri:schema:scan:2; rule pack 0.7.0.</p>
+</footer>
+</div>
+</body>
+</html>
+

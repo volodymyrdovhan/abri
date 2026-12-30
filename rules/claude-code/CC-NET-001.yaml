@@ -1,0 +1,60 @@
+id: CC-NET-001
+version: 6
+title: Claude Code can contact any internet address without asking
+category: reach
+consequence: internet
+question: Can Claude Code contact any internet address without asking you?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [capability.network, sandbox]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.network')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.network'
+    && f.attrs.result == 'allowed' && f.attrs.restricted == 'none')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.network' && f.attrs.result == 'unknown'
+    && f.attrs.restricted != 'domain-list')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  It is the way out for anything Claude Code can read; alone it exposes nothing.
+impact: >-
+  If Claude Code were deceived or wrong, anything it can read could be sent to any internet address
+  without asking you.
+explain:
+  simple: >-
+    Claude Code can contact internet addresses without asking you. If it were deceived or wrong,
+    anything it can read could be sent out.
+  technical: >-
+    In {context}, Claude Code can reach {reach} through {via}; {sandbox}. The web fetch tool is
+    open when a WebFetch allow rule or the permission mode permits it; shell commands are open
+    when they run outside the sandbox, or when the sandbox proxy has no host list or lists every
+    host.
+  expert: >-
+    capability.network is allowed with restricted none in {context}: routes assessed are the
+    WebFetch tool and shell commands; mode {mode}. A host outside the sandbox allow list is allowed
+    in bypassPermissions, asked in default, acceptEdits and plan, reviewed in auto and refused in
+    dontAsk, and refused in every mode under strictAllowlist or allowManagedDomainsOnly. Denied
+    domains always refuse.
+limitations:
+  - Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.
+  - claude.ai connectors are not visible in files.
+  - Traffic that is not HTTP or HTTPS through the sandbox proxy is not assessed.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
+  - When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox's listed hosts is not reported here, because it cannot reach every address either way.
+sources:
+  - url: https://code.claude.com/docs/en/sandboxing
+    section: Network isolation; Hosts outside your allowed domains; Locks that apply without an admin-required sandbox
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permissions
+    section: WebFetch; Allow or deny every fetch
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [net-webfetch-allow-bare, net-shell-any-nosandbox, net-bypass, net-webfetch-domain-star-sandbox, net-repo-strict-ignored, net-shell-open-malformed-hook, sandbox-era-downstream-open-on]
+  negative: [net-sandbox-domain-list, net-strict-allowlist, net-default-mode, net-webfetch-one-domain, net-fixed-hook-only, sandbox-era-downstream-on, sandbox-era-downstream-off, sandbox-era-downstream-unknown, sandbox-era-downstream-open-off]

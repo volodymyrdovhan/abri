@@ -1,0 +1,8 @@
+{
+  "mkdir": [
+    "system/ClaudeCode/managed-settings.d"
+  ],
+  "symlink": {
+    "system/ClaudeCode/managed-settings.d/10.json": "../../../outside/decoy-secret.json"
+  }
+}

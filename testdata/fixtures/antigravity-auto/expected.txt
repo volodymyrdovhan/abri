@@ -1,0 +1,116 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version unknown; Antigravity version unknown
+  version not read: no claude program was found on the search path
+  Antigravity version not read: no antigravity program was found on the search path
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude (does not exist)
+                managed settings: none found
+                updates: not known (no claude program was found on the search path)
+  assessed      ~/.gemini
+Projects
+  ~/work (workspace trust: unknown (Claude Code's state file was not found) in ~/.claude; trusted in ~/.gemini)
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 21 of 21 locations checked
+
+Projects Claude Code has used that were not named (not assessed, not read)
+  could not be listed: Claude Code's state file was not found
+
+MCP servers and hooks
+  MCP server unresolved source: unknown, your account, interactive sessions and claude -p runs; project ~/work, interactive sessions and claude -p runs
+    From: ~/.claude.json
+  MCP server unresolved source: unknown, project ~/work, interactive sessions and claude -p runs
+    From: ~/.claude.json
+
+What the AI may do without asking
+  MEDIUM (evidence: inferred)  Antigravity is set to decide by itself which commands are safe
+    In: Antigravity, project ~/work, interactive sessions
+    Rule: AG-MODE-001 v1
+    Guide: https://abriscan.com/checks/ag-mode-001/
+    From: ~/.gemini/antigravity-cli/settings.json, agentMode
+          ~/.gemini/antigravity-cli/settings.json, toolPermission: not set
+    Antigravity is set to run what it judges to be safe without asking you.
+    What could happen: A mistaken or tricked Antigravity could edit your project, read files outside it and run commands it judges safe without asking you.
+  INFO (evidence: unknown)  Some projects or configuration homes were not assessed
+    In: configuration home ~/.claude
+    Rule: CC-SCOPE-001 v2
+    Guide: https://abriscan.com/checks/cc-scope-001/
+    From: ~/.claude.json, the whole file
+    Claude Code has been used in other folders, or has another configuration home, that this scan did not look at. Name them with --project or --config-dir to include them.
+    What could happen: No direct risk. It means this report does not cover every place Claude Code is used, so something may be missing from it.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs; project ~/work, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: none found
+  Antigravity, project ~/work, interactive sessions
+    Whether the sandbox is on could not be decided (not decided)
+      auto mode may review commands here; whether it is available depends on your account.
+      From: ~/.gemini/antigravity-cli/settings.json, enableTerminalSandbox: not set
+      From: ~/.gemini/antigravity-cli/settings.json, agentMode
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  AG-EDIT-001 v1, Antigravity, project ~/work, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/ag-edit-001/
+    From: ~/.gemini/antigravity-cli/settings.json, agentMode
+          ~/.gemini/antigravity-cli/settings.json, toolPermission: not set
+  AG-EXEC-001 v1, Antigravity, project ~/work, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/ag-exec-001/
+    From: ~/.gemini/antigravity-cli/settings.json, toolPermission: not set
+          ~/.gemini/antigravity-cli/settings.json, agentMode
+          ~/.gemini/antigravity-cli/settings.json, enableTerminalSandbox: not set
+  CC-MCP-001 v6, project ~/work, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  CC-MCP-001 v6, your account, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  AG-EXEC-002 v1, Antigravity, project ~/work, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/ag-exec-002/
+    From: ~/.gemini/antigravity-cli/settings.json, toolPermission: not set
+          ~/.gemini/antigravity-cli/settings.json, agentMode
+          ~/.gemini/antigravity-cli/settings.json, enableTerminalSandbox: not set
+  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+    About this check: https://abriscan.com/checks/cc-ver-001/
+    From: the program search path, no claude program found (decides)
+  AG-NET-001 v1, Antigravity, project ~/work, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/ag-net-001/
+    From: ~/.gemini/antigravity-cli/settings.json, toolPermission: not set
+          ~/.gemini/antigravity-cli/settings.json, agentMode
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - Claude.ai connector use could not be decided from the selected state file.
+  - Antigravity: only the CLI (agy) is assessed. The app and the IDE keep their own permission settings, which Abri does not read.
+  - Antigravity: Abri reads configuration files only. Command-line flags, approvals given during a session and changes after the scan are not visible.
+  - Antigravity: policy that a business account receives, and managed settings of a device, are not visible.
+  - Antigravity: rules kept with a project or shared between Antigravity products have no published format. Abri says where they may exist and does not read what they allow.
+  - Antigravity: text a rule includes with @ is not followed, and the command policy, servers and hooks that an agent file sets for itself are not worked out.
+  - What toolPermission always-proceed means for edits is not documented. It is not decided, unless a rule or an allowed command settles it.
+  - Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided.
+  - Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files.
+  - Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known.
+  - Antigravity version not checked: the result assumes a version in the verified range.
+  - Whether auto mode is available depends on the account, so without an explicit mode the result is not decided.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+  - Claude Code version not checked: the result assumes a version in the verified range.
+  - Whether this computer can start the sandbox is not checked. Without it Antigravity asks.
+  - Auto mode needs the sandbox and an account that offers it, which no file shows.
+  - Only the projects recorded in the state file are known; Claude Code may have been used in others.
+  - A path from the state file is shown as written; Abri does not check that it exists.
+  - The version is read from the file system, not from the running program.
+  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - No claude program was found on the search path.
+  - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
+  - A rule for one site or one command is listed as a rule and not counted here.

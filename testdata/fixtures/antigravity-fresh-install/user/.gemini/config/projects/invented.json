@@ -1,0 +1,8 @@
+{
+  "id": "invented",
+  "name": "Invented work",
+  "projectResources": {"resources": [{"folderUri": "file:///srv/invented"}]},
+  "permissionGrants": {"v2Migrated": true},
+  "settings": {},
+  "isWorkspaceOnly": false
+}

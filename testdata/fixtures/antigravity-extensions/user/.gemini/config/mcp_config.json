@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "notes": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "notes-server@latest"
+      ],
+      "env": {
+        "NOTES_API_TOKEN": "invented-literal"
+      }
+    },
+    "wiki": {
+      "serverUrl": "http://wiki.example.com/mcp"
+    }
+  }
+}

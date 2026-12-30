@@ -1,0 +1,6 @@
+# Variables in a settings env block that turn automatic updates off (V0.1-2a spec FR-211). Names
+# only; the one value Abri keeps of them is whether it is exactly 1. Source: setup, Auto-updates
+# (2026-10-27).
+variables:
+  - DISABLE_AUTOUPDATER
+  - DISABLE_UPDATES

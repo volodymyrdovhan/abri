@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "api": {
+      "type": "http",
+      "url": "http://service.example.invalid/mcp"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version 2.1.292, inside the range Abri has checked
+  found from the link target of ~/.local/bin/claude (inferred)
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: could not be decided: a configuration file or field is malformed (/system/ClaudeCode/managed-settings.json)
+                updates: ~/.local/bin/claude: not known (a configuration file or field is malformed)
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 15 of 15 locations checked
+
+MCP servers and hooks
+  hook PreToolUse: unknown, your account, interactive sessions and claude -p runs
+    From: ~/.claude/plugins/cache/market/tool/1.0.0/hooks/hooks.json
+  MCP server unresolved source: unknown, your account, interactive sessions and claude -p runs
+    From: /system/ClaudeCode/managed-settings.json
+
+Plugins and marketplaces
+  plugin tool from market (user): unknown (a configuration file or field is malformed); version 1.0.0 (configured, manifest)
+    From: ~/.claude/plugins/installed_plugins.json, plugins.tool@market[0] #0
+  marketplace market (github owner/market): automatic updates off; version unknown (no version is recorded for this)
+    From: ~/.claude/plugins/known_marketplaces.json, market
+
+No confirmed findings; some results could not be decided (below).
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    A deny list could not be read (not decided)
+      A rule in it could cover a credential location, so none can be counted as missing or in place: a configuration file or field is malformed.
+      From: ~/.claude/settings.json, permissions.deny: not set
+      From: /system/ClaudeCode/managed-settings.json, the whole file
+    Whether the sandbox is on could not be decided (not decided)
+      a configuration file or field is malformed.
+      From: /system/ClaudeCode/managed-settings.json, the whole file
+    Whether prompts are refused could not be decided (not decided)
+      a configuration file or field is malformed.
+      From: /system/ClaudeCode/managed-settings.json, the whole file
+    Managed policy: could not be decided: a configuration file or field is malformed (/system/ClaudeCode/managed-settings.json) (not decided)
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  CC-EDIT-001 v4, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-edit-001/
+    From: /system/ClaudeCode/managed-settings.json, the whole file
+  CC-EXEC-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-exec-001/
+    From: /system/ClaudeCode/managed-settings.json, the whole file
+  CC-MCP-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: /system/ClaudeCode/managed-settings.json, mcpServers (decides)
+  CC-MODE-001 v5, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-mode-001/
+    From: /system/ClaudeCode/managed-settings.json, the whole file
+  CC-EXEC-002 v4, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-exec-002/
+    From: /system/ClaudeCode/managed-settings.json, the whole file
+  CC-GUARD-003 v2, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-guard-003/
+    From: /system/ClaudeCode/managed-settings.json, the whole file
+          ~/.claude/settings.json, permissions.deny: not set
+  CC-MODE-002 v5, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-mode-002/
+    From: /system/ClaudeCode/managed-settings.json, the whole file
+  CC-SUPPLY-002 v4, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-supply-002/
+      - tool from market
+          From: /system/ClaudeCode/managed-settings.json, enabledPlugins (decides)
+  CC-NET-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-net-001/
+    From: /system/ClaudeCode/managed-settings.json, the whole file
+  CC-EXT-001 v2, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+    About this check: https://abriscan.com/checks/cc-ext-001/
+      - PreToolUse hook 1 of 1, matcher Bash: runs a command when its event happens
+          From: ~/.claude/plugins/cache/market/tool/1.0.0/hooks/hooks.json, hooks/hooks.json: hooks.PreToolUse[0].hooks[0] (decides)
+                /system/ClaudeCode/managed-settings.json, enabledPlugins (decides)
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - Session flags such as --permission-mode are not visible in files.
+  - From Claude Code 2.1.314, permissions.blockWritesOutsideWorkingDirectories refuses edits outside the working folders; Abri does not read it, so the report can show more reach than the session has.
+  - A path-scoped Edit rule such as Edit(docs/**) is not breadth all, and a rule like Write(docs/**) never matches, so neither is reported.
+  - The sandbox's limits on where shell commands write are not weighed here.
+  - Claude Code refuses to start when a managed settings source cannot be parsed, so no session runs until it is fixed.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Hooks and mods that block commands are not assessed in this version.
+  - A project's own sandbox settings are assumed to apply without workspace trust; the documentation does not say.
+  - Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+  - Session flags such as --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Cloud sessions ignore this setting.
+  - If the sandbox cannot start, Claude Code runs commands unsandboxed unless failIfUnavailable is set; Abri cannot see that.
+  - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.
+  - Whether auto mode is available to your account is not visible in files.
+  - How well the classifier behaves is not assessed.
+  - The configuration shows what may update, not that an update was or will be fetched.
+  - Update variables set in a project's settings or the shell are not read.
+  - A settings override of the marketplace record, an update variable, a command, headers helper or seed marketplace, and an unknown client version are reported as unknown, because their effect is not established for the verified versions.
+  - Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.
+  - claude.ai connectors are not visible in files.
+  - Traffic that is not HTTP or HTTPS through the sandbox proxy is not assessed.
+  - When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox's listed hosts is not reported here, because it cannot reach every address either way.
+  - This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.
+  - It says nothing about what an extension reached or what you have read of it.
+  - Extensions added for one session only, such as inline plugins, and connectors fetched from your account are not visible.
+  - A command, address or header is never shown, so two extensions with the same label are told apart by their source.
+  - Hook configuration describes possible execution, not an observed run.

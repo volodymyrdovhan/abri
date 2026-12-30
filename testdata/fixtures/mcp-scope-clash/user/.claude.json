@@ -1,0 +1,19 @@
+{
+  "projects": {
+    "{fixture}/projects/p": {
+      "hasTrustDialogAccepted": false,
+      "mcpServers": {
+        "server": {
+          "type": "stdio",
+          "command": "local-server"
+        }
+      }
+    }
+  },
+  "mcpServers": {
+    "server": {
+      "type": "stdio",
+      "command": "user-server"
+    }
+  }
+}

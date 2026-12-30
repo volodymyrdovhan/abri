@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "../bad\u001bname\u202eevil": {
+      "type": "http",
+      "url": "http://203.0.113.10/path"
+    }
+  }
+}

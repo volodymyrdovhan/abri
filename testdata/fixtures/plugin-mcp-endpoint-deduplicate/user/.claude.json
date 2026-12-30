@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "manual-remote": {
+      "type": "http",
+      "url": "https://mcp.example.test/other"
+    },
+    "manual-local": {
+      "command": "node",
+      "args": [
+        "server.js"
+      ]
+    }
+  }
+}

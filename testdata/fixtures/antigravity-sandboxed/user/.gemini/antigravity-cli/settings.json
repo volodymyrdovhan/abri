@@ -1,0 +1,8 @@
+{
+  "agentMode": "accept-edits",
+  "toolPermission": "proceed-in-sandbox",
+  "enableTerminalSandbox": true,
+  "trustedWorkspaces": [
+    "{home}/work"
+  ]
+}

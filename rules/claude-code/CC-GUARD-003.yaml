@@ -1,0 +1,60 @@
+id: CC-GUARD-003
+version: 2
+title: No deny rule is set in any file that applies
+category: execution
+consequence: ai-permissions
+question: If Claude Code were deceived or wrong, would any deny rule you wrote refuse an action outright, or does every decision rest on the mode a session starts in?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [guardrail.deny, permission.mode]
+evidence_at_most: inferred
+preconditions:
+  - "facts.exists(f, f.kind == 'guardrail.deny')"
+  - "facts.exists(f, f.kind == 'permission.mode' && f.attrs.agentPresent == true)"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'guardrail.deny' && f.attrs.denyKnown == true && f.attrs.denyCount == 0)
+unknown_when: >-
+  facts.exists(f, f.kind == 'guardrail.deny' && f.attrs.denyKnown == false)
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  A deny rule is the one setting that refuses an action whatever the mode or the answer to a prompt
+  says. With none, every decision rests on the mode a session starts in (a prompt, the automatic
+  reviewer or, in dontAsk mode, a refusal) and that mode is not shown by any file. Not high: a prompt and the reviewer are still checks, and CC-GUARD-001 and
+  CC-GUARD-002 report what they leave open.
+impact: >-
+  If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an
+  action outright: each file it asks to read and each command it asks to run would be decided by
+  the mode a session starts in. In an interactive session that can mean one answer to a prompt or
+  one automatic approval.
+explain:
+  simple: >-
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an
+    action outright. What an allow rule does not grant is left to the mode a session starts in: a
+    prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+  technical: >-
+    In {context}, the settings files that apply were read and none holds a permissions.deny rule.
+    What an allow rule does not grant then depends on the mode ({mode}, from {modeSource}); a
+    session started with another mode or flag is not visible.
+  expert: >-
+    guardrail.deny has denyKnown true and denyCount 0 in {context}: every applying layer (managed,
+    user, project, local) was assessed and none holds a deny rule. The mode is {mode} ({modeSource}).
+    Inferred from what the files lack: the session mode and flags are not in a file.
+limitations:
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.
+sources:
+  - url: https://code.claude.com/docs/en/permissions
+    section: Manage permissions; Settings precedence
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permission-modes
+    section: Which mode a session starts in; Allow only pre-approved tools with dontAsk mode
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [guard-no-deny-user, guard-no-deny-built-in]
+  negative: [guard-ssh-guarded, reach-ssh-read-deny-no-sandbox]

@@ -1,0 +1,49 @@
+id: AG-SUPPLY-001
+version: 1
+title: An Antigravity extension can use a changing package version
+category: supply-chain
+consequence: ai-permissions
+question: Can an extension select a non-exact package or image?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [extension.package-runner]
+subject_kind: extension.package-runner
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.package-runner')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'extension.package-runner' && f.attrs.result == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'extension.package-runner' && f.attrs.result == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  The code selected by a changing reference can change between starts.
+impact: >-
+  The program that runs could change between one start and the next, including to a harmful version, and you would not see the change.
+item:
+  label: "{package}"
+  detail: "started with {launcher}; defined in {source}"
+explain:
+  simple: >-
+    These extensions can fetch a different version each time.
+  technical: >-
+    In {context}, {count} extensions name a package or image without an exact version.
+  expert: >-
+    Recognised package runners with a non-exact specification.
+limitations:
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/mcp
+    section: MCP server configuration
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/build-plugins
+    section: Plugin structure
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-extensions]
+  negative: [antigravity-extensions-off]

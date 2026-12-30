@@ -1,0 +1,10 @@
+{
+  "format": {
+    "enabled": false,
+    "Stop": [
+      {
+        "command": "./format.sh"
+      }
+    ]
+  }
+}

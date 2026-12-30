@@ -1,0 +1,293 @@
+version: "2"
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose
+    - depguard
+    - errname
+    - errorlint
+    - forbidigo
+    - exhaustive
+    - gocritic
+    - gosec
+    - misspell
+    - noctx
+    - nolintlint
+    - revive
+    - unconvert
+    - unparam
+    - usestdlibvars
+  settings:
+    depguard:
+      rules:
+        # Product decisions, enforced for every non-test file: the scanner makes no network
+        # calls and never runs a program (docs/concept.md; V0.1 NFR-001). A later package that
+        # needs either gets its own rule and a decision-log entry.
+        offline-and-passive:
+          files:
+            - "$all"
+            - "!$test"
+            # The one door (ADR 0021): the client of `scan --check-latest`, under its own rule.
+            - "!**/internal/registry/**"
+          deny:
+            - pkg: "net$"
+              desc: only internal/registry may use the network (ADR 0021)
+            - pkg: "net/http"
+              desc: only internal/registry may use the network (ADR 0021)
+            - pkg: "net/rpc"
+              desc: only internal/registry may use the network (ADR 0021)
+            - pkg: "net/smtp"
+              desc: only internal/registry may use the network (ADR 0021)
+            - pkg: "crypto/tls"
+              desc: only internal/registry may use the network (ADR 0021)
+            - pkg: "net/mail"
+              desc: zero network in the scanner (NFR-001)
+            - pkg: "os/exec"
+              desc: passive discovery, never run a program (NFR-001)
+            - pkg: "plugin"
+              desc: passive discovery, no dynamic code (NFR-001)
+        # The networking package still runs no program and loads no code, and uses no other
+        # networking package.
+        registry-client:
+          files:
+            - "**/internal/registry/**"
+            - "!$test"
+          deny:
+            - pkg: "net/rpc"
+              desc: the client makes two GET requests (ADR 0021)
+            - pkg: "net/smtp"
+              desc: the client makes two GET requests (ADR 0021)
+            - pkg: "net/mail"
+              desc: the client makes two GET requests (ADR 0021)
+            - pkg: "os$"
+              desc: the client reads no file and no variable
+            - pkg: "os/exec"
+              desc: passive discovery, never run a program (NFR-001)
+            - pkg: "plugin"
+              desc: passive discovery, no dynamic code (NFR-001)
+        # Only the command wiring may import the client, so no other code can reach the network.
+        registry-only-from-cmd:
+          files:
+            - "$all"
+            - "!$test"
+            - "!**/cmd/abri/**"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/registry"
+              desc: only cmd/abri may import the networking package (ADR 0021)
+        # Layer rules (arch.layers; plan of docs/spec/v0.1-1-walking-skeleton).
+        domain-pure:
+          files:
+            - "**/internal/facts/**"
+            - "**/internal/rules/**"
+            - "**/internal/drift/**"
+            - "**/internal/platform/*.go"
+            - "**/internal/agents/claudecode/*.go"
+            - "**/internal/agents/claudecode/interpret/**"
+            - "**/internal/agents/codex/*.go"
+            - "**/internal/agents/codex/interpret/**"
+            - "**/internal/agents/antigravity/*.go"
+            - "**/internal/agents/antigravity/interpret/**"
+            - "**/internal/agents/reduce/**"
+            - "**/internal/agents/hidden/**"
+            - "**/internal/agents/mcpversion/**"
+            - "**/internal/latest/**"
+            - "!$test"
+          deny:
+            - pkg: "os$"
+              desc: the domain does no I/O (arch.layers)
+            - pkg: "io/fs"
+              desc: the domain does no I/O (arch.layers)
+            - pkg: "path/filepath"
+              desc: the domain names no OS path (arch.layers)
+            - pkg: "syscall"
+              desc: the domain does no I/O (arch.layers)
+            - pkg: "embed"
+              desc: the domain does no I/O (arch.layers)
+            - pkg: "github.com/volodymyrdovhan/abri/internal/app"
+              desc: the domain imports no outer layer
+            - pkg: "github.com/volodymyrdovhan/abri/internal/safefs"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/report"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/rulepack"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/darwin"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/linux"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/fake"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/claudecode/collect"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/codex/collect"
+              desc: the domain imports no adapter
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/antigravity/collect"
+              desc: the domain imports no adapter
+        # The credential matcher decides from a path alone; it uses filepath, so it is not domain-pure.
+        protect-pure:
+          files:
+            - "**/internal/agents/protect/**"
+            - "!$test"
+          deny:
+            - pkg: "os$"
+              desc: the matcher does no I/O
+            - pkg: "io/fs"
+              desc: the matcher does no I/O
+            - pkg: "syscall"
+              desc: the matcher does no I/O
+            - pkg: "github.com/volodymyrdovhan/abri/internal/safefs"
+              desc: the matcher does no I/O
+        # Agents are separate: neither imports the other (spec v0.1-8 plan).
+        claudecode-alone:
+          files:
+            - "**/internal/agents/claudecode/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/codex"
+              desc: agents never import each other
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/antigravity"
+              desc: agents never import each other
+        codex-alone:
+          files:
+            - "**/internal/agents/codex/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/claudecode"
+              desc: agents never import each other
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/antigravity"
+              desc: agents never import each other
+        antigravity-alone:
+          files:
+            - "**/internal/agents/antigravity/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/claudecode"
+              desc: agents never import each other
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/codex"
+              desc: agents never import each other
+        app-no-adapters:
+          files:
+            - "**/internal/app/**"
+            - "!$test"
+          deny:
+            - pkg: "os$"
+              desc: I/O arrives through ports
+            - pkg: "github.com/volodymyrdovhan/abri/internal/safefs"
+              desc: adapters are wired by cmd/abri
+            - pkg: "github.com/volodymyrdovhan/abri/internal/report"
+              desc: adapters are wired by cmd/abri
+            - pkg: "github.com/volodymyrdovhan/abri/internal/rulepack"
+              desc: adapters are wired by cmd/abri
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/darwin"
+              desc: adapters are wired by cmd/abri
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/linux"
+              desc: adapters are wired by cmd/abri
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/fake"
+              desc: adapters are wired by cmd/abri
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents/"
+              desc: the application never names an agent
+        adapters-isolated:
+          files:
+            - "**/internal/safefs/**"
+            - "**/internal/report/**"
+            - "**/internal/reportfile/**"
+            - "**/internal/snapshot/**"
+            - "**/internal/rulepack/**"
+            - "**/internal/platform/darwin/**"
+            - "**/internal/platform/fake/**"
+            - "**/internal/agents/*/collect/**"
+            - "**/internal/registry/**"
+            - "**/internal/pkgconfig/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/app"
+              desc: adapters never import the application
+            # The end anchor keeps internal/reportfile, the shared file library, importable.
+            - pkg: "github.com/volodymyrdovhan/abri/internal/report$"
+              desc: adapters never import each other
+            - pkg: "github.com/volodymyrdovhan/abri/internal/rulepack"
+              desc: adapters never import each other
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/darwin"
+              desc: adapters never import each other
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/fake"
+              desc: adapters never import each other
+        # The HTML report is rendered by html/template alone, so every value is escaped for the
+        # context it lands in (spec FR-405). text/template does no escaping.
+        report-html-only:
+          files:
+            - "**/internal/report/**"
+            - "!$test"
+          deny:
+            - pkg: "text/template"
+              desc: the report uses html/template, which escapes by context (FR-405)
+        # The snapshot store keeps what any agent produced and names none of them (spec FR-519).
+        snapshot-no-agents:
+          files:
+            - "**/internal/snapshot/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents"
+              desc: the snapshot store never names an agent
+        agents-not-os:
+          files:
+            - "**/internal/agents/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/darwin"
+              desc: agents use the Anchors port
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/linux"
+              desc: agents use the Anchors port
+            - pkg: "github.com/volodymyrdovhan/abri/internal/platform/fake"
+              desc: agents use the Anchors port
+        platforms-not-agents:
+          files:
+            - "**/internal/platform/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/volodymyrdovhan/abri/internal/agents"
+              desc: platforms never know an agent
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^(syscall|unix)\.(ForkExec|Exec|StartProcess|Socket|Connect|RawSyscall|Syscall)$
+          msg: passive and offline, no process or socket system calls (NFR-001)
+        - pattern: ^os\.StartProcess$
+          msg: passive, never start a process (NFR-001)
+        # Report files are the only files Abri writes, and internal/reportfile is the only package
+        # that may write them (spec NFR-401, ADR 0014): no other package creates, renames, removes
+        # or changes the mode of a file. A read-only open carries its own nolint.
+        - pattern: ^os\.(Create|CreateTemp|OpenFile|WriteFile|Rename|Remove|RemoveAll|Mkdir|MkdirAll|MkdirTemp|Chmod|Chown|Lchown|Chtimes|Link|Symlink|Truncate)$
+          msg: only internal/reportfile writes files (NFR-401)
+        - pattern: ^os\.Root\.(Create|OpenFile|WriteFile|Rename|Remove|RemoveAll|Mkdir|MkdirAll|Chmod|Chown|Lchown|Chtimes|Link|Symlink)$
+          msg: only internal/reportfile writes files (NFR-401)
+        - pattern: ^os\.File\.(Chmod|Chown|Truncate|Write|WriteString|WriteAt|ReadFrom)$
+          msg: only internal/reportfile writes files (NFR-401)
+        - pattern: ^template\.(HTML|HTMLAttr|URL|JS|JSStr|CSS|Srcset)$
+          msg: a value that skips html/template escaping can carry inspected text into the report (FR-405)
+    misspell:
+      locale: UK
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    presets:
+      - comments
+    rules:
+      - path: internal/reportfile/
+        linters:
+          - forbidigo
+      - path: _test\.go
+        linters:
+          - gosec
+          - unparam
+          - forbidigo
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/volodymyrdovhan/abri

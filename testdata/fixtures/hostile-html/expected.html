@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-hzzxnPhDg0SKvDiaLkvYePFO4NrcaDMTHFavyCYnPRE='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMyAyNCI+PHBhdGggZmlsbD0iI2ZmNzg0OSIgZD0iTTAgMjQgNy44MiAwaDUuNTJMNS43NSAyNEg5LjJMMTUuNjQgMy42IDIzIDI0aC01Ljk4bC0yLjA3LTcuMi0yLjMgNy4yWiIvPjwvc3ZnPg==">
+<title>Abri report</title>
+<style>{stylesheet}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<div class="page">
+<header>
+<h1>Abri report</h1>
+<p class="meta">About Abri and its checks: <a href="https://abriscan.com/" target="_blank" rel="noreferrer noopener">abriscan.com</a></p>
+<dl class="run">
+<dt>Scanned</dt><dd>2026-10-26 12:00:00 UTC</dd>
+<dt>Abri</dt><dd>test, rule pack 0.13.0</dd>
+<dt>Computer</dt><dd>macOS test</dd>
+<dt>Agents</dt><dd>Claude Code version 2.1.292, inside the range Abri has checked<span class="note">found from the link target of ~/.local/bin/claude (inferred)</span></dd>
+</dl>
+<div class="notices">
+<p><strong>Configuration assessment.</strong> Abri reads configuration files. It does not run Claude Code or watch what it does, so these results describe what the configuration allows.</p>
+<p><strong>Sensitive.</strong> This report describes your computer&#39;s setup, including file locations and tool names. Do not share it without removing what you would not show a stranger.</p>
+</div>
+</header>
+<fieldset class="levels">
+<legend>Explanation level</legend>
+<input type="radio" name="level" id="level-simple" checked><label for="level-simple">Simple</label>
+<input type="radio" name="level" id="level-technical"><label for="level-technical">Technical</label>
+<input type="radio" name="level" id="level-expert"><label for="level-expert">Expert</label>
+</fieldset>
+<nav aria-label="Contents">
+<ul class="contents">
+<li><a href="#summary">Summary</a></li>
+<li><a href="#fix-first">Fix first</a> (5)</li>
+<li><a href="#servers">MCP servers</a> (2)</li>
+<li><a href="#changes">Changes since the last scan</a></li>
+<li><a href="#consequence-ai-permissions">What the AI may do without asking</a> (4)</li>
+<li><a href="#consequence-internet">Internet access</a> (1)</li>
+<li><a href="#consequence-extensions">Extensions</a> (1)</li>
+<li><a href="#boundaries">Boundaries found</a> (1)</li>
+<li><a href="#undecided">Could not decide</a> (3)</li>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#inventory">Inventory</a></li>
+<li><a href="#limitations">Limitations</a> (24)</li>
+</ul>
+</nav>
+<main id="main" tabindex="-1">
+<section aria-labelledby="summary">
+<h2 id="summary">Summary</h2>
+<p>Findings by severity: 2 HIGH, 3 MEDIUM, 1 INFO</p>
+</section>
+<section aria-labelledby="fix-first">
+<h2 id="fix-first">Fix first</h2>
+<ul class="fix-first">
+<li><span class="badge sev-high">HIGH</span><a href="#f-8092c1f3f8d91407-title">Claude Code may run arbitrary commands without asking</a> <span class="where">project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs</span></li>
+<li><span class="badge sev-high">HIGH</span><a href="#f-fbe7a870590ea64d-title">A remote MCP endpoint uses plain HTTP</a> <span class="where">your account, interactive sessions and claude -p runs</span></li>
+<li><span class="badge sev-medium">MEDIUM</span><a href="#f-134e901e88d4d65a-title">No deny rule is set in any file that applies</a> <span class="where">project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs</span></li>
+<li><span class="badge sev-medium">MEDIUM</span><a href="#f-d6f5ebfe6cec82fc-title">No deny rule is set in any file that applies</a> <span class="where">your account, interactive sessions and claude -p runs</span></li>
+<li><span class="badge sev-medium">MEDIUM</span><a href="#f-89df2a603f8aed3b-title">Claude Code can contact any internet address without asking</a> <span class="where">project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs</span></li>
+</ul>
+</section>
+<section aria-labelledby="servers">
+<h2 id="servers">MCP servers</h2>
+<div class="scroll" role="region" aria-label="MCP servers" tabindex="0">
+<table>
+<caption>Each MCP server with the version its configuration names</caption>
+<thead><tr><th scope="col">Server</th><th scope="col">Agent</th><th scope="col">Active</th><th scope="col">Package</th><th scope="col">Version in configuration</th></tr></thead>
+<tbody>
+<tr><td>&lt;img src=x onerror=alert(1)&gt;</td><td>Claude Code</td><td>yes</td><td></td><td>not known</td></tr>
+<tr><td>a\u202eb\U000e0041\u200b</td><td>Claude Code</td><td>yes</td><td></td><td>not known</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="changes">
+<h2 id="changes">Changes since the last scan</h2>
+<p>This scan was not compared with an earlier one: change tracking was off for this scan.</p>
+</section>
+<section aria-labelledby="consequence-ai-permissions">
+<h2 id="consequence-ai-permissions">What the AI may do without asking</h2>
+<article class="finding" aria-labelledby="f-8092c1f3f8d91407-title">
+<h3 id="f-8092c1f3f8d91407-title"><span class="badge sev-high">HIGH</span>Claude Code may run arbitrary commands without asking</h3>
+<p class="meta">Severity HIGH, evidence: configured</p>
+<p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-EXEC-001 v6 - <a href="https://abriscan.com/checks/cc-exec-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXEC-001</a></p>
+<h4>What could happen</h4>
+<p>A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>Claude Code can run almost any command on this computer without asking you first. Such a command can read, change or delete your files and send them to the internet. If a web page, a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such as for deleting whole system folders, would still stop it.</p></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs, the allow rule Bash from ~/.claude/settings.json matches every command, or a program that runs any code, and the permission mode default lets allowed tools run without a prompt. Deny or ask rules for particular commands do not change this, because Claude Code matches command text and the same program can run in another form. Writes to protected paths, critical-path removals and explicit ask rules still prompt or are denied.</p></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>capability.shell is allowed/any in project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs: the allow rule Bash (user settings) is class any under research R4 (bare Bash, Bash(*), a leading *, or a launcher prefix from the rule pack), or the mode is bypassPermissions; no bare Bash deny or ask applies; mode default (~/.claude/settings.json). Remaining checks: protected paths, critical-path removals, explicit ask rules. The sandbox is the sandbox is off, so commands are not confined to it. Not assessed here: PreToolUse hooks, mods, session flags.</p></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude/settings.json, permissions.allow: Bash(&lt;script&gt;alert(1)&lt;/script&gt;)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash(echo &#34;&gt;&lt;img src=x onerror=alert(1)&gt; done)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash(curl javascript:alert(1) &lt;/style&gt;&lt;style&gt;)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash(echo \x1b[2J\u0085\u200b\u202e\U000e0041😀)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash (decides)</li>
+<li>~/.claude/settings.json, permissions.defaultMode (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.</li>
+<li>Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.</li>
+<li>Hooks and mods that block commands are not assessed in this version.</li>
+<li>A project&#39;s own sandbox settings are assumed to apply without workspace trust; the documentation does not say.</li>
+<li>Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.</li>
+<li>How the sandbox treats a repository&#39;s settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.</li>
+<li>Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">Manage permissions; Match all uses of a tool; Wildcard patterns; What a Bash rule doesn&#39;t match; Project allow rules and workspace trust</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode; Protected paths; Critical paths</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/settings" rel="noreferrer noopener">Settings precedence; Lists merge instead of overriding</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/sandboxing" rel="noreferrer noopener">Auto-allow mode; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+<article class="finding" aria-labelledby="f-fbe7a870590ea64d-title">
+<h3 id="f-fbe7a870590ea64d-title"><span class="badge sev-high">HIGH</span>A remote MCP endpoint uses plain HTTP <span class="count">(2 items)</span></h3>
+<p class="meta">Severity HIGH, evidence: configured</p>
+<p class="meta">In: your account, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-MCP-001 v6 - <a href="https://abriscan.com/checks/cc-mcp-001/" target="_blank" rel="noreferrer noopener">Guide for CC-MCP-001</a></p>
+<h4>What could happen</h4>
+<p>Anyone on the network path could read or change what Claude and the server exchange, including data and any credentials sent with it.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>These MCP servers are reached over plain HTTP, which is not encrypted.</p><ul class="items">
+<li>&lt;img src=x onerror=alert(1)&gt;</li>
+<li>a\u202eb\U000e0041\u200b</li>
+</ul></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In your account, interactive sessions and claude -p runs, an MCP server uses an HTTP address, not HTTPS, to a host other than your own computer. Only the host is shown.</p><ul class="items">
+<li>&lt;img src=x onerror=alert(1)&gt;: plain HTTP to 203.0.113.10; defined in ~/.claude.json</li>
+<li>a\u202eb\U000e0041\u200b: plain HTTP to 203.0.113.11; defined in ~/.claude.json</li>
+</ul></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>The configured transport is HTTP or SSE with a non-loopback HTTP endpoint.</p><ul class="items">
+<li>&lt;img src=x onerror=alert(1)&gt;: plain HTTP to 203.0.113.10; defined in ~/.claude.json</li>
+<li>a\u202eb\U000e0041\u200b: plain HTTP to 203.0.113.11; defined in ~/.claude.json</li>
+</ul></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude.json, mcpServers.&lt;img src=x onerror=alert(1)&gt; (decides)</li>
+<li>~/.claude.json, mcpServers.a\u202eb\U000e0041\u200b (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>This describes configuration, not an observed connection.</li>
+<li>Abri cannot establish network isolation or TLS termination elsewhere.</li>
+<li>The configuration does not establish that a server connected or ran.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/mcp" rel="noreferrer noopener">Installing MCP servers (Options 1 to 4)</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/plugins/components" rel="noreferrer noopener">MCP servers</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent" rel="noreferrer noopener">Scope MCP servers to a subagent</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder" rel="noreferrer noopener">What runs before you trust a folder</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+<article class="finding" aria-labelledby="f-134e901e88d4d65a-title">
+<h3 id="f-134e901e88d4d65a-title"><span class="badge sev-medium">MEDIUM</span>No deny rule is set in any file that applies</h3>
+<p class="meta">Severity MEDIUM, evidence: inferred</p>
+<p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-GUARD-003 v2 - <a href="https://abriscan.com/checks/cc-guard-003/" target="_blank" rel="noreferrer noopener">Guide for CC-GUARD-003</a></p>
+<h4>What could happen</h4>
+<p>If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.</p></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs, the settings files that apply were read and none holds a permissions.deny rule. What an allow rule does not grant then depends on the mode (default, from ~/.claude/settings.json); a session started with another mode or flag is not visible.</p></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>guardrail.deny has denyKnown true and denyCount 0 in project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs: every applying layer (managed, user, project, local) was assessed and none holds a deny rule. The mode is default (~/.claude/settings.json). Inferred from what the files lack: the session mode and flags are not in a file.</p></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude/settings.json, permissions.defaultMode (decides)</li>
+<li>~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp/.claude/settings.local.json, permissions.deny: file not found</li>
+<li>~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp/.claude/settings.json, permissions.deny: file not found</li>
+<li>~/.claude/settings.json, permissions.deny: not set</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.</li>
+<li>A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.</li>
+<li>A deny rule that is too narrow to matter still counts as a deny rule.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">Manage permissions; Settings precedence</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Allow only pre-approved tools with dontAsk mode</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+<article class="finding" aria-labelledby="f-d6f5ebfe6cec82fc-title">
+<h3 id="f-d6f5ebfe6cec82fc-title"><span class="badge sev-medium">MEDIUM</span>No deny rule is set in any file that applies</h3>
+<p class="meta">Severity MEDIUM, evidence: inferred</p>
+<p class="meta">In: your account, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-GUARD-003 v2 - <a href="https://abriscan.com/checks/cc-guard-003/" target="_blank" rel="noreferrer noopener">Guide for CC-GUARD-003</a></p>
+<h4>What could happen</h4>
+<p>If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.</p></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In your account, interactive sessions and claude -p runs, the settings files that apply were read and none holds a permissions.deny rule. What an allow rule does not grant then depends on the mode (default, from ~/.claude/settings.json); a session started with another mode or flag is not visible.</p></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>guardrail.deny has denyKnown true and denyCount 0 in your account, interactive sessions and claude -p runs: every applying layer (managed, user, project, local) was assessed and none holds a deny rule. The mode is default (~/.claude/settings.json). Inferred from what the files lack: the session mode and flags are not in a file.</p></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude/settings.json, permissions.defaultMode (decides)</li>
+<li>~/.claude/settings.json, permissions.deny: not set</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.</li>
+<li>A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.</li>
+<li>A deny rule that is too narrow to matter still counts as a deny rule.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">Manage permissions; Settings precedence</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Allow only pre-approved tools with dontAsk mode</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+</section>
+<section aria-labelledby="consequence-internet">
+<h2 id="consequence-internet">Internet access</h2>
+<article class="finding" aria-labelledby="f-89df2a603f8aed3b-title">
+<h3 id="f-89df2a603f8aed3b-title"><span class="badge sev-medium">MEDIUM</span>Claude Code can contact any internet address without asking</h3>
+<p class="meta">Severity MEDIUM, evidence: configured</p>
+<p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-NET-001 v6 - <a href="https://abriscan.com/checks/cc-net-001/" target="_blank" rel="noreferrer noopener">Guide for CC-NET-001</a></p>
+<h4>What could happen</h4>
+<p>If Claude Code were deceived or wrong, anything it can read could be sent to any internet address without asking you.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>Claude Code can contact internet addresses without asking you. If it were deceived or wrong, anything it can read could be sent out.</p></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs, Claude Code can reach any internet address through shell commands; the sandbox is off. The web fetch tool is open when a WebFetch allow rule or the permission mode permits it; shell commands are open when they run outside the sandbox, or when the sandbox proxy has no host list or lists every host.</p></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>capability.network is allowed with restricted none in project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs: routes assessed are the WebFetch tool and shell commands; mode default. A host outside the sandbox allow list is allowed in bypassPermissions, asked in default, acceptEdits and plan, reviewed in auto and refused in dontAsk, and refused in every mode under strictAllowlist or allowManagedDomainsOnly. Denied domains always refuse.</p></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude/settings.json, permissions.allow: Bash(&lt;script&gt;alert(1)&lt;/script&gt;)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash(echo &#34;&gt;&lt;img src=x onerror=alert(1)&gt; done)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash(curl javascript:alert(1) &lt;/style&gt;&lt;style&gt;)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash(echo \x1b[2J\u0085\u200b\u202e\U000e0041😀)</li>
+<li>~/.claude/settings.json, permissions.allow: Bash (decides)</li>
+<li>~/.claude/settings.json, permissions.defaultMode (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.</li>
+<li>claude.ai connectors are not visible in files.</li>
+<li>Traffic that is not HTTP or HTTPS through the sandbox proxy is not assessed.</li>
+<li>How the sandbox treats a repository&#39;s settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.</li>
+<li>An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.</li>
+<li>When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox&#39;s listed hosts is not reported here, because it cannot reach every address either way.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/sandboxing" rel="noreferrer noopener">Network isolation; Hosts outside your allowed domains; Locks that apply without an admin-required sandbox</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">WebFetch; Allow or deny every fetch</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+</section>
+<section aria-labelledby="consequence-extensions">
+<h2 id="consequence-extensions">Extensions</h2>
+<article class="finding" aria-labelledby="f-e737cc2f3b73c231-title">
+<h3 id="f-e737cc2f3b73c231-title"><span class="badge sev-info">INFO</span>Your extensions can start programs, run commands or reach remote endpoints <span class="count">(2 items)</span></h3>
+<p class="meta">Severity INFO, evidence: configured</p>
+<p class="meta">In: your account, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-EXT-001 v2 - <a href="https://abriscan.com/checks/cc-ext-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXT-001</a></p>
+<h4>What could happen</h4>
+<p>No direct risk. This lists what the extensions can do: if Claude Code were deceived, or an extension were compromised, each one could start its program, run its command, send what it is given to its web address or approve its tools, with your permissions.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>These extensions can do more than add text: each one in the list below can start a program, run a command, connect to a remote endpoint, or approve tools without asking you. This lists what their configuration shows.</p><ul class="items">
+<li>MCP server &lt;img src=x onerror=alert(1)&gt;: connects to a remote endpoint</li>
+<li>MCP server a\u202eb\U000e0041\u200b: connects to a remote endpoint</li>
+</ul></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In your account, interactive sessions and claude -p runs, the configuration of each listed extension shows the capability named beside it: an MCP server of stdio type starts a program and one of another type has a remote endpoint, a command hook runs a command and an HTTP hook sends the event, and a skill, agent or command can pre-approve tools or run shell commands when invoked. The hooks and servers a plugin provides are listed as hooks and servers. Only names are shown, never a command, address or header.</p><ul class="items">
+<li>MCP server &lt;img src=x onerror=alert(1)&gt;: connects to a remote endpoint: remote-endpoint</li>
+<li>MCP server a\u202eb\U000e0041\u200b: connects to a remote endpoint: remote-endpoint</li>
+</ul></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>extension.capability facts are derived per context from the extension.mcp-server, extension.hook, instruction.tools and instruction.shell facts: stdio gives starts-program, http, sse and ws give remote-endpoint, a command hook runs-command, an http hook sends-http, allowed-tools gives pre-approves-tools and a shell marker gives runs-shell. An extension that does not apply is left out; an undecided one is listed as unknown, never hidden behind a decided one.</p><ul class="items">
+<li>MCP server &lt;img src=x onerror=alert(1)&gt;: connects to a remote endpoint: remote-endpoint</li>
+<li>MCP server a\u202eb\U000e0041\u200b: connects to a remote endpoint: remote-endpoint</li>
+</ul></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude.json, mcpServers.&lt;img src=x onerror=alert(1)&gt; (decides)</li>
+<li>~/.claude.json, mcpServers.a\u202eb\U000e0041\u200b (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.</li>
+<li>It says nothing about what an extension reached or what you have read of it.</li>
+<li>Extensions added for one session only, such as inline plugins, and connectors fetched from your account are not visible.</li>
+<li>A command, address or header is never shown, so two extensions with the same label are told apart by their source.</li>
+<li>The configuration does not establish that a server connected or ran.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/mcp" rel="noreferrer noopener">Installing MCP servers (Options 1 to 4)</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/hooks" rel="noreferrer noopener">Hook locations; Configuration; Hook handler fields</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/skills" rel="noreferrer noopener">Pre-approve tools for a skill; Inject dynamic context</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+</section>
+<section aria-labelledby="boundaries">
+<details class="fold">
+<summary><h2 id="boundaries">Boundaries found</h2></summary>
+<h3>your account, interactive sessions and claude -p runs; project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs</h3>
+<p>No deny rule over a credential location, sandbox or refusal of prompts found.</p>
+<ul class="boundaries">
+<li>Managed policy: none found</li>
+</ul>
+<p>A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.</p>
+</details>
+</section>
+<section aria-labelledby="undecided">
+<h2 id="undecided">Could not decide</h2>
+<article class="finding" aria-labelledby="f-11ce52ac60a23574-title">
+<h3 id="f-11ce52ac60a23574-title">A remote MCP endpoint uses plain HTTP <span class="count">(2 items)</span></h3>
+<p class="meta">Could not decide: this format is not supported (evidence: unknown)</p>
+<p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-MCP-001 v6 - <a href="https://abriscan.com/checks/cc-mcp-001/" target="_blank" rel="noreferrer noopener">About the CC-MCP-001 check</a></p>
+<h4>What could happen</h4>
+<p>Anyone on the network path could read or change what Claude and the server exchange, including data and any credentials sent with it.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>These MCP servers are reached over plain HTTP, which is not encrypted.</p><ul class="items">
+<li>&lt;img src=x onerror=alert(1)&gt;</li>
+<li>a\u202eb\U000e0041\u200b</li>
+</ul></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs, an MCP server uses an HTTP address, not HTTPS, to a host other than your own computer. Only the host is shown.</p><ul class="items">
+<li>&lt;img src=x onerror=alert(1)&gt;: plain HTTP to 203.0.113.10; defined in ~/.claude.json</li>
+<li>a\u202eb\U000e0041\u200b: plain HTTP to 203.0.113.11; defined in ~/.claude.json</li>
+</ul></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>The configured transport is HTTP or SSE with a non-loopback HTTP endpoint.</p><ul class="items">
+<li>&lt;img src=x onerror=alert(1)&gt;: plain HTTP to 203.0.113.10; defined in ~/.claude.json</li>
+<li>a\u202eb\U000e0041\u200b: plain HTTP to 203.0.113.11; defined in ~/.claude.json</li>
+</ul></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude.json, mcpServers.&lt;img src=x onerror=alert(1)&gt; (decides)</li>
+<li>~/.claude.json, projects</li>
+<li>~/.claude.json, mcpServers (decides)</li>
+<li>~/.claude.json, mcpServers.a\u202eb\U000e0041\u200b (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>This describes configuration, not an observed connection.</li>
+<li>Abri cannot establish network isolation or TLS termination elsewhere.</li>
+<li>The configuration does not establish that a server connected or ran.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/mcp" rel="noreferrer noopener">Installing MCP servers (Options 1 to 4)</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/plugins/components" rel="noreferrer noopener">MCP servers</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent" rel="noreferrer noopener">Scope MCP servers to a subagent</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder" rel="noreferrer noopener">What runs before you trust a folder</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+<article class="finding" aria-labelledby="f-5ec13c5c887baa80-title">
+<h3 id="f-5ec13c5c887baa80-title">A remote MCP endpoint uses plain HTTP</h3>
+<p class="meta">Could not decide: the folder&#39;s name may match a recorded name only when letter case or accents are ignored (evidence: unknown)</p>
+<p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-MCP-001 v6 - <a href="https://abriscan.com/checks/cc-mcp-001/" target="_blank" rel="noreferrer noopener">About the CC-MCP-001 check</a></p>
+<h4>What could happen</h4>
+<p>Anyone on the network path could read or change what Claude and the server exchange, including data and any credentials sent with it.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>These MCP servers are reached over plain HTTP, which is not encrypted.</p><ul class="items">
+<li>unknown</li>
+</ul></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs, an MCP server uses an HTTP address, not HTTPS, to a host other than your own computer. Only the host is shown.</p><ul class="items">
+<li>unknown: plain HTTP to unknown; defined in ~/.claude.json</li>
+</ul></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>The configured transport is HTTP or SSE with a non-loopback HTTP endpoint.</p><ul class="items">
+<li>unknown: plain HTTP to unknown; defined in ~/.claude.json</li>
+</ul></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude.json, mcpServers (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>This describes configuration, not an observed connection.</li>
+<li>Abri cannot establish network isolation or TLS termination elsewhere.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/mcp" rel="noreferrer noopener">Installing MCP servers (Options 1 to 4)</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/plugins/components" rel="noreferrer noopener">MCP servers</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent" rel="noreferrer noopener">Scope MCP servers to a subagent</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder" rel="noreferrer noopener">What runs before you trust a folder</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+<article class="finding" aria-labelledby="f-04a6f225f80700df-title">
+<h3 id="f-04a6f225f80700df-title">Your extensions can start programs, run commands or reach remote endpoints <span class="count">(2 items)</span></h3>
+<p class="meta">Could not decide: this format is not supported (evidence: unknown)</p>
+<p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs</p>
+<p class="meta">Rule: CC-EXT-001 v2 - <a href="https://abriscan.com/checks/cc-ext-001/" target="_blank" rel="noreferrer noopener">About the CC-EXT-001 check</a></p>
+<h4>What could happen</h4>
+<p>No direct risk. This lists what the extensions can do: if Claude Code were deceived, or an extension were compromised, each one could start its program, run its command, send what it is given to its web address or approve its tools, with your permissions.</p>
+<details>
+<summary>Details</summary>
+<div class="level level-simple"><p class="level-name">Simple</p><p>These extensions can do more than add text: each one in the list below can start a program, run a command, connect to a remote endpoint, or approve tools without asking you. This lists what their configuration shows.</p><ul class="items">
+<li>MCP server &lt;img src=x onerror=alert(1)&gt;: connects to a remote endpoint</li>
+<li>MCP server a\u202eb\U000e0041\u200b: connects to a remote endpoint</li>
+</ul></div>
+<div class="level level-technical"><p class="level-name">Technical</p><p>In project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs, the configuration of each listed extension shows the capability named beside it: an MCP server of stdio type starts a program and one of another type has a remote endpoint, a command hook runs a command and an HTTP hook sends the event, and a skill, agent or command can pre-approve tools or run shell commands when invoked. The hooks and servers a plugin provides are listed as hooks and servers. Only names are shown, never a command, address or header.</p><ul class="items">
+<li>MCP server &lt;img src=x onerror=alert(1)&gt;: connects to a remote endpoint: remote-endpoint</li>
+<li>MCP server a\u202eb\U000e0041\u200b: connects to a remote endpoint: remote-endpoint</li>
+</ul></div>
+<div class="level level-expert"><p class="level-name">Expert</p><p>extension.capability facts are derived per context from the extension.mcp-server, extension.hook, instruction.tools and instruction.shell facts: stdio gives starts-program, http, sse and ws give remote-endpoint, a command hook runs-command, an http hook sends-http, allowed-tools gives pre-approves-tools and a shell marker gives runs-shell. An extension that does not apply is left out; an undecided one is listed as unknown, never hidden behind a decided one.</p><ul class="items">
+<li>MCP server &lt;img src=x onerror=alert(1)&gt;: connects to a remote endpoint: remote-endpoint</li>
+<li>MCP server a\u202eb\U000e0041\u200b: connects to a remote endpoint: remote-endpoint</li>
+</ul></div>
+<h4>From</h4>
+<ul>
+<li>~/.claude.json, mcpServers.&lt;img src=x onerror=alert(1)&gt; (decides)</li>
+<li>~/.claude.json, projects</li>
+<li>~/.claude.json, mcpServers (decides)</li>
+<li>~/.claude.json, mcpServers.a\u202eb\U000e0041\u200b (decides)</li>
+</ul>
+<h4>Limitations of this rule</h4>
+<ul>
+<li>This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.</li>
+<li>It says nothing about what an extension reached or what you have read of it.</li>
+<li>Extensions added for one session only, such as inline plugins, and connectors fetched from your account are not visible.</li>
+<li>A command, address or header is never shown, so two extensions with the same label are told apart by their source.</li>
+<li>The configuration does not establish that a server connected or ran.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><a href="https://code.claude.com/docs/en/mcp" rel="noreferrer noopener">Installing MCP servers (Options 1 to 4)</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/hooks" rel="noreferrer noopener">Hook locations; Configuration; Hook handler fields</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/skills" rel="noreferrer noopener">Pre-approve tools for a skill; Inject dynamic context</a> (reviewed 2026-11-15)</li>
+</ul>
+</details>
+</article>
+</section>
+<section aria-labelledby="scope">
+<details class="fold">
+<summary><h2 id="scope">Scope</h2></summary>
+<h3>Configuration homes</h3>
+<ul>
+<li>Assessed: ~/.claude
+<ul>
+<li>Managed settings: none found</li>
+<li>Updates: ~/.local/bin/claude: updates itself</li>
+</ul></li>
+</ul>
+<h3>Projects</h3>
+<ul>
+<li>~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp (workspace trust: unknown (the folder&#39;s name may match a recorded name only when letter case or accents are ignored))</li>
+</ul>
+</details>
+</section>
+<section aria-labelledby="inventory">
+<details class="fold">
+<summary><h2 id="inventory">Inventory</h2></summary>
+<h3>Credential locations (only whether each exists and who may read it; nothing is opened)</h3>
+<pre>  not found: 21 of 21 locations checked
+</pre>
+<h3>MCP servers and hooks</h3>
+<pre>  MCP server &lt;img src=x onerror=alert(1)&gt;: yes, your account, interactive sessions and claude -p runs; version unknown (no version is recorded for this)
+    From: ~/.claude.json
+  MCP server a\u202eb\U000e0041\u200b: yes, your account, interactive sessions and claude -p runs; version unknown (no version is recorded for this)
+    From: ~/.claude.json
+  MCP server &lt;img src=x onerror=alert(1)&gt;: unknown, project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; version unknown (no version is recorded for this)
+    From: ~/.claude.json
+  MCP server a\u202eb\U000e0041\u200b: unknown, project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; version unknown (no version is recorded for this)
+    From: ~/.claude.json
+  MCP server unresolved source: unknown, project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs
+    From: ~/.claude.json
+</pre>
+<h3>Extension outbound routes (conditional, not observed)</h3>
+<pre>  mcp-endpoint to 203.0.113.10: yes, your account, interactive sessions and claude -p runs
+  mcp-endpoint to 203.0.113.11: yes, your account, interactive sessions and claude -p runs
+  mcp-endpoint to 203.0.113.10: unknown, project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs
+  mcp-endpoint to 203.0.113.11: unknown, project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs
+</pre>
+<h3>Versions</h3>
+<div class="scroll" role="region" aria-label="Versions" tabindex="0">
+<table>
+<caption>Version of every component Abri found, with where the version came from</caption>
+<thead><tr><th scope="col">Component</th><th scope="col">Name</th><th scope="col">Plugin</th><th scope="col">Version</th><th scope="col">Version source</th><th scope="col">State</th><th scope="col">Content identity</th><th scope="col">Why not known</th><th scope="col">Where</th></tr></thead>
+<tbody>
+<tr><td>mcp-server</td><td>&lt;img src=x onerror=alert(1)&gt;</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>your account, interactive sessions</td></tr>
+<tr><td>mcp-server</td><td>a\u202eb\U000e0041\u200b</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>your account, interactive sessions</td></tr>
+<tr><td>mcp-server</td><td>&lt;img src=x onerror=alert(1)&gt;</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>your account, claude -p runs</td></tr>
+<tr><td>mcp-server</td><td>a\u202eb\U000e0041\u200b</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>your account, claude -p runs</td></tr>
+<tr><td>mcp-server</td><td>&lt;img src=x onerror=alert(1)&gt;</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions</td></tr>
+<tr><td>mcp-server</td><td>a\u202eb\U000e0041\u200b</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions</td></tr>
+<tr><td>mcp-server</td><td>&lt;img src=x onerror=alert(1)&gt;</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, claude -p runs</td></tr>
+<tr><td>mcp-server</td><td>a\u202eb\U000e0041\u200b</td><td></td><td>not known</td><td>launch command</td><td>unknown</td><td>none</td><td>no version is recorded for this</td><td>project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, claude -p runs</td></tr>
+</tbody>
+</table>
+</div>
+<p>Abri keeps a content identity for instruction files and plugins, so a change to one of them is seen even when its version stays the same. A change to Claude Code, a marketplace or an MCP server that keeps the same version cannot be seen.</p>
+</details>
+</section>
+<section aria-labelledby="limitations">
+<details class="fold">
+<summary><h2 id="limitations">Limitations</h2></summary>
+<ul>
+<li>Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.</li>
+<li>Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.</li>
+<li>A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.</li>
+<li>Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.</li>
+<li>Hooks and mods that block commands are not assessed in this version.</li>
+<li>A project&#39;s own sandbox settings are assumed to apply without workspace trust; the documentation does not say.</li>
+<li>Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.</li>
+<li>How the sandbox treats a repository&#39;s settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.</li>
+<li>Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.</li>
+<li>This describes configuration, not an observed connection.</li>
+<li>Abri cannot establish network isolation or TLS termination elsewhere.</li>
+<li>The configuration does not establish that a server connected or ran.</li>
+<li>A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.</li>
+<li>A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.</li>
+<li>A deny rule that is too narrow to matter still counts as a deny rule.</li>
+<li>Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.</li>
+<li>claude.ai connectors are not visible in files.</li>
+<li>Traffic that is not HTTP or HTTPS through the sandbox proxy is not assessed.</li>
+<li>An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.</li>
+<li>When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox&#39;s listed hosts is not reported here, because it cannot reach every address either way.</li>
+<li>This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.</li>
+<li>It says nothing about what an extension reached or what you have read of it.</li>
+<li>Extensions added for one session only, such as inline plugins, and connectors fetched from your account are not visible.</li>
+<li>A command, address or header is never shown, so two extensions with the same label are told apart by their source.</li>
+</ul>
+</details>
+</section>
+</main>
+<footer>
+<p>Schema urn:abri:schema:scan:2; rule pack 0.13.0.</p>
+</footer>
+</div>
+</body>
+</html>
+

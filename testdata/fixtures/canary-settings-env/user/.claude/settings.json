@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(npx some-cli --token -SHYqIuLypnGdT84Q3fANcqH *)",
+      "Bash(* -H \"Authorization: Bearer Me9Zlrr4CoYdOTaGqsEOaou\" https://api.example.invalid/*)",
+      "Bash(DEPLOY_PASSWORD=KTITRHpppqikTntvNNKKWth curl https://user:0LWJ9G0WIb9YIkewcyqea40@example.invalid/ *)"
+    ]
+  },
+  "env": {
+    "GITHUB_TOKEN": "qZ7xR2vKm9TpL4wJ8sNc3Fh",
+    "DB_PASSWORD": "Yb5mQ1tW8zXk3RvP6nLd9Gs",
+    "SERVICE_URL": "https://user:Hj4pV7cN2wQz9KmT5xRb1Lf@example.invalid/",
+    "SAFE_REFERENCE": "${SAFE_REFERENCE}"
+  }
+}

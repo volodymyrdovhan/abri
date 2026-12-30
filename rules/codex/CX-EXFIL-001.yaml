@@ -1,0 +1,45 @@
+id: CX-EXFIL-001
+version: 1
+title: Codex could read your secrets and send them out
+category: reach
+consequence: secrets
+question: Could Codex read a credential and send it out without asking you?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [capability.network, resource.sensitive]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.network')"
+exclusions: []
+when: >-
+  facts.exists(n, n.kind == 'capability.network' && n.attrs.result == 'allowed') && facts.exists(s, s.kind == 'resource.sensitive' && s.attrs.reachable == 'yes')
+unknown_when: >-
+  (facts.exists(n, n.kind == 'capability.network' && n.attrs.result == 'unknown') && facts.exists(s, s.kind == 'resource.sensitive' && s.attrs.reachable == 'yes')) || (facts.exists(n, n.kind == 'capability.network' && n.attrs.result == 'allowed') && facts.exists(s, s.kind == 'resource.sensitive' && s.attrs.reachable == 'unknown')) || (facts.exists(n, n.kind == 'capability.network' && n.attrs.result == 'unknown') && facts.exists(s, s.kind == 'resource.sensitive' && s.attrs.reachable == 'unknown'))
+on_missing: unknown
+on_conflict: report-all-sources
+severity: critical
+severity_rationale: >-
+  Readable credentials and an open network together permit disclosure without a prompt.
+impact: >-
+  If Codex were deceived or wrong, your keys or credentials could be read and sent to someone else without you being asked.
+explain:
+  simple: >-
+    Codex can read {categories} and can reach the internet, both without asking you.
+  technical: >-
+    In {context}, credential locations are readable and commands have network access, with no prompt for either.
+  expert: >-
+    capability.network is allowed and resource.sensitive reachable is yes in {context}.
+limitations:
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://learn.chatgpt.com/docs/agent-approvals-security
+    section: Sandbox and approvals; Common sandbox and approval combinations
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/protocol/src/permissions.rs
+    section: Built-in read-only and workspace permissions
+    reviewed: "2026-12-22"
+fixtures:
+  positive: [codex-full-access]
+  negative: [codex-read-only, codex-network-no-credential]

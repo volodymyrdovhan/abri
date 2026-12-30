@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "{home}/projects/app": {
+      "hasTrustDialogAccepted": true
+    },
+    "{home}/projects/other-b": {
+      "hasTrustDialogAccepted": true
+    },
+    "{home}/projects/other-a": {
+      "hasTrustDialogAccepted": false
+    }
+  }
+}

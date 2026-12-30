@@ -1,0 +1,5 @@
+{
+  "chmod": {
+    "user/.claude.json": "000"
+  }
+}

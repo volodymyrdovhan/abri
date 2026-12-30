@@ -1,0 +1,9 @@
+# Programs whose Bash allow rule reads files and that Claude Code recognises, so a Read deny rule
+# covers them (spec V0.1-2b FR-225, research S21 and S44). An allow rule for one of these reaches a
+# credential file unless a Read deny rule covers it.
+programs:
+  - cat
+  - head
+  - tail
+  - sed
+  - tee

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://example.invalid/hook",
+            "headers": {
+              "Authorization": "Bearer $API_TOKEN"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

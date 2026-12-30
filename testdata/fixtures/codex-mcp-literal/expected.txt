@@ -1,0 +1,109 @@
+Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+macOS test; Claude Code version unknown; Codex version unknown
+  version not read: no claude program was found on the search path
+  Codex version not read: no codex program was found on the search path
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude (does not exist)
+                managed settings: none found
+                updates: not known (no claude program was found on the search path)
+  assessed      ~/.codex
+                managed settings: none found
+Projects: none named
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 15 of 15 locations checked
+
+Projects Claude Code has used that were not named (not assessed, not read)
+  could not be listed: Claude Code's state file was not found
+
+MCP servers and hooks
+  MCP server unresolved source: unknown, your account, interactive sessions and claude -p runs
+    From: ~/.claude.json
+  MCP server a: yes, Codex, your account, interactive sessions; version unknown (no version is recorded for this)
+    From: ~/.codex/config.toml
+
+Passwords and keys
+  MEDIUM (evidence: inferred)  A credential is written in a Codex configuration file
+    In: Codex, your account, interactive sessions
+    Rule: CX-SECRET-001 v1
+    Guide: https://abriscan.com/checks/cx-secret-001/
+    A configuration file holds a password, token or key as plain text.
+    What could happen: Anyone or any program that reads the file could use the credential as you.
+      - a
+          From: ~/.codex/config.toml, env.API_TOKEN (decides)
+
+What the AI may do without asking
+  MEDIUM (evidence: inferred)  Codex runs commands in its sandbox without asking
+    In: Codex, your account, interactive sessions
+    Rule: CX-EXEC-002 v1
+    Guide: https://abriscan.com/checks/cx-exec-002/
+    From: ~/.codex/config.toml, approval_policy: not set
+          ~/.codex/config.toml, sandbox_mode (decides)
+    Codex runs commands on this computer without asking, held inside its own sandbox.
+    What could happen: A mistaken or tricked Codex could read your files, and change the project where the sandbox allows it, without asking you.
+  INFO (evidence: unknown)  Some projects or configuration homes were not assessed
+    In: configuration home ~/.claude
+    Rule: CC-SCOPE-001 v2
+    Guide: https://abriscan.com/checks/cc-scope-001/
+    From: ~/.claude.json, the whole file
+    Claude Code has been used in other folders, or has another configuration home, that this scan did not look at. Name them with --project or --config-dir to include them.
+    What could happen: No direct risk. It means this report does not cover every place Claude Code is used, so something may be missing from it.
+
+Extensions
+  INFO (evidence: inferred)  Your Codex extensions can start programs, run commands or reach remote endpoints
+    In: Codex, your account, interactive sessions
+    Rule: CX-EXT-001 v1
+    Guide: https://abriscan.com/checks/cx-ext-001/
+    These extensions can do more than add text: each one in the list below can start a program, run a command or connect to a remote endpoint.
+    What could happen: No direct risk. This lists what the extensions can do: if Codex were deceived, or an extension were compromised, each one could start its program, run its command or send what it is given to its web address, with your permissions.
+      - a (~/.codex/config.toml): starts a program on this computer when it connects
+          From: ~/.codex/config.toml, MCP server (decides)
+
+Boundaries found
+  your account, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: none found
+  Codex, your account, interactive sessions
+    Sandbox, read-only, as configured
+      Covers: writing files and using the network, for the commands Codex runs in it
+      It does not stop reading files.
+      From: ~/.codex/config.toml, sandbox_mode
+    Managed policy: none found
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  CC-MCP-001 v6, your account, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+    About this check: https://abriscan.com/checks/cc-ver-001/
+    From: the program search path, no claude program found (decides)
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - Claude.ai connector use could not be decided from the selected state file.
+  - Codex: Abri reads configuration files only. Command-line flags, approvals given during a session and changes after the scan are not visible.
+  - Codex: managed policy that a signed-in workspace receives from the cloud is not visible.
+  - Only credential-named settings are recognised.
+  - Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files.
+  - Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex.
+  - Without a named project the result is for a folder Codex has no trust entry for.
+  - Codex version not checked: the result assumes a version in the verified range.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+  - Claude Code version not checked: the result assumes a version in the verified range.
+  - Only the projects recorded in the state file are known; Claude Code may have been used in others.
+  - A path from the state file is shown as written; Abri does not check that it exists.
+  - The version is read from the file system, not from the running program.
+  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - No claude program was found on the search path.
+  - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
+  - This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.
+  - Skills, agents and prompts are not listed here, and connectors fetched from your account are not visible.
+  - A command, address or header is never shown, so two extensions with the same label are told apart by their source.

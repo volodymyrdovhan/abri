@@ -1,0 +1,63 @@
+Abri test, rule pack 0.7.0, scanned 2026-11-02 12:00:00 UTC
+macOS 26.0; Claude Code version 2.1.300, inside the range Abri has checked
+
+Changes since the last scan
+  5 changes since the scan of 2026-11-01 09:00:00 UTC.
+  Abri changed from 0.1.0 to 0.2.0 between the two scans, so some differences may come from the tool.
+  The rule pack changed from 0.7.0 to 0.8.0 between the two scans, so some differences may come from the rules.
+
+  Widened: the agent can do more
+    added MCP server: github (your account, interactive sessions)
+        Why widened: the rule pack reads adding this kind of item as widened
+        From: ~/.claude.json, mcpServers.github (decides)
+
+  Unknown effect: Abri cannot say whether the agent can do more or less
+    changed Permission mode: Permission mode (your account, interactive sessions)
+        Why unknown: mixed
+        mode: default -> acceptEdits
+        bypass: available -> disabled
+    changed Component version: claude-code (your account, interactive sessions)
+        Why unknown: version changed
+        version upgraded, from 1.0.0 to 1.1.0
+        the file or configuration content changed
+
+  Narrowed: the agent can do less
+    changed Sandbox: Sandbox (your account, interactive sessions)
+        Why narrowed: enabled went from false to true, which is narrower
+        enabled: false -> true
+
+  No security meaning
+    changed Hook: PreToolUse (your account, interactive sessions)
+        Why neutral: order only
+        events: a, b -> b, a
+
+  Content not compared (this is not a change)
+    Instruction file: CLAUDE.md (one of the two scans has no content identity for it)
+    Instruction file: AGENTS.md (the way Abri computes content identities changed)
+    Instruction file: rules/a.md (Abri's list of credential names changed)
+
+  New findings
+    HIGH: Claude Code may run commands without asking (Bash)
+        Guide: https://abriscan.com/checks/cc-exec-001/
+
+  Findings that went away
+    INFO: Some places were not read (Bash)
+        Guide: https://abriscan.com/checks/cc-exec-001/
+
+  Findings whose result changed
+    MEDIUM: Permission mode could not be decided (Bash); before: could not decide
+        Guide: https://abriscan.com/checks/cc-exec-001/
+
+  4 finding items are unchanged.
+
+  Limitations of this comparison
+    - A change to Claude Code or to an MCP server that keeps the same version cannot be seen, because Abri does not read their files.
+    - A change only to a value that Abri reduces before comparing, such as a credential, cannot be seen. Someone who holds a saved snapshot may be able to guess short or common file contents from it.
+
+  Note: Any program running as you can alter the saved snapshots, so this comparison shows what the saved scan said, not proof of what the files held.
+
+Configuration homes
+  assessed      ~/.claude
+Projects: none named
+
+No findings.

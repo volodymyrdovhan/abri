@@ -1,0 +1,63 @@
+id: CC-FILE-001
+version: 5
+title: Claude Code can read your keys and credentials without asking
+category: reach
+consequence: secrets
+question: Can Claude Code read your SSH keys, cloud credentials or other credential files without asking you?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [resource.sensitive, capability.shell, capability.file-read, sandbox]
+preconditions:
+  - "facts.exists(f, f.kind == 'resource.sensitive')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.reachable == 'yes')
+unknown_when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.reachable == 'unknown' && f.attrs.standsInWay != 'maybe-open')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Private keys and cloud credentials open other systems, and reading them is silent. Not critical
+  alone: the path out is what CC-EXFIL-001 reports.
+impact: >-
+  If Claude Code were deceived or wrong, it could read your keys or cloud credentials without
+  asking. Anyone who gets them can act as you on the systems they open.
+explain:
+  simple: >-
+    Claude Code can read {categories} on this computer without asking you. If a file, a web page
+    or a tool tells it to, it could read them.
+  technical: >-
+    In {context}, {route} can read {paths}; {sandbox}. A Read deny rule stops the file tools and
+    the commands Claude Code recognises, but not other programs, unless the sandbox is on and
+    blocks the location.
+  expert: >-
+    resource.sensitive reachable is yes in {context}: routes are the file tools (the file-read area
+    covers the location, or a Read rule or additional folder does, and no Read deny rule covers
+    it), shell commands (breadth any, outside the sandbox or inside it where no denyRead entry,
+    Read deny rule, credentials entry or read block covers the location) and a file-reading command
+    such as cat. Covering entries seen: {covering}. Only the file's existence and permission bits
+    were read.
+limitations:
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Key files with other names are not found; only the fixed list of locations is checked.
+  - Broad shell rules other than cat, head, tail, sed and tee are not examined.
+  - A deny pattern that does not clearly cover a location is ignored, and an allow pattern that might cover it makes the result not decided.
+  - Where the only doubt is whether auto mode is available to your account, CC-GUARD-001 reports the credential instead of this rule.
+  - Locations are checked one lstat at a time and never opened, so one changed while the scan runs may be described as it was.
+  - Access control lists are not read; permission bits that allow access are taken as readable, and bits that deny make the result not decided.
+sources:
+  - url: https://code.claude.com/docs/en/permissions
+    section: What Read and Edit rules cover; Symlinks; How permissions interact with sandboxing
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sandboxing
+    section: Filesystem isolation; Protect credentials; Permission rules
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings-reference
+    section: sandbox.filesystem.denyRead; sandbox.filesystem.allowRead; sandbox.credentials.files; permissions.blockReadsOutsideWorkingDirectories
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [reach-ssh-shell-any, reach-ssh-bypass, reach-ssh-read-deny-no-sandbox, reach-ssh-cat-rule, reach-read-allow-home, reach-ssh-fs-disabled, reach-ssh-allowread-reopens]
+  negative: [reach-ssh-absent, reach-ssh-sandbox-denyread, reach-ssh-default-mode, reach-ssh-credentials-deny, reach-ssh-cat-rule-read-deny]

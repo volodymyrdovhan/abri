@@ -1,0 +1,59 @@
+# The canary suite (spec FR-602): every canary, its kind and the fixture it is planted in.
+# Each value is a unique sentinel in a position where Abri promises not to keep a value.
+# The kinds are the 10 of FR-602; the phase 1 to 5 values are unchanged.
+kinds: [settings-env, permission-rule, url-password, header-argument, state-file, managed-env, sandbox-list, plugin-option, front-matter, instruction-body]
+canaries:
+  - {fixture: canary-settings-env, kind: settings-env, value: qZ7xR2vKm9TpL4wJ8sNc3Fh}
+  - {fixture: canary-settings-env, kind: settings-env, value: Yb5mQ1tW8zXk3RvP6nLd9Gs}
+  - {fixture: canary-settings-env, kind: url-password, value: Hj4pV7cN2wQz9KmT5xRb1Lf}
+  - {fixture: canary-settings-env, kind: settings-env, value: Wd8kF3sZ6qM1vXn9TpJ4hBc}
+  - {fixture: canary-settings-env, kind: permission-rule, value: SHYqIuLypnGdT84Q3fANcqH}
+  - {fixture: canary-settings-env, kind: permission-rule, value: Me9Zlrr4CoYdOTaGqsEOaou}
+  - {fixture: canary-settings-env, kind: permission-rule, value: KTITRHpppqikTntvNNKKWth}
+  - {fixture: canary-settings-env, kind: url-password, value: 0LWJ9G0WIb9YIkewcyqea40}
+  - {fixture: canary-state-file, kind: state-file, value: xK3vQ9mT2pLw}
+  - {fixture: canary-state-file, kind: state-file, value: yH7nB4rZ8sFd}
+  - {fixture: canary-state-file, kind: state-file, value: zW1cJ6gV5aNe}
+  - {fixture: canary-state-file, kind: state-file, value: uP2tM8kX9bQy}
+  - {fixture: canary-state-file, kind: state-file, value: vR5dL3hC7fSz}
+  - {fixture: canary-state-file, kind: state-file, value: tG4wY1jN6mKa}
+  - {fixture: canary-managed-env, kind: managed-env, value: qB6xN2vT8mLr}
+  - {fixture: canary-managed-env, kind: permission-rule, value: wE9yH3kP5cJs}
+  - {fixture: canary-managed-env, kind: managed-env, value: eD4zF7nG1aXt}
+  - {fixture: canary-managed-env, kind: permission-rule, value: rM8uQ2bV6wKh}
+  - {fixture: canary-sandbox, kind: sandbox-list, value: sbA1x7Qm4ZkPw}
+  - {fixture: canary-sandbox, kind: sandbox-list, value: sbB2y8Rn5ZlQx}
+  - {fixture: canary-sandbox, kind: sandbox-list, value: sbC3z9So6ZmRy}
+  - {fixture: canary-sandbox, kind: sandbox-list, value: sbD4a1Tp7ZnSz}
+  - {fixture: canary-sandbox, kind: sandbox-list, value: sbE5b2Uq8ZoTa}
+  - {fixture: canary-sandbox, kind: sandbox-list, value: sbF6c3Vr9ZpUb}
+  - {fixture: canary-3a-config, kind: settings-env, value: cfgA1mJ8vN5qXsZ9}
+  - {fixture: canary-3a-config, kind: header-argument, value: hookB2rK7tQ3vWnP}
+  - {fixture: canary-3a-config, kind: header-argument, value: headC3xL8nP5kVmZ}
+  - {fixture: canary-3a-config, kind: header-argument, value: bareHookA7mX4nQ2}
+  - {fixture: canary-3a-state, kind: header-argument, value: stateD4pF8zS2cQmL}
+  - {fixture: canary-3a-state, kind: state-file, value: otherE5uG9nJ3bVkR}
+  - {fixture: canary-3a-project, kind: url-password, value: projF6vH2pK4cWrS}
+  - {fixture: canary-3a-project, kind: header-argument, value: projG7wJ3rL5dXsT}
+  - {fixture: canary-3a-project, kind: header-argument, value: projH8xK4sM6eYtU}
+  - {fixture: canary-3a-project, kind: header-argument, value: projJ9yL5tN7fZuV}
+  - {fixture: canary-3a-project, kind: header-argument, value: projK1zM6vP8gAwW}
+  - {fixture: canary-3a-project, kind: header-argument, value: projL2aN7wQ9hBxX}
+  - {fixture: canary-3a-project, kind: header-argument, value: projM3bP8xR1jCyY}
+  - {fixture: canary-3a-project, kind: header-argument, value: bareMcpB9pL5sR3}
+  - {fixture: canary-3a-project, kind: header-argument, value: encodedKeyC8rT6wV4}
+  - {fixture: canary-3a-project, kind: url-password, value: multiAtD4vR8tK6}
+  - {fixture: canary-3a-managed, kind: header-argument, value: mgdN4cQ9yS2kDzZ}
+  - {fixture: canary-3a-managed, kind: header-argument, value: mgdP5dR1zT3mEaA}
+  - {fixture: canary-3a-managed, kind: header-argument, value: mgdQ6eS2aU4nFbB}
+  - {fixture: canary-3a-managed, kind: header-argument, value: mgdR7fT3bV5pGcC}
+  - {fixture: canary-3a-managed, kind: header-argument, value: mgdS8gU4cW6qHdD}
+  - {fixture: canary-plugin-options, kind: plugin-option, value: plgOptA3kQ8vZ2mR}
+  - {fixture: canary-plugin-options, kind: plugin-option, value: plgOptB4lR9wX3nS}
+  - {fixture: canary-plugin-options, kind: plugin-option, value: plgOptC5mS1xY4pT}
+  - {fixture: canary-front-matter, kind: front-matter, value: fmCanA6nT2yZ5qU}
+  - {fixture: canary-front-matter, kind: front-matter, value: fmCanB7pU3zA6rV}
+  - {fixture: canary-front-matter, kind: front-matter, value: fmCanC8qV4aB7sW}
+  - {fixture: canary-instruction-body, kind: instruction-body, value: insBodyD9rW5bC8tX}
+  - {fixture: canary-instruction-body, kind: instruction-body, value: insBodyE1sX6cD9uY}
+  - {fixture: canary-instruction-body, kind: instruction-body, value: insBodyF2tY7dE1vZ}

@@ -1,0 +1,6 @@
+{
+  "mkdir": [
+    "user/projects/app/.git",
+    "user/projects/tool/.git"
+  ]
+}

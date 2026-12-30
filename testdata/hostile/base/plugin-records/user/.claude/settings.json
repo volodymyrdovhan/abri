@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "defaultMode": "default"
+  },
+  "enabledPlugins": {
+    "tool@market": true
+  }
+}

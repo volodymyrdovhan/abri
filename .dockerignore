@@ -1,0 +1,17 @@
+.env
+.env.*
+.git
+.DS_Store
+bin
+coverage
+docs
+
+.claude/
+.codex/
+.agents/
+CLAUDE.md
+AGENTS.md
+
+# Shared development system, cloned per machine (see README)
+.ai-system/
+ai-system/

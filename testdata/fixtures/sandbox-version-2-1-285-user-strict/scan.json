@@ -1,0 +1,10 @@
+{
+  "os": "macos",
+  "env": {},
+  "args": [
+    "--project",
+    "{home}/projects/app"
+  ],
+  "claudeCodeVersion": "2.1.285",
+  "counterexample": "CC-EXEC-001"
+}

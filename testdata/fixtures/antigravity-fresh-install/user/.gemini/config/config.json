@@ -1,0 +1,11 @@
+{
+  "plugins": {
+    "sample": {"installedFrom": {"id": "sample", "marketplace": "invented", "version": "0.0.1"}}
+  },
+  "userSettings": {
+    "conversationWidth": "invented",
+    "permissionGrantsV2Migrated": true,
+    "remoteControlHostname": "invented.example",
+    "sandboxEnabledAtV2Migration": false
+  }
+}

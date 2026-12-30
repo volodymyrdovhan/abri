@@ -1,0 +1,8 @@
+{
+  "blockedMarketplaces": [
+    {
+      "source": "github",
+      "repo": "owner/market"
+    }
+  ]
+}

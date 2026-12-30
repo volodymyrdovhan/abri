@@ -1,0 +1,10 @@
+{
+  "agentMode": "",
+  "trustedWorkspaces": [
+    "{home}/work"
+  ],
+  "statusLine": {
+    "command": "~/bin/status.sh",
+    "enabled": false
+  }
+}

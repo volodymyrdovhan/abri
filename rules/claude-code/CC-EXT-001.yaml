@@ -1,0 +1,69 @@
+id: CC-EXT-001
+version: 2
+title: Your extensions can start programs, run commands or reach remote endpoints
+category: extension-capability
+consequence: extensions
+question: Which of your enabled MCP servers, hooks, plugins, skills, agents and commands can start a program, run shell commands, reach a remote endpoint or pre-approve tools?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [extension.capability]
+subject_kind: extension.capability
+preconditions:
+  - "facts.exists(f, f.kind == 'extension.capability')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'extension.capability' && f.attrs.applies == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'extension.capability' && f.attrs.applies == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: info
+severity_rationale: >-
+  This lists what the configuration shows each extension can do, so that a person can see it. It is
+  not a risk by itself: the rules about unencrypted connections, project-supplied extensions and
+  hidden characters report the cases that are.
+impact: >-
+  No direct risk. This lists what the extensions can do: if Claude Code were deceived, or an
+  extension were compromised, each one could start its program, run its command, send what it is
+  given to its web address or approve its tools, with your permissions.
+item:
+  label: >-
+    {extension}: {capabilityText}
+  detail: >-
+    {capability}
+explain:
+  simple: >-
+    These extensions can do more than add text: each one in the list below can start a program, run
+    a command, connect to a remote endpoint, or approve tools without asking you. This lists what
+    their configuration shows.
+  technical: >-
+    In {context}, the configuration of each listed extension shows the capability named beside it:
+    an MCP server of stdio type starts a program and one of another type has a remote endpoint, a
+    command hook runs a command and an HTTP hook sends the event, and a skill, agent or command can
+    pre-approve tools or run shell commands when invoked. The hooks and servers a plugin provides
+    are listed as hooks and servers. Only names are shown, never a command, address or header.
+  expert: >-
+    extension.capability facts are derived per context from the extension.mcp-server, extension.hook,
+    instruction.tools and instruction.shell facts: stdio gives starts-program,
+    http, sse and ws give remote-endpoint, a command hook runs-command, an http hook sends-http,
+    allowed-tools gives pre-approves-tools and a shell marker gives runs-shell. An extension that
+    does not apply is left out; an undecided one is listed as unknown, never hidden behind a
+    decided one.
+limitations:
+  - This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.
+  - It says nothing about what an extension reached or what you have read of it.
+  - Extensions added for one session only, such as inline plugins, and connectors fetched from your account are not visible.
+  - A command, address or header is never shown, so two extensions with the same label are told apart by their source.
+sources:
+  - url: https://code.claude.com/docs/en/mcp
+    section: Installing MCP servers (Options 1 to 4)
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/hooks
+    section: Hook locations; Configuration; Hook handler fields
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/skills
+    section: Pre-approve tools for a skill; Inject dynamic context
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [ext-stdio-server, ext-command-hook, ext-skill-tools, ext-skill-shell, mcp-https, hook-http-external]
+  negative: [guard-ssh-default-mode, mcp-disabled-http, empty-home-absent]

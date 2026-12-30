@@ -1,0 +1,47 @@
+id: AG-EXEC-002
+version: 1
+title: Antigravity runs commands in its sandbox without asking
+category: execution
+consequence: ai-permissions
+question: Will Antigravity run commands inside its sandbox without asking you?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [capability.shell]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.shell')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.shell' && f.attrs.unprompted == 'sandboxed')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.shell' && f.attrs.unprompted == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: >-
+  The sandbox limits files and the network, but a command can still change the project.
+impact: >-
+  A mistaken or tricked Antigravity could read and change the files of your project without asking you.
+explain:
+  simple: >-
+    Antigravity runs commands on this computer without asking, held inside its own sandbox.
+  technical: >-
+    In {context}, the tool permission is {approval} and the sandbox is {sandboxMode}: commands run unasked inside it.
+  expert: >-
+    capability.shell unprompted is sandboxed in {context}: toolPermission proceed-in-sandbox with enableTerminalSandbox true.
+limitations:
+  - "Whether this computer can start the sandbox is not checked. Without it Antigravity asks."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/sandbox
+    section: CLI sandbox settings
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-sandboxed]
+  negative: [antigravity-strict]

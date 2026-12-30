@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)"
+    ]
+  }
+}

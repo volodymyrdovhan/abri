@@ -1,0 +1,5 @@
+{
+  "write": {
+    "user/projects/app/.git": "gitdir: ../main/.git/worktrees/app\n"
+  }
+}

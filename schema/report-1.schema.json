@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:abri:schema:report:1",
+  "title": "Abri report, version 1",
+  "description": "What `abri scan --check-latest --json` writes, whatever the answer to its question: the scan-2 object and, beside it, the results of the latest version check. Without the flag the JSON report is the scan-2 object alone. A consumer tells the two apart by schema. Strings are escaped as in scan-2; a consumer that shows one must escape it for its own context.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scan", "latest"],
+  "properties": {
+    "schema": {"const": "urn:abri:schema:report:1"},
+    "scan": {"$ref": "urn:abri:schema:scan:2"},
+    "latest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "packages"],
+      "properties": {
+        "status": {"enum": ["checked", "declined", "nothing-to-check"]},
+        "checkedAt": {"type": "string", "format": "date-time"},
+        "hosts": {"type": "array", "items": {"enum": ["registry.npmjs.org", "pypi.org"]}},
+        "packages": {"type": "array", "items": {"$ref": "#/$defs/package"}}
+      },
+      "if": {"properties": {"status": {"const": "checked"}}},
+      "then": {"required": ["checkedAt", "hosts"]},
+      "else": {"not": {"anyOf": [{"required": ["checkedAt"]}, {"required": ["hosts"]}]}}
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry", "name", "result"],
+      "properties": {
+        "registry": {"enum": ["npm", "pypi", "docker", "go"]},
+        "name": {"type": "string"},
+        "pinned": {"type": "string"},
+        "latest": {"type": "string", "maxLength": 64},
+        "result": {"enum": ["matches", "older", "higher", "not-fixed", "unknown", "not-checked"]},
+        "reason": {
+          "enum": [
+            "custom-source", "credentials", "unreadable-configuration", "environment", "location", "unread-settings", "command-form", "unsupported-launcher", "over-limit", "not-confirmed",
+            "not-found", "http-status", "redirect", "timeout", "deadline", "network", "tls", "too-large", "malformed", "wrong-name", "yanked", "not-final"
+          ]
+        }
+      },
+      "if": {"properties": {"result": {"enum": ["unknown", "not-checked"]}}},
+      "then": {"required": ["reason"]},
+      "else": {"not": {"required": ["reason"]}}
+    }
+  }
+}

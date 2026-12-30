@@ -1,0 +1,9 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "pad": {
+    "user/projects/repo/app/CLAUDE.md": 4194305
+  }
+}

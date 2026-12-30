@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "server": {
+      "type": "http",
+      "url": "http://service.example.invalid/path"
+    }
+  }
+}

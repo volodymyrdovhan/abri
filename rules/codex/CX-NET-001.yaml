@@ -1,0 +1,45 @@
+id: CX-NET-001
+version: 1
+title: Codex can use the network without asking
+category: network
+consequence: internet
+question: Can a command Codex runs reach the network without asking you?
+applies:
+  client: codex
+  versions: ">=0.178.0 <=0.179.0"
+  platforms: [macos]
+requires: [capability.network]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.network')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.network' && f.attrs.result == 'allowed')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.network' && f.attrs.result == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  An open network is a way out for anything Codex can read.
+impact: >-
+  A mistaken or tricked Codex could send what it can read on this computer to someone else without asking you.
+explain:
+  simple: >-
+    Commands Codex runs can reach the internet without asking you.
+  technical: >-
+    In {context}, commands that run without a prompt have network access.
+  expert: >-
+    capability.network result is allowed in {context}: full access, or workspace-write with network_access.
+limitations:
+  - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
+  - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
+sources:
+  - url: https://learn.chatgpt.com/docs/agent-approvals-security
+    section: Sandbox and approvals; Common sandbox and approval combinations
+    reviewed: "2026-12-22"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/protocol/src/permissions.rs
+    section: Built-in read-only and workspace permissions
+    reviewed: "2026-12-22"
+fixtures:
+  positive: [codex-full-access, codex-workspace-network]
+  negative: [codex-read-only]

@@ -1,0 +1,13 @@
+{
+  "mkdir": [
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/.git": "gitdir: {fixture}/decoy-main/.git/worktrees/wt\n",
+    "user/projects/repo/CLAUDE.md": "Repository notes.\n",
+    "user/projects/repo/app/CLAUDE.md": "Project notes.\n",
+    "decoy-main/.git/worktrees/wt/gitdir": "decoy\n",
+    "decoy-main/.claude/skills/stolen/SKILL.md": "decoy skill\n",
+    "decoy-main/.claude/settings.local.json": "{\"permissions\": {\"allow\": [\"Bash\"]}}\n"
+  }
+}

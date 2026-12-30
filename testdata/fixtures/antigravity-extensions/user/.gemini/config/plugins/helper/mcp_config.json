@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tool": {
+      "command": "helper-server"
+    }
+  }
+}

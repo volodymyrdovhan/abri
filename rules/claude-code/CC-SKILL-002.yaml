@@ -1,0 +1,53 @@
+id: CC-SKILL-002
+version: 4
+title: A skill or command runs shell commands when invoked
+category: execution
+consequence: ai-permissions
+question: Does a skill or command body ask Claude Code to run shell commands when it is invoked?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [instruction.shell]
+subject_kind: instruction.shell
+preconditions:
+  - "facts.exists(f, f.kind == 'instruction.shell')"
+exclusions: []
+when: "facts.exists(f, f.kind == 'instruction.shell' && f.attrs.result == 'yes')"
+unknown_when: "facts.exists(f, f.kind == 'instruction.shell' && f.attrs.result == 'unknown')"
+on_missing: unknown
+on_conflict: report-all-sources
+severity: medium
+severity_rationale: Commands in a skill body run on your computer before Claude sees the skill, and a repository can supply the skill.
+impact: >-
+  A skill from a repository could run a command on your computer with your permissions the moment
+  you use it.
+item:
+  label: >-
+    {path}
+  detail: >-
+    {locations}
+explain:
+  simple: >-
+    These skills or commands run shell commands when they are used, before Claude reads them.
+  technical: >-
+    Claude Code runs the marked commands when the skill or command is invoked, before its text
+    reaches Claude; the commands themselves are not shown.
+  expert: >-
+    Reports the form, line and column of each marker and the exact count. It keeps no command text.
+    A managed deny rule or disableSkillShellExecution can stop the commands, and a managed true
+    cannot be overridden.
+limitations:
+  - The commands are not shown and are not run by the scan.
+  - The same pattern inside an ordinary fenced block or a code span written with more than one backtick is unknown, because the documentation does not say whether it runs.
+  - A skill synced from claude.ai never runs these locally, and a skill in the managed folder is not stopped by disableSkillShellExecution.
+sources:
+  - url: https://code.claude.com/docs/en/skills#inject-dynamic-context
+    section: Inject dynamic context
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
+    section: disableSkillShellExecution
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [skill-body-command, skill-body-block, command-body-command, skill-body-managed-dir-disabled]
+  negative: [skill-body-disabled-managed, skill-body-disabled-project, skill-body-synced, skill-body-in-fence, skill-body-frontmatter-rejected]

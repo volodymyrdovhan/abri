@@ -1,0 +1,8 @@
+{
+  "market": {
+    "source": {
+      "source": "directory",
+      "path": "{home}/local-market"
+    }
+  }
+}

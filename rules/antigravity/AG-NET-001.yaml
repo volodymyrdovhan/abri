@@ -1,0 +1,47 @@
+id: AG-NET-001
+version: 1
+title: Antigravity can use the network without asking
+category: network
+consequence: internet
+question: Can Antigravity reach any address on the network without asking you?
+applies:
+  client: antigravity
+  versions: ">=0"
+  platforms: [macos]
+requires: [capability.network]
+preconditions:
+  - "facts.exists(f, f.kind == 'capability.network')"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'capability.network' && f.attrs.result == 'allowed')
+unknown_when: >-
+  facts.exists(f, f.kind == 'capability.network' && f.attrs.result == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  An open network is a way out for anything Antigravity can read.
+impact: >-
+  A mistaken or tricked Antigravity could send what it can read on this computer to someone else without asking you.
+explain:
+  simple: >-
+    Antigravity can reach the internet without asking you.
+  technical: >-
+    In {context}, commands or web tools reach any address without a prompt.
+  expert: >-
+    capability.network result is allowed in {context}: every command allowed, toolPermission always-proceed, or an allow rule for every site.
+limitations:
+  - "A rule for one site or one command is listed as a rule and not counted here."
+  - "Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided."
+  - "Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files."
+  - "Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known."
+sources:
+  - url: https://antigravity.google/docs/permissions
+    section: Permission rules, presets and precedence
+    reviewed: "2026-12-25"
+  - url: https://antigravity.google/docs/settings
+    section: Tool permissions, agent mode and sandbox mode
+    reviewed: "2026-12-25"
+fixtures:
+  positive: [antigravity-always-proceed]
+  negative: [antigravity-strict]

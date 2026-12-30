@@ -1,0 +1,82 @@
+id: CC-GUARD-001
+version: 2
+title: Only a prompt or an automatic review stands between Claude Code and your keys and credentials
+category: reach
+consequence: secrets
+question: If Claude Code were deceived or wrong, would only a prompt stand between it and your SSH keys, cloud credentials or other credential files?
+applies:
+  client: claude-code
+  versions: ">=2.1.257 <=2.1.325"
+  platforms: [macos]
+requires: [resource.sensitive]
+subject_kind: resource.sensitive
+context_kinds: [permission.mode]
+evidence_at_most: inferred
+preconditions:
+  - "facts.exists(f, f.kind == 'resource.sensitive')"
+  - "facts.exists(f, f.kind == 'permission.mode' && f.attrs.agentPresent == true)"
+exclusions: []
+when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.exists == 'yes' && f.attrs.userReadable == 'yes'
+    && ((f.attrs.reachable == 'no' && f.attrs.standsInWay in ['prompt', 'reviewer', 'prompt-or-reviewer'])
+      || (f.attrs.reachable == 'unknown' && f.attrs.standsInWay == 'maybe-open')))
+unknown_when: >-
+  facts.exists(f, f.kind == 'resource.sensitive' && f.attrs.exists == 'yes' && f.attrs.userReadable == 'yes'
+    && f.attrs.reachable == 'no' && f.attrs.standsInWay == 'unknown')
+on_missing: unknown
+on_conflict: report-all-sources
+severity: high
+severity_rationale: >-
+  Private keys and cloud credentials open other systems. CC-FILE-001 reports the credentials that
+  Claude Code can read with no check at all; this rule covers the rest, where no deny rule or
+  sandbox blocks every route to them, so a prompt or an automatic review is the only check, or where auto mode may
+  let a file read run without a prompt. Not critical alone: the path out is what CC-EXFIL-001
+  reports.
+impact: >-
+  If Claude Code were deceived by text it reads, or simply wrong, it could ask to read your keys or
+  cloud credentials, and one answer to a prompt, or one automatic approval, could let it. Anyone who
+  gets them can act as you on the systems they open.
+item:
+  label: >-
+    {label}: {standsShort}
+  detail: >-
+    {standsText}; {routesText}
+explain:
+  simple: >-
+    Nothing blocks every way for Claude Code to reach the credentials listed below: no deny rule or
+    sandbox stops all of them (a rule that denies file reads does not stop other commands). For each
+    one the list says what stands in the way: your answer to a prompt,
+    Claude Code's automatic reviewer or, where auto mode is available, nothing at all for a file
+    read. If a file, a web page or a tool tells it to read them, one approval could be enough.
+  technical: >-
+    In {context}, no deny rule or sandbox setting blocks every route to these locations (a Read deny
+    rule covers the file tools and a fixed list of file-reader commands, not any other command), and
+    the permission mode and settings leave reading them to a prompt or to the automatic reviewer. In
+    auto mode a file read outside the working folders runs without a prompt, and whether your
+    account has auto mode is not in any file. Prompts turn into refusals only with dontAsk mode or
+    permissions.denyInsteadOfPrompting, and neither applies here.
+  expert: >-
+    resource.sensitive exists and is readable in {context}; reach without asking is no, or decided
+    only by whether auto mode is available (research S23), and each route holds asks, reviewed or
+    an allowed-if-auto result. The routes are the file tools, the file-reader commands (cat, head,
+    tail, sed, tee) and any other command, each with its possible results. Inferred: the starting
+    mode and flags of a session are not in a file.
+limitations:
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Whether auto mode is available to your account is not in any file; where it matters, the finding says so.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - Only a fixed list of credential locations is checked, one lstat at a time; nothing is opened.
+  - Hooks and mods that block a read or a command are not assessed in this version.
+sources:
+  - url: https://code.claude.com/docs/en/permissions
+    section: What Read and Edit rules cover; Manage permissions
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/permission-modes
+    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode
+    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/settings-reference
+    section: permissions.denyInsteadOfPrompting
+    reviewed: "2026-11-15"
+fixtures:
+  positive: [guard-ssh-default-mode, guard-ssh-read-deny-only, guard-built-in-ssh]
+  negative: [guard-ssh-guarded, guard-ssh-absent, guard-ssh-dontask, reach-ssh-bypass, reach-ssh-shell-any]

@@ -1,0 +1,9 @@
+{
+  "mkdir": [
+    "user/projects/repo/.git",
+    "user/projects/repo/app"
+  ],
+  "write": {
+    "user/projects/repo/app/CLAUDE.md": "\u0915\u094d\u200d\u0937\n"
+  }
+}
