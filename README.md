@@ -5,13 +5,14 @@ on a computer can do, what changed, and why it matters, in plain language. It re
 files only: it never runs an agent or starts a server, and it opens no network connection unless you
 ask for the latest version check with `--check-latest` and confirm the package names it would send.
 
-`abri scan` assesses Claude Code, Codex CLI and the Antigravity CLI on macOS, for each selected
+`abri scan` assesses Claude Code, Codex CLI and the Antigravity CLI on macOS and Linux, for each selected
 account and project. It reports what each configuration allows, such as running commands, changing
 files, reading credentials and reaching the network, and what it cannot tell. How much it reads
 differs by agent. Each scan is compared with the last one, and `abri diff` compares the two newest
 saved scans.
 
-Status: pre-release. The binaries are not signed by Apple and not notarised. What has and has not
+Status: pre-release. Windows and WSL are not supported. The Mac binaries are not signed by Apple and
+not notarised. What has and has not
 been checked for each agent is under [limits of this release](docs/user/usage.md#limits-of-this-release).
 The Claude desktop app, the Claude Code VS Code extension and the Codex app and IDE settings of their
 own are not assessed.
@@ -33,7 +34,7 @@ The Go toolchain runs only in the `dev` container, so the host needs Docker and 
 make image        # build the dev image (Go, golangci-lint, govulncheck)
 make check        # lint and test
 make build        # static binary for this host in bin/abri
-make cross        # static darwin/arm64 and darwin/amd64 binaries in bin/
+make cross        # static darwin and linux binaries (arm64, amd64) in bin/
 ```
 
 | Target | What it does |
@@ -44,6 +45,7 @@ make cross        # static darwin/arm64 and darwin/amd64 binaries in bin/
 | `make fmt` / `make tidy` | Format / tidy `go.mod` (write mode) |
 | `make vuln` | `govulncheck` (needs network) |
 | `make lint-guards` | Check that the network-boundary and passive lint rules fire on planted code |
+| `make cross` | Static `darwin` and `linux` binaries (`arm64`, `amd64`) in `bin/` |
 | `make notices` / `make notices-check` | Write / check `THIRD_PARTY_NOTICES` |
 | `make test-darwin` | Tests built in the container and run natively on this Mac |
 

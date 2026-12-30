@@ -84,7 +84,7 @@ func TestNetworkStaysBehindOneDoor(t *testing.T) {
 	if _, err := exec.LookPath("go"); err != nil {
 		t.Skip("no go binary on PATH (test-darwin host run); the container and CI run this test")
 	}
-	for _, target := range [][2]string{{"darwin", "arm64"}, {"darwin", "amd64"}, {"linux", "amd64"}} {
+	for _, target := range [][2]string{{"darwin", "arm64"}, {"darwin", "amd64"}, {"linux", "amd64"}, {"linux", "arm64"}} {
 		t.Run(target[0]+"/"+target[1], func(t *testing.T) {
 			graph := packageGraph(t, theCaller, target[0], target[1])
 			if _, ok := graph["net/http"]; !ok {
@@ -137,7 +137,7 @@ func TestBinaryDependencies(t *testing.T) {
 		t.Skip("no go binary on PATH (test-darwin host run); the container and CI run this test")
 	}
 	const binary = "github.com/volodymyrdovhan/abri/cmd/abri"
-	targets := [][2]string{{"darwin", "arm64"}, {"darwin", "amd64"}, {"linux", "amd64"}}
+	targets := [][2]string{{"darwin", "arm64"}, {"darwin", "amd64"}, {"linux", "amd64"}, {"linux", "arm64"}}
 	for _, target := range targets {
 		t.Run(target[0]+"/"+target[1], func(t *testing.T) {
 			if hits := forbiddenIn(listDeps(t, binary, target[0], target[1])); len(hits) > 0 {

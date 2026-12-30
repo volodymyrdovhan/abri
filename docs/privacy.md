@@ -6,7 +6,8 @@ needs to see one.
 ## What Abri reads
 
 Only the settings and MCP files named in [the Claude Code scan](feature/claude-code-scan/README.md),
-the managed policy files, the state file and the macOS system version file. Reads are confined to the
+the managed policy files, the state file and the system version file (on Linux, `/etc/os-release` or
+`/usr/lib/os-release`). Reads are confined to the
 selected configuration homes, named projects and the managed directory, bounded in size, and made
 through one package (`internal/safefs`). For some checks (the macOS configuration profile, the other
 configuration homes, the `.git` entries above a project, the `claude` program on the search path,
@@ -58,7 +59,7 @@ reason. Refused are:
   common form: `auth.json.bak2`, `auth.json.bak.gz`, `auth.json-2026-01-02`, `auth copy.json`,
   `auth (1).json`, `.netrc~`, `.aws.bak/credentials`.
 
-Names are compared as macOS compares them, without regard to letter case or its Unicode variants, and
+On every system, names are compared as macOS compares them, without regard to letter case or its Unicode variants, and
 a home folder that is a link is protected under both of its paths. A file with more than one name on
 disk is not opened, because another name could be a credential file. Two limits: a copy under a name
 of another form (`my-tokens.json`, or the Finder's word for "copy" in another language) is not
@@ -156,7 +157,8 @@ After a complete scan whose requested reports were all written, Abri saves a sna
 scan can say what changed. It holds the scan, the content identities of instruction files and
 plugins, and a hash of the credential-name patterns those identities were computed with.
 
-- **Where:** `~/Library/Application Support/abri/snapshots/<scope key>/`, or the absolute folder in
+- **Where:** `~/Library/Application Support/abri/snapshots/<scope key>/` on macOS,
+  `~/.abri/snapshots/<scope key>/` on Linux, or below the absolute folder in
   `ABRI_STATE_DIR` (an empty or relative value is a usage error). The scope key is a short hash of
   the homes and projects, so no path can be read from a folder name. Folders are `0700` and files
   `0600`; the state directory is created only by a save, never by looking.
@@ -185,6 +187,7 @@ Abri checks a fixed list of credential locations: the default SSH private key na
 Google Cloud, Azure, Kubernetes and Docker credential files, `.netrc`, `.npmrc`, `.pypirc`,
 `.git-credentials`, the GitHub CLI hosts file, and the `.env` files of each named project (the
 full list is in [the Claude Code scan](feature/claude-code-scan/README.md#credential-locations)).
+On Linux, Claude Code's sign-in file, `.credentials.json` in its home, is on the list too.
 For each it keeps three things, from `lstat` alone:
 
 - whether it exists;

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Tests for the extraction in scripts/rehearse.py (spec FR-704, FR-707, SC-706).
 
-The rehearsal itself needs a Mac (make rehearse-local, and the release workflow's runners); these
-tests check, in the dev container, that it runs exactly the documentation's marked blocks and that
+The rehearsal itself installs and scans (make rehearse-local, and the release workflow's runners);
+these tests check, in the dev container, that it runs exactly the documentation's marked blocks and that
 the documentation keeps its promises about the Gatekeeper step. Run: make rehearse-test.
 """
 
+import io
 import os
-import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,13 +50,16 @@ class RehearseTests(unittest.TestCase):
             [
                 ("install.md", "install-vars"),
                 ("install.md", "install-check"),
+                ("install.md", "install-check-linux"),
                 ("install.md", "install-gatekeeper"),
                 ("install.md", "install-place"),
+                ("install.md", "install-place-linux"),
                 ("usage.md", "usage-version"),
                 ("usage.md", "usage-scan"),
                 ("usage.md", "usage-rescan"),
                 ("usage.md", "usage-diff"),
                 ("removal.md", "removal"),
+                ("removal.md", "removal-linux"),
             ],
         )
 
@@ -94,6 +98,16 @@ class RehearseTests(unittest.TestCase):
         self.assertIn("gh attestation verify", blocks["install-check"])
         self.assertIn("--signer-workflow", blocks["install-check"])
 
+    def test_the_linux_blocks_check_the_same_two_things_before_placing_the_file(self):
+        blocks = {s: c for _, s, c in rh.extract(DOCS)}
+        order = [s for _, s, _ in rh.extract(DOCS)]
+        self.assertLess(order.index("install-check-linux"), order.index("install-place-linux"))
+        self.assertIn("sha256sum -c", blocks["install-check-linux"])
+        attest = blocks["install-check"].splitlines()[-1]
+        self.assertEqual(blocks["install-check-linux"].splitlines()[-1], attest)
+        for step in rh.PER_SYSTEM:
+            self.assertIn(step + "-linux", blocks)
+
     def test_the_documentation_never_switches_gatekeeper_off(self):
         rh.check_docs(DOCS)
         for bad in rh.FORBIDDEN_IN_DOCS:
@@ -102,17 +116,18 @@ class RehearseTests(unittest.TestCase):
                 rh.check_docs(d)
             self.assertEqual(raised.exception.code, 1)
 
-    def test_removal_moves_to_the_bin_and_deletes_nothing(self):
-        code = {s: c for _, s, c in rh.extract(DOCS)}["removal"]
-        self.assertNotIn("rm ", code)
-        self.assertIn("~/.Trash/", code)
+    def test_removal_moves_files_and_deletes_nothing(self):
+        blocks = {s: c for _, s, c in rh.extract(DOCS)}
+        for step, target in (("removal", "~/.Trash/"), ("removal-linux", "~/abri-removed/")):
+            self.assertNotIn("rm ", blocks[step])
+            self.assertIn(target, blocks[step])
 
-    def test_the_rehearsal_refuses_to_run_off_macos(self):
-        if sys.platform == "darwin":
-            self.skipTest("on a Mac the rehearsal would really run")
-        done = subprocess.run([sys.executable, os.path.join(HERE, "rehearse.py"), "run", "--assets", HERE], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        self.assertEqual(done.returncode, 2)
-        self.assertIn("macOS", done.stderr.decode())
+    def test_the_rehearsal_refuses_to_run_on_another_system(self):
+        with mock.patch.object(sys, "platform", "win32"), mock.patch.object(sys, "stderr", io.StringIO()) as err:
+            with self.assertRaises(SystemExit) as raised:
+                rh.main(["run", "--assets", HERE])
+        self.assertEqual(raised.exception.code, 2)
+        self.assertIn("macOS and Linux", err.getvalue())
 
 
 if __name__ == "__main__":

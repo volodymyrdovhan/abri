@@ -8,11 +8,13 @@ The rehearsal runs the command blocks of docs/user/ that are marked
     ...
     ```
 
-in page order, so no step can use a command the documentation does not give. Around them it only
-sets up (a clean home, the quarantine mark a browser sets), checks what each step left, and runs the
+in page order, so no step can use a command the documentation does not give. Where macOS and Linux
+differ, the Linux block is marked with the same step id and -linux. Around them it only
+sets up (a clean home, on macOS the quarantine mark a browser sets), checks what each step left, and runs the
 negative case: a binary with one byte changed must fail both the checksum and the attestation
-check. It is meant for a fresh macOS runner (the release workflow) and, with --local, for a Mac
-that has a locally built binary (no release, so no checksum, attestation or Gatekeeper step).
+check. It is meant for a fresh macOS or Linux runner (the release workflow) and, with --local, for a
+computer that has a locally built binary (no release, so no checksum, attestation or Gatekeeper
+step).
 
   rehearse.py run --assets DIR [--docs DIR] [--repo OWNER/NAME] [--expect-version V] [--local]
   rehearse.py steps [--docs DIR]
@@ -41,6 +43,10 @@ PAGES = ("install.md", "usage.md", "update.md", "removal.md")
 FORBIDDEN_IN_DOCS = ("--master-disable", "spctl --global-disable", "csrutil", "xattr -cr", "sudo ")
 
 QUARANTINE = "0083;5f5e1000;Safari;"
+
+# The steps whose commands differ between the systems; Linux runs the block marked <step>-linux.
+PER_SYSTEM = ("install-check", "install-place", "removal")
+ARCHES = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "amd64"}
 
 
 def die(message, code=2):
@@ -72,12 +78,16 @@ class Rehearsal:
     def __init__(self, args):
         self.args = args
         self.local = args.local
+        self.system = "linux" if sys.platform.startswith("linux") else "darwin"
         self.steps = {step: code for _, step, code in extract(args.docs)}
         self.work = tempfile.mkdtemp(prefix="abri-rehearsal-")
         self.home = os.path.join(self.work, "home")
         self.dl = os.path.join(self.work, "downloads")
         self.state = os.path.join(self.work, "state.sh")
-        for d in (self.home, self.dl, os.path.join(self.home, "Library", "Application Support"), os.path.join(self.home, ".Trash")):
+        dirs = [self.home, self.dl]
+        if self.system == "darwin":
+            dirs += [os.path.join(self.home, "Library", "Application Support"), os.path.join(self.home, ".Trash")]
+        for d in dirs:
             os.makedirs(d)
         self.log = []
 
@@ -116,7 +126,14 @@ class Rehearsal:
         done = subprocess.run(["bash", "-c", prelude + code + epilogue], cwd=cwd or self.dl, env=self.env(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         return done.returncode, done.stdout.decode("utf-8", "replace")
 
+    def step_id(self, step):
+        return step + "-linux" if self.system == "linux" and step in PER_SYSTEM else step
+
+    def binary_name(self, arch=None):
+        return "abri-%s-%s" % (self.system, arch or ARCHES[os.uname().machine])
+
     def block(self, step, expect=(0,)):
+        step = self.step_id(step)
         if step not in self.steps:
             self.fail(step, "the documentation has no block marked %s" % step)
         rc, out = self.run_code(self.steps[step])
@@ -132,37 +149,40 @@ class Rehearsal:
 
     def setup(self):
         a = self.args
+        if os.uname().machine not in ARCHES:
+            die("there is no binary for %s" % os.uname().machine)
         if self.local:
-            arch = "arm64" if os.uname().machine == "arm64" else "amd64"
-            self.binary = os.path.join(a.assets, "abri-darwin-" + arch)
-            if not os.path.exists(self.binary):
-                die("%s does not exist; run make cross first" % self.binary)
-            shutil.copy(self.binary, os.path.join(self.dl, "abri-darwin-" + arch))
+            binary = os.path.join(a.assets, self.binary_name())
+            if not os.path.exists(binary):
+                die("%s does not exist; run make cross first" % binary)
+            shutil.copy(binary, os.path.join(self.dl, self.binary_name()))
             return
         for name in os.listdir(a.assets):
             shutil.copy(os.path.join(a.assets, name), os.path.join(self.dl, name))
-        for name in ("abri-darwin-arm64", "abri-darwin-amd64", "SHA256SUMS"):
+        binaries = [self.binary_name(arch) for arch in ("arm64", "amd64")]
+        for name in binaries + ["SHA256SUMS"]:
             if not os.path.exists(os.path.join(self.dl, name)):
                 die("the assets lack %s" % name)
-        for name in ("abri-darwin-arm64", "abri-darwin-amd64"):
-            subprocess.run(["xattr", "-w", "com.apple.quarantine", QUARANTINE, os.path.join(self.dl, name)], check=True)
-        self.say("set    the quarantine mark on both binaries, as a browser does")
+        if self.system == "darwin":
+            for name in binaries:
+                subprocess.run(["xattr", "-w", "com.apple.quarantine", QUARANTINE, os.path.join(self.dl, name)], check=True)
+            self.say("set    the quarantine mark on both binaries, as a browser does")
 
     def has_quarantine(self, path):
         return subprocess.run(["xattr", "-p", "com.apple.quarantine", path], stdout=subprocess.PIPE, stderr=subprocess.PIPE).returncode == 0
 
     def negative_case(self):
         """A binary with one byte changed must fail every command of the check block."""
-        arch = self.arch_name()
+        name = self.binary_name()
         neg = os.path.join(self.work, "negative")
         os.makedirs(neg)
         shutil.copy(os.path.join(self.dl, "SHA256SUMS"), neg)
-        with open(os.path.join(self.dl, arch), "rb") as f:
+        with open(os.path.join(self.dl, name), "rb") as f:
             data = bytearray(f.read())
         data[-1] ^= 0xFF
-        with open(os.path.join(neg, arch), "wb") as f:
+        with open(os.path.join(neg, name), "wb") as f:
             f.write(data)
-        lines = [l for l in self.steps["install-check"].splitlines() if l.strip()]
+        lines = [l for l in self.steps[self.step_id("install-check")].splitlines() if l.strip()]
         if len(lines) < 2:
             self.fail("negative", "the check block has fewer than two commands")
         for line in lines:
@@ -171,15 +191,12 @@ class Rehearsal:
                 self.fail("negative", "a changed binary passed: %s" % line.split()[0])
         self.say("ok   negative (a binary with one byte changed fails each of the %d check commands)" % len(lines))
 
-    def arch_name(self):
-        return "abri-darwin-arm64" if os.uname().machine == "arm64" else "abri-darwin-amd64"
-
     def run(self):
         a = self.args
         self.setup()
         self.block("install-vars")
-        arch = self.arch_name()
-        other = "abri-darwin-amd64" if arch.endswith("arm64") else "abri-darwin-arm64"
+        mac = self.system == "darwin"
+        other = self.binary_name("amd64" if ARCHES[os.uname().machine] == "arm64" else "arm64")
         if not self.local:
             out = self.block("install-check")
             if "OK" not in out or "erification succeeded" not in out:
@@ -187,19 +204,20 @@ class Rehearsal:
             if a.repo and (a.repo not in out or "release.yml" not in out):
                 self.fail("install-check", "the attestation output does not name %s and release.yml" % a.repo)
             self.negative_case()
-            rc, out = self.run_code(self.steps["install-gatekeeper"])
-            if rc == 0:
-                self.fail("install-gatekeeper", "macOS accepted the unsigned binary, so the documentation is wrong")
-            if "rejected" not in out:
-                self.fail("install-gatekeeper", "macOS refused it but did not say rejected: %s" % out.strip()[:300])
-            self.say("ok   install-gatekeeper (macOS refused the unsigned binary, as the page says)")
+            if mac:
+                rc, out = self.run_code(self.steps["install-gatekeeper"])
+                if rc == 0:
+                    self.fail("install-gatekeeper", "macOS accepted the unsigned binary, so the documentation is wrong")
+                if "rejected" not in out:
+                    self.fail("install-gatekeeper", "macOS refused it but did not say rejected: %s" % out.strip()[:300])
+                self.say("ok   install-gatekeeper (macOS refused the unsigned binary, as the page says)")
         self.block("install-place")
         placed = os.path.join(self.home, ".local", "bin", "abri")
         if not os.access(placed, os.X_OK):
             self.fail("install-place", "~/.local/bin/abri is not an executable file")
-        if self.has_quarantine(placed):
+        if mac and self.has_quarantine(placed):
             self.fail("install-place", "the quarantine mark is still on the placed binary")
-        if not self.local and not self.has_quarantine(os.path.join(self.dl, other)):
+        if mac and not self.local and not self.has_quarantine(os.path.join(self.dl, other)):
             self.fail("install-place", "the quarantine mark was removed from the other binary too; it must be removed from one file only")
 
         out = self.block("usage-version")
@@ -236,7 +254,7 @@ class Rehearsal:
         self.say("ok   symlink (a report path that is a link is refused and nothing is written through it)")
 
         # The state directory exists with owner-only modes.
-        state = os.path.join(self.home, "Library", "Application Support", "abri")
+        state = os.path.join(self.home, "Library", "Application Support", "abri") if mac else os.path.join(self.home, ".abri")
         if not os.path.isdir(state):
             self.fail("state", "the state directory %s is missing" % state)
         for root, dirs, files in os.walk(state):
@@ -267,7 +285,8 @@ def sysinfo():
     for var in ("ImageOS", "ImageVersion", "RUNNER_OS", "RUNNER_ARCH"):
         if os.environ.get(var):
             lines.append("%s=%s" % (var, os.environ[var]))
-    for cmd in (["sw_vers"], ["uname", "-m"], ["gh", "--version"]):
+    system = ["sw_vers"] if sys.platform == "darwin" else ["uname", "-sr"]
+    for cmd in (system, ["uname", "-m"], ["gh", "--version"]):
         try:
             done = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             lines.append(" ".join(done.stdout.decode().split()))
@@ -303,8 +322,8 @@ def main(argv):
         for page, step, _ in extract(args.docs):
             print("%s\t%s" % (page, step))
         return 0
-    if sys.platform != "darwin":
-        die("the rehearsal runs on macOS")
+    if sys.platform != "darwin" and not sys.platform.startswith("linux"):
+        die("the rehearsal runs on macOS and Linux")
     args.assets = os.path.abspath(args.assets)
     check_docs(args.docs)
     rehearsal = Rehearsal(args)

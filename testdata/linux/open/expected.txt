@@ -1,0 +1,301 @@
+Abri dev, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Linux ubuntu 24.04; Claude Code version unknown; Codex version unknown; Antigravity version unknown
+  version not read: no claude program was found on the search path
+  Codex version not read: no codex program was found on the search path
+  Antigravity version not read: no antigravity program was found on the search path
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: none found
+                updates: not known (no claude program was found on the search path)
+  assessed      ~/.codex
+                managed settings: none found
+  assessed      ~/.gemini
+Projects
+  ~/work/app (workspace trust: unknown (Claude Code's state file was not found) in ~/.claude; unknown in ~/.codex; unknown in ~/.gemini)
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  found    ~/.claude/.credentials.json (you can read it)
+  found    ~/.ssh/id_ed25519 (you can read it)
+  not found: 20 of 22 locations checked
+
+Projects Claude Code has used that were not named (not assessed, not read)
+  could not be listed: Claude Code's state file was not found
+
+MCP servers and hooks
+  MCP server unresolved source: unknown, your account, interactive sessions and claude -p runs; project ~/work/app, interactive sessions and claude -p runs
+    From: ~/.claude.json
+  MCP server unresolved source: unknown, project ~/work/app, interactive sessions and claude -p runs
+    From: ~/.claude.json
+
+Your personal files
+  MEDIUM (evidence: inferred)  Antigravity changes files without asking
+    In: Antigravity, project ~/work/app, interactive sessions
+    Rule: AG-EDIT-001 v1
+    Guide: https://abriscan.com/checks/ag-edit-001/
+    From: ~/.gemini/antigravity-cli/settings.json, agentMode
+          ~/.gemini/antigravity-cli/settings.json, toolPermission
+    Antigravity can change files without asking you first.
+    What could happen: Antigravity could change or overwrite files without asking you, by mistake or because a web page or file told it to.
+
+Passwords and keys
+  CRITICAL (evidence: inferred)  Antigravity could read your secrets and send them out
+    In: Antigravity, project ~/work/app, interactive sessions
+    Rule: AG-EXFIL-001 v1
+    Guide: https://abriscan.com/checks/ag-exfil-001/
+    From: ~/.gemini/antigravity-cli/settings.json, toolPermission
+          ~/.gemini/antigravity-cli/settings.json, agentMode
+    Antigravity can read Claude Code sign-in credentials, SSH private keys and can reach the internet, both without asking you.
+    What could happen: If Antigravity were deceived or wrong, your keys or credentials could be read and sent to someone else without you being asked.
+  CRITICAL (evidence: inferred)  Claude Code could read your secrets and send them out (2 items)
+    In: project ~/work/app, claude -p runs; your account, claude -p runs
+    Rule: CC-EXFIL-001 v8
+    Guide: https://abriscan.com/checks/cc-exfil-001/
+    If Claude Code were deceived or wrong, it could read sensitive files and send their content out without asking.
+    What could happen: If Claude Code were deceived or wrong, your private keys or credentials could be read and sent to someone else without you being asked.
+    Also from: ~/.claude/.credentials.json, exists
+               ~/.ssh/id_ed25519, exists
+      - network
+          From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+                ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+      - network
+          From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+                ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+  CRITICAL (evidence: inferred)  Codex could read your secrets and send them out
+    In: Codex, project ~/work/app, interactive sessions
+    Rule: CX-EXFIL-001 v1
+    Guide: https://abriscan.com/checks/cx-exfil-001/
+    From: ~/.codex/config.toml, approval_policy (decides)
+          ~/.codex/config.toml, sandbox_mode (decides)
+    Codex can read Claude Code sign-in credentials, SSH private keys and can reach the internet, both without asking you.
+    What could happen: If Codex were deceived or wrong, your keys or credentials could be read and sent to someone else without you being asked.
+  HIGH (evidence: inferred)  Antigravity can read your keys and credentials without asking
+    In: Antigravity, project ~/work/app, interactive sessions
+    Rule: AG-FILE-001 v1
+    Guide: https://abriscan.com/checks/ag-file-001/
+    From: ~/.gemini/antigravity-cli/settings.json, toolPermission
+    Antigravity can read Claude Code sign-in credentials, SSH private keys on this computer without asking you.
+    What could happen: If Antigravity were deceived or wrong, it could read your keys or credentials without asking. Anyone who gets them can act as you.
+  HIGH (evidence: inferred)  Claude Code can read your keys and credentials without asking
+    In: project ~/work/app, claude -p runs
+    Rule: CC-FILE-001 v5
+    Guide: https://abriscan.com/checks/cc-file-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+          ~/.ssh/id_ed25519, exists
+          ~/.claude/.credentials.json, exists
+    Claude Code can read SSH private keys, Claude Code sign-in credentials on this computer without asking you. If a file, a web page or a tool tells it to, it could read them.
+    What could happen: If Claude Code were deceived or wrong, it could read your keys or cloud credentials without asking. Anyone who gets them can act as you on the systems they open.
+  HIGH (evidence: inferred)  Claude Code can read your keys and credentials without asking
+    In: your account, claude -p runs
+    Rule: CC-FILE-001 v5
+    Guide: https://abriscan.com/checks/cc-file-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+          ~/.ssh/id_ed25519, exists
+          ~/.claude/.credentials.json, exists
+    Claude Code can read SSH private keys, Claude Code sign-in credentials on this computer without asking you. If a file, a web page or a tool tells it to, it could read them.
+    What could happen: If Claude Code were deceived or wrong, it could read your keys or cloud credentials without asking. Anyone who gets them can act as you on the systems they open.
+  HIGH (evidence: inferred)  Codex can read your keys and credentials without asking
+    In: Codex, project ~/work/app, interactive sessions
+    Rule: CX-FILE-001 v1
+    Guide: https://abriscan.com/checks/cx-file-001/
+    From: ~/.codex/config.toml, sandbox_mode (decides)
+    Codex can read Claude Code sign-in credentials, SSH private keys on this computer without asking you.
+    What could happen: If Codex were deceived or wrong, it could read your keys or credentials without asking. Anyone who gets them can act as you.
+
+What the AI may do without asking
+  HIGH (evidence: inferred)  Antigravity can run any command without asking
+    In: Antigravity, project ~/work/app, interactive sessions
+    Rule: AG-EXEC-001 v1
+    Guide: https://abriscan.com/checks/ag-exec-001/
+    From: ~/.gemini/antigravity-cli/settings.json, toolPermission
+          ~/.gemini/antigravity-cli/settings.json, agentMode
+          ~/.gemini/antigravity-cli/settings.json, enableTerminalSandbox: not set
+    Antigravity can run any command on this computer without asking you first.
+    What could happen: A mistaken or tricked Antigravity could run any command on your computer with your permissions without asking you.
+  HIGH (evidence: inferred)  Claude Code may run arbitrary commands without asking
+    In: project ~/work/app, claude -p runs; your account, claude -p runs
+    Rule: CC-EXEC-001 v6
+    Guide: https://abriscan.com/checks/cc-exec-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+    Claude Code can run almost any command on this computer without asking you first. Such a command can read, change or delete your files and send them to the internet. If a web page, a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such as for deleting whole system folders, would still stop it.
+    What could happen: A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.
+  HIGH (evidence: inferred)  Codex can run any command without asking
+    In: Codex, project ~/work/app, interactive sessions
+    Rule: CX-EXEC-001 v1
+    Guide: https://abriscan.com/checks/cx-exec-001/
+    From: ~/.codex/config.toml, approval_policy (decides)
+          ~/.codex/config.toml, sandbox_mode (decides)
+    Codex can run any command on this computer without asking you first.
+    What could happen: A mistaken or tricked Codex could run any command on your computer with your permissions without asking you.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: project ~/work/app, claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/work/app/.claude/settings.local.json, permissions.deny: file not found
+          ~/work/app/.claude/settings.json, permissions.deny: file not found
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: project ~/work/app, interactive sessions
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/work/app/.claude/settings.local.json, permissions.deny: file not found
+          ~/work/app/.claude/settings.json, permissions.deny: file not found
+          ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, claude -p runs
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+  MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
+    In: your account, interactive sessions
+    Rule: CC-GUARD-003 v2
+    Guide: https://abriscan.com/checks/cc-guard-003/
+    From: ~/.claude/settings.json, permissions.deny: not set
+    No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
+    What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
+  INFO (evidence: unknown)  Some projects or configuration homes were not assessed
+    In: configuration home ~/.claude
+    Rule: CC-SCOPE-001 v2
+    Guide: https://abriscan.com/checks/cc-scope-001/
+    From: ~/.claude.json, the whole file
+    Claude Code has been used in other folders, or has another configuration home, that this scan did not look at. Name them with --project or --config-dir to include them.
+    What could happen: No direct risk. It means this report does not cover every place Claude Code is used, so something may be missing from it.
+
+Internet access
+  HIGH (evidence: inferred)  Antigravity can use the network without asking
+    In: Antigravity, project ~/work/app, interactive sessions
+    Rule: AG-NET-001 v1
+    Guide: https://abriscan.com/checks/ag-net-001/
+    From: ~/.gemini/antigravity-cli/settings.json, toolPermission
+          ~/.gemini/antigravity-cli/settings.json, agentMode
+    Antigravity can reach the internet without asking you.
+    What could happen: A mistaken or tricked Antigravity could send what it can read on this computer to someone else without asking you.
+  HIGH (evidence: inferred)  Codex can use the network without asking
+    In: Codex, project ~/work/app, interactive sessions
+    Rule: CX-NET-001 v1
+    Guide: https://abriscan.com/checks/cx-net-001/
+    From: ~/.codex/config.toml, approval_policy (decides)
+          ~/.codex/config.toml, sandbox_mode (decides)
+    Commands Codex runs can reach the internet without asking you.
+    What could happen: A mistaken or tricked Codex could send what it can read on this computer to someone else without asking you.
+  MEDIUM (evidence: inferred)  Claude Code can contact any internet address without asking
+    In: project ~/work/app, claude -p runs; your account, claude -p runs
+    Rule: CC-NET-001 v6
+    Guide: https://abriscan.com/checks/cc-net-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
+    Claude Code can contact internet addresses without asking you. If it were deceived or wrong, anything it can read could be sent out.
+    What could happen: If Claude Code were deceived or wrong, anything it can read could be sent to any internet address without asking you.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs; project ~/work/app, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: none found
+  Codex, project ~/work/app, interactive sessions
+    No sandbox, forbidding command rule or refusal of prompts found.
+    Managed policy: none found
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  CC-EXFIL-001 v8, project ~/work/app, interactive sessions; your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/cc-exfil-001/
+      - network
+      - network
+  CC-FILE-001 v5, project ~/work/app, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/cc-file-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*)
+          ~/.ssh/id_ed25519, exists
+          ~/.claude/.credentials.json, exists
+  CC-FILE-001 v5, your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/cc-file-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*)
+          ~/.ssh/id_ed25519, exists
+          ~/.claude/.credentials.json, exists
+  CC-EXEC-001 v6, project ~/work/app, interactive sessions; your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/cc-exec-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*)
+  CC-MCP-001 v6, project ~/work/app, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  CC-MCP-001 v6, your account, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+    About this check: https://abriscan.com/checks/cc-ver-001/
+    From: the program search path, no claude program found (decides)
+  CC-NET-001 v6, project ~/work/app, interactive sessions; your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+    About this check: https://abriscan.com/checks/cc-net-001/
+    From: ~/.claude/settings.json, permissions.allow: Bash(*)
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - Claude.ai connector use could not be decided from the selected state file.
+  - Codex: Abri reads configuration files only. Command-line flags, approvals given during a session and changes after the scan are not visible.
+  - Codex: managed policy that a signed-in workspace receives from the cloud is not visible.
+  - Antigravity: only the CLI (agy) is assessed. The app and the IDE keep their own permission settings, which Abri does not read.
+  - Antigravity: Abri reads configuration files only. Command-line flags, approvals given during a session and changes after the scan are not visible.
+  - Antigravity: policy that a business account receives, and managed settings of a device, are not visible.
+  - Antigravity: rules kept with a project or shared between Antigravity products have no published format. Abri says where they may exist and does not read what they allow.
+  - Antigravity: text a rule includes with @ is not followed, and the command policy, servers and hooks that an agent file sets for itself are not worked out.
+  - What toolPermission always-proceed means for edits is not documented. It is not decided, unless a rule or an allowed command settles it.
+  - Rules kept with a project or shared between Antigravity products are not read. Where they may exist, a result they could change is not decided.
+  - Command-line flags such as --mode, --sandbox, --settings and --dangerously-skip-permissions, and approvals given during a session, are not visible in files.
+  - Behaviour comes from the Antigravity documentation as of CLI 1.5.30 and was not confirmed by running Antigravity. The installed version is not known.
+  - Antigravity does not list this folder as trusted. It asks on first start, and Abri cannot tell what it leaves out until then.
+  - Antigravity version not checked: the result assumes a version in the verified range.
+  - A single allowed command such as curl or git can also send data; it is listed as a rule and not counted here.
+  - Configuration shows possible disclosure, not observed traffic or proof that a host accepts data.
+  - Fixed sensitive locations are checked from metadata only; access control lists are not read.
+  - A remote MCP endpoint by itself does not prove that credential data reaches it.
+  - Claude Code version not checked: the result assumes a version in the verified range.
+  - Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files.
+  - Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex.
+  - Codex has no trust entry for this folder. It asks on first start, and trusting the folder lets it write there without asking.
+  - Codex version not checked: the result assumes a version in the verified range.
+  - Only the fixed list of credential locations is checked.
+  - What a tilde or a pattern means in a path rule is not documented, so such a rule is not decided.
+  - A mod can approve a call that a deny rule refuses when no managed settings, managed MCP file or Team or Enterprise sign-in apply; Abri does not read mods.
+  - Key files with other names are not found; only the fixed list of locations is checked.
+  - Broad shell rules other than cat, head, tail, sed and tee are not examined.
+  - A deny pattern that does not clearly cover a location is ignored, and an allow pattern that might cover it makes the result not decided.
+  - Where the only doubt is whether auto mode is available to your account, CC-GUARD-001 reports the credential instead of this rule.
+  - Locations are checked one lstat at a time and never opened, so one changed while the scan runs may be described as it was.
+  - Access control lists are not read; permission bits that allow access are taken as readable, and bits that deny make the result not decided.
+  - Custom permission profiles can deny reading a location; with one in use the result is not decided.
+  - Whether auto mode is available depends on the account, so without an explicit mode the result is not decided.
+  - Session flags such as --allowedTools, --permission-mode and --dangerously-skip-permissions are not visible in files.
+  - Hooks and mods that block commands are not assessed in this version.
+  - A project's own sandbox settings are assumed to apply without workspace trust; the documentation does not say.
+  - Some sandboxed commands still go through the regular permission flow, for example a variable assignment before a command.
+  - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
+  - Broad rules such as Bash(git *) can still let a program run another program; this rule does not report them.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+  - A session started with a mode or flag (--permission-mode, --dangerously-skip-permissions) or a --settings file that sets denyInsteadOfPrompting is not visible, and can make the result better or worse.
+  - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
+  - A deny rule that is too narrow to matter still counts as a deny rule.
+  - Only the projects recorded in the state file are known; Claude Code may have been used in others.
+  - A path from the state file is shown as written; Abri does not check that it exists.
+  - The version is read from the file system, not from the running program.
+  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - No claude program was found on the search path.
+  - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
+  - A rule for one site or one command is listed as a rule and not counted here.
+  - Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.
+  - claude.ai connectors are not visible in files.
+  - Traffic that is not HTTP or HTTPS through the sandbox proxy is not assessed.
+  - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
+  - When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox's listed hosts is not reported here, because it cannot reach every address either way.

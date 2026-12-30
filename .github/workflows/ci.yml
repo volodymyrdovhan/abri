@@ -1,5 +1,6 @@
-# CI for Abri (V0.1-1 plan, "CI"): lint, tests, vulnerability check and the darwin cross-builds in
-# the dev image on Linux; native tests on Apple silicon; a smoke run of the Intel binary.
+# CI for Abri (V0.1-1 plan, "CI"): lint, tests, vulnerability check and the cross-builds in the dev
+# image on Linux; native tests on Apple silicon; a smoke run of the Intel Mac binary and of both
+# Linux binaries.
 # Actions are pinned by commit; the tag is in the comment (re-checked 2026-10-26).
 name: ci
 
@@ -50,14 +51,20 @@ jobs:
         run: make test TEST_GOGC=100
       - name: Vulnerability check
         run: make vuln
-      - name: darwin cross-builds
+      - name: Release cross-builds
         run: make cross
-      - name: Third-party notices match both binaries
+      - name: Third-party notices match every binary
         run: make notices-verify
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: abri-darwin-amd64
           path: bin/abri-darwin-amd64
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: abri-linux
+          path: bin/abri-linux-*
           if-no-files-found: error
           retention-days: 7
 
@@ -125,4 +132,40 @@ jobs:
         run: |
           cp -R testdata/fixtures/us1-exec-any-user/user/.claude "$RUNNER_TEMP/home"
           ./dist/abri-darwin-amd64 scan --config-dir "$RUNNER_TEMP/home" | tee scan.txt
+          grep -q 'CC-EXEC-001' scan.txt
+
+  # The Linux binaries run natively on both architectures, outside the dev image.
+  linux-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: amd64
+          - os: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    needs: linux
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: abri-linux
+          path: dist
+      - name: The binary is static and states its version
+        env:
+          BINARY: dist/abri-linux-${{ matrix.arch }}
+        run: |
+          chmod +x "$BINARY"
+          file "$BINARY" | tee file.txt
+          grep -q 'statically linked' file.txt
+          "./$BINARY" version
+      - name: Scan a fixture home
+        env:
+          BINARY: dist/abri-linux-${{ matrix.arch }}
+        run: |
+          cp -R testdata/fixtures/us1-exec-any-user/user/.claude "$RUNNER_TEMP/home"
+          "./$BINARY" scan --config-dir "$RUNNER_TEMP/home" | tee scan.txt
+          grep -q '^Linux ubuntu ' scan.txt
           grep -q 'CC-EXEC-001' scan.txt

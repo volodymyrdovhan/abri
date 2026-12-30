@@ -2,7 +2,7 @@
 
 This page describes Abri 0.1.0-rc.3.
 
-Abri shows what the AI agents on your Mac can do, what changed since the last time you looked,
+Abri shows what the AI agents on your computer can do, what changed since the last time you looked,
 and why it matters. It assesses Claude Code, Codex CLI and the Antigravity CLI. It reads configuration
 files and never runs an agent or starts a server. It opens no network connection unless you add
 `--check-latest` and confirm. What it reads, and how it treats
@@ -121,7 +121,7 @@ abri diff
 
 `abri diff` takes `--project`, `--config-dir`, `--codex-home`, `--antigravity-home`, `--json`, `--html` and `--debug`. It saves nothing.
 
-Saved scans are kept in `~/Library/Application Support/abri/`, or in the absolute folder named by
+Saved scans are kept in `~/Library/Application Support/abri/` on macOS and `~/.abri/` on Linux, or in the absolute folder named by
 the `ABRI_STATE_DIR` environment variable. Abri keeps the newest ten per set of homes and projects,
 readable by you only. A saved scan is as sensitive as a report. [Remove](removal.md) explains how
 to delete them.
@@ -139,7 +139,7 @@ Unknown is never the same as safe: when Abri cannot tell, it says unknown and sa
 
 ## Limits of this release
 
-This is a pre-release. Abri assesses Claude Code, Codex CLI and the Antigravity CLI on macOS only. It has been checked
+This is a pre-release. Abri assesses Claude Code, Codex CLI and the Antigravity CLI on macOS and Linux. It has been checked
 against Claude Code up to the version the release notes name, and against the documentation and
 source of Codex CLI 0.178.0 and 0.179.0; for a newer version it says its results are less certain. It describes what a
 configuration allows, not what ran.
@@ -147,6 +147,20 @@ configuration allows, not what ran.
 The Claude desktop app, the Claude Code VS Code extension and the Codex app and IDE settings of their
 own are not assessed. They can add servers and permission choices that Abri does not read, so an agent
 used there may do more than a report says.
+
+### On Linux
+
+No agent has been run on Linux to check what Abri says about it, and Abri has not scanned a real
+Linux setup. What it reports there comes from each agent's documentation.
+
+- Abri cannot see whether a sandbox can start. A configured sandbox is reported as unknown, never as
+  protection, except where Claude Code's `sandbox.failIfUnavailable` is `true`.
+- It finds an agent's program on your search path. Where it cannot read a version from it, which
+  includes installs by a package manager, the version is unknown.
+- Managed settings are read from `/etc/claude-code` and `/etc/codex`. No other managed policy source
+  is looked for.
+- The system keyring is not checked.
+- Windows and WSL are not supported.
 
 For Codex, one scan of a real Codex setup found defects, which were fixed; Codex behaviour has not
 otherwise been checked on a real installation. Command-line flags such as `--yolo`, approvals given

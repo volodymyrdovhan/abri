@@ -16,7 +16,7 @@ The Go toolchain runs only in the `dev` Compose service; the make targets wrap i
 | `make vuln` | `govulncheck`. Needs the network for the vulnerability database. |
 | `make check` | `lint` and `test`. |
 | `make build` | A static binary for this host in `bin/abri`. |
-| `make cross` | Static `darwin/arm64` and `darwin/amd64` binaries; each must show `CGO_ENABLED=0`. |
+| `make cross` | Static `darwin` and `linux` binaries for `arm64` and `amd64`; each must show `CGO_ENABLED=0`. |
 | `make test-darwin` | Test binaries built in the container and run natively on this Mac. Run it for `internal/safefs`, `internal/reportfile`, `internal/snapshot` and `cmd/abri` after a change to a write path: the permission cases are skipped as root in the container. |
 
 `GOTOOLCHAIN=local`: the image never downloads another Go.
@@ -320,15 +320,16 @@ the fixture folder for the maintainer to move to the Trash.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs four jobs on every pull request and every push to `main`. It can
+`.github/workflows/ci.yml` runs five jobs on every pull request and every push to `main`. It can
 also be started by hand, with a required `expected_commit` that the run must be on; a release needs such a manual run on the tagged commit.
 
 | Job | Runs on | Does |
 | --- | --- | --- |
-| `linux` | Ubuntu | Builds the dev image, runs `make lint`, `make lint-guards`, `make test`, `make vuln` and `make cross`, then `make notices-verify`; uploads the Intel binary. |
+| `linux` | Ubuntu | Builds the dev image, runs `make lint`, `make lint-guards`, `make test`, `make vuln` and `make cross`, then `make notices-verify`; uploads the Intel Mac binary and both Linux binaries. |
 | `prepublish` | Ubuntu | Runs `scripts/prepublish.py` over every ref, path and commit of the clone (see below); with `expected_commit`, also fails unless `HEAD` is that commit. |
 | `macos-arm64` | macOS arm64 | `go test -race ./...` natively; builds the binary and checks that `otool -L` lists only `libSystem` and `libresolv`. |
 | `macos-intel-smoke` | macOS Intel | Runs the cross-built binary: `version` and a scan of a fixture home. |
+| `linux-smoke` | Ubuntu x86-64 and arm64 | Checks the cross-built binary is statically linked, then runs `version` and a scan of a fixture home. |
 
 `libresolv.9.dylib` is a macOS system library that Go links into every darwin binary that
 imports `os`, with or without `net`. Any other dynamic library fails the check.
@@ -339,22 +340,22 @@ Action versions are pinned to commit hashes.
 
 A pushed tag `v<major>.<minor>.<patch>[-rc.<n>]` runs `.github/workflows/release.yml`. The tag must
 be on the tip of `main` with a green manual `ci` run on that commit (its `prepublish` job included); `scripts/release-check.sh`
-decides. The workflow builds both Mac binaries in the dev image stamped with the version and the commit,
+decides. The workflow builds the Mac and Linux binaries in the dev image stamped with the version and the commit,
 checks `THIRD_PARTY_NOTICES` against them, writes `SHA256SUMS`, attests the binaries with GitHub's
 build provenance, and creates or reconciles a **draft** release holding exactly the files of
-`scripts/release-assets.txt` (never a published release). Two `rehearse` jobs then install from the
-draft's assets on fresh Apple silicon and Intel runners by running the marked command blocks of
+`scripts/release-assets.txt` (never a published release). Four `rehearse` jobs then install from the
+draft's assets on fresh macOS (Apple silicon, Intel) and Linux (x86-64, arm64) runners by running the marked command blocks of
 `docs/user/` (`scripts/rehearse.py`: the checksum and attestation checks, a binary with one byte
-changed that must fail them, `spctl`, the allow step, scans, the change report, `abri diff`, a refused
+changed that must fail them, on macOS `spctl` and the allow step, scans, the change report, `abri diff`, a refused
 symbolic-link report path, the state directory modes and removal). The maintainer reads the draft and
 publishes it by hand. `.github/workflows/observe.yml` records, by hand only, where Claude Code and
 the npx, uv and pipx stores put their files on a fresh runner; it never starts Claude Code.
 
 | Target | Does |
 | --- | --- |
-| `make notices` / `make notices-check` / `make notices-verify` / `make notices-test` | Write `THIRD_PARTY_NOTICES` from the modules the release binary links (`go version -m`, each licence and NOTICE text copied from the module cache, offline); check it against both binaries (with or without a build first); test the script on fixture programs. |
+| `make notices` / `make notices-check` / `make notices-verify` / `make notices-test` | Write `THIRD_PARTY_NOTICES` from the modules the release binary links (`go version -m`, each licence and NOTICE text copied from the module cache, offline); check it against every release binary (with or without a build first); test the script on fixture programs. |
 | `make release-check-test` | Tests the tag check on malformed tags, a valid tag and a tag that is not the `main` tip. |
-| `make rehearse-test` / `make rehearse-local` | Test the extraction of the documentation's marked blocks in the container; rehearse install, scan and removal from `docs/user/` on this Mac with the binary just built (macOS host; no checksum, attestation or Gatekeeper step). |
+| `make rehearse-test` / `make rehearse-local` | Test the extraction of the documentation's marked blocks in the container; rehearse install, scan and removal from `docs/user/` on this computer with the binary just built (macOS or Linux host; no checksum, attestation or Gatekeeper step). |
 | `make prepublish` / `make prepublish-test` | Search a repository for secrets and personal data before it is made public (below); test the check on throwaway repositories. |
 
 `docs/user/rules.md` is generated from `rules/claude-code/*.yaml` by `TestRuleReference`; after a

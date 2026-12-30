@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/volodymyrdovhan/abri/internal/facts"
+	"github.com/volodymyrdovhan/abri/internal/linuxhost"
 	"github.com/volodymyrdovhan/abri/internal/rules"
 	rulefiles "github.com/volodymyrdovhan/abri/rules"
 )
@@ -72,9 +73,11 @@ func renderReference(pack rules.PackDefinition) string {
 	return b.String()
 }
 
+// The page lists the platforms as the shipped binaries apply them: linuxhost adds Linux at wiring
+// time.
 func shippedReference(t *testing.T) string {
 	t.Helper()
-	pack, err := Loader{FS: rulefiles.Files}.Load()
+	pack, err := linuxhost.Rules(Loader{FS: rulefiles.Files}).Load()
 	if err != nil {
 		t.Fatal(err)
 	}

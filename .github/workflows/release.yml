@@ -1,9 +1,9 @@
 # Release workflow (V0.1 phase 7 spec FR-701 to FR-704, NFR-702).
 #
-# A pushed tag v<major>.<minor>.<patch>[-rc.<n>] builds both Mac binaries in the dev image, attests
+# A pushed tag v<major>.<minor>.<patch>[-rc.<n>] builds the Mac and Linux binaries in the dev image, attests
 # them, creates (or updates) a DRAFT release and rehearses the install from the draft's assets on
-# fresh Apple silicon and Intel runners, following docs/user. Nothing is published here: the
-# maintainer reads the draft and the two rehearsal jobs, then clicks Publish.
+# fresh macOS (Apple silicon, Intel) and Linux (x86-64, arm64) runners, following docs/user. Nothing is published here: the
+# maintainer reads the draft and the four rehearsal jobs, then clicks Publish.
 #
 # Actions are pinned by commit; the tag is in the comment (resolved 2026-11-22). Recovery is a
 # re-run of the failed jobs: the draft job reconciles an existing draft and never touches a
@@ -81,7 +81,7 @@ jobs:
         run: mkdir -p bin coverage && chmod 0777 bin coverage
       - name: Build the dev image
         run: make image
-      - name: Build both binaries, stamped with the version and the commit
+      - name: Build the binaries, stamped with the version and the commit
         env:
           STAMP: ${{ needs.check.outputs.stamp }}
         run: make cross VERSION="$STAMP"
@@ -90,14 +90,18 @@ jobs:
       - name: Stage the release files and their checksums
         run: |
           mkdir release
-          cp bin/abri-darwin-arm64 bin/abri-darwin-amd64 schema/*.schema.json LICENSE THIRD_PARTY_NOTICES release/
-          (cd release && sha256sum abri-darwin-amd64 abri-darwin-arm64 *.schema.json LICENSE THIRD_PARTY_NOTICES > SHA256SUMS)
+          cp bin/abri-darwin-arm64 bin/abri-darwin-amd64 bin/abri-linux-arm64 bin/abri-linux-amd64 \
+            schema/*.schema.json LICENSE THIRD_PARTY_NOTICES release/
+          (cd release && sha256sum abri-darwin-amd64 abri-darwin-arm64 abri-linux-amd64 abri-linux-arm64 \
+            *.schema.json LICENSE THIRD_PARTY_NOTICES > SHA256SUMS)
           (cd release && ls | LC_ALL=C sort) | diff - scripts/release-assets.txt
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
             release/abri-darwin-arm64
             release/abri-darwin-amd64
+            release/abri-linux-arm64
+            release/abri-linux-amd64
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-files
@@ -174,7 +178,7 @@ jobs:
           done < final.tsv
           {
             echo "Draft release for ${TAG} (id ${id}) holds $(wc -l < final.tsv) assets, as the manifest says."
-            echo "It stays a draft: read it and the two rehearsal jobs, then publish it by hand."
+            echo "It stays a draft: read it and the four rehearsal jobs, then publish it by hand."
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -189,7 +193,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-15-intel]
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     permissions:

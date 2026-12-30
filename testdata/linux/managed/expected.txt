@@ -1,0 +1,97 @@
+Abri dev, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Linux arch; Claude Code version unknown; Codex version unknown
+  version not read: no claude program was found on the search path
+  Codex version not read: no codex program was found on the search path
+
+Changes since the last scan
+  This scan was not compared with an earlier one: change tracking was off for this scan.
+
+Configuration homes
+  assessed      ~/.claude
+                managed settings: /etc/claude-code/managed-settings.json, /etc/claude-code/managed-settings.d/10-deny.json
+                updates: not known (no claude program was found on the search path)
+  assessed      ~/.codex
+                managed settings: /etc/codex/requirements.toml
+Projects
+  ~/work/app (workspace trust: unknown (Claude Code's state file was not found) in ~/.claude; unknown in ~/.codex)
+
+Credential locations (only whether each exists and who may read it; nothing is opened)
+  not found: 22 of 22 locations checked
+
+Projects Claude Code has used that were not named (not assessed, not read)
+  could not be listed: Claude Code's state file was not found
+
+MCP servers and hooks
+  MCP server unresolved source: unknown, your account, interactive sessions and claude -p runs; project ~/work/app, interactive sessions and claude -p runs
+    From: ~/.claude.json
+  MCP server unresolved source: unknown, project ~/work/app, interactive sessions and claude -p runs
+    From: ~/.claude.json
+
+No confirmed findings; some results could not be decided (below).
+
+What the AI may do without asking
+  INFO (evidence: unknown)  Some projects or configuration homes were not assessed
+    In: configuration home ~/.claude
+    Rule: CC-SCOPE-001 v2
+    Guide: https://abriscan.com/checks/cc-scope-001/
+    From: ~/.claude.json, the whole file
+    Claude Code has been used in other folders, or has another configuration home, that this scan did not look at. Name them with --project or --config-dir to include them.
+    What could happen: No direct risk. It means this report does not cover every place Claude Code is used, so something may be missing from it.
+
+Boundaries found
+  your account, interactive sessions and claude -p runs; project ~/work/app, interactive sessions and claude -p runs
+    No deny rule over a credential location, sandbox or refusal of prompts found.
+    Managed policy: /etc/claude-code/managed-settings.json, /etc/claude-code/managed-settings.d/10-deny.json
+  Codex, project ~/work/app, interactive sessions
+    What the sandbox blocks could not be decided (not decided)
+      this format is not supported.
+      From: ~/.codex/config.toml, sandbox_mode: not set
+    Managed policy: /etc/codex/requirements.toml
+  A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
+
+Could not decide
+  CC-MCP-001 v6, project ~/work/app, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  CC-MCP-001 v6, your account, interactive sessions and claude -p runs: Claude Code's state file was not found
+    About this check: https://abriscan.com/checks/cc-mcp-001/
+      - unknown
+          From: ~/.claude.json, mcpServers (decides)
+  CX-EXEC-001 v1, Codex, project ~/work/app, interactive sessions: this format is not supported
+    About this check: https://abriscan.com/checks/cx-exec-001/
+    From: /etc/codex/requirements.toml, allowed_approval_policies (decides)
+          ~/.codex/config.toml, sandbox_mode: not set
+  CX-EXEC-002 v1, Codex, project ~/work/app, interactive sessions: this format is not supported
+    About this check: https://abriscan.com/checks/cx-exec-002/
+    From: /etc/codex/requirements.toml, allowed_approval_policies (decides)
+          ~/.codex/config.toml, sandbox_mode: not set
+  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+    About this check: https://abriscan.com/checks/cc-ver-001/
+    From: the program search path, no claude program found (decides)
+  CX-NET-001 v1, Codex, project ~/work/app, interactive sessions: this format is not supported
+    About this check: https://abriscan.com/checks/cx-net-001/
+    From: /etc/codex/requirements.toml, allowed_approval_policies (decides)
+          ~/.codex/config.toml, sandbox_mode: not set
+
+Limitations
+  - Abri reads configuration files only. Session flags, launch aliases and wrapper scripts, approvals given during a session and changes after the scan are not visible.
+  - Plugin sources and component forms other than the hooks and MCP servers in a plugin manifest and default files inside its recorded location, and fetched connectors, are not assessed.
+  - Claude.ai connector use could not be decided from the selected state file.
+  - Codex: Abri reads configuration files only. Command-line flags, approvals given during a session and changes after the scan are not visible.
+  - Codex: managed policy that a signed-in workspace receives from the cloud is not visible.
+  - This describes configuration, not an observed connection.
+  - Abri cannot establish network isolation or TLS termination elsewhere.
+  - Claude Code version not checked: the result assumes a version in the verified range.
+  - Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files.
+  - Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex.
+  - Codex has no trust entry for this folder. It asks on first start, and trusting the folder lets it write there without asking.
+  - Codex version not checked: the result assumes a version in the verified range.
+  - Only the projects recorded in the state file are known; Claude Code may have been used in others.
+  - A path from the state file is shown as written; Abri does not check that it exists.
+  - The version is read from the file system, not from the running program.
+  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - No claude program was found on the search path.
+  - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.

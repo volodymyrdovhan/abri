@@ -408,6 +408,24 @@
       "scope": "content",
       "fingerprint": "fbad6e357e40",
       "note": "synthetic fixture or placeholder value (accepted, 2026-12-30)"
+    },
+    {
+      "detector": "HOME-001",
+      "scope": "content",
+      "fingerprint": "29c2834bd788",
+      "note": "proposed 2026-12-30, sample home folder in internal/platform/linux/linux_test.go"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "d0e7f7446a52",
+      "note": "proposed 2026-12-30, instruction import line in cmd/abri/linuxhost_test.go, not an address"
+    },
+    {
+      "detector": "MAIL-001",
+      "scope": "content",
+      "fingerprint": "fb2899fd1e9d",
+      "note": "proposed 2026-12-30, instruction import line in cmd/abri/linuxhost_test.go, not an address"
     }
   ],
   "allow_paths": [
@@ -455,6 +473,21 @@
       "detector": "FILE-002",
       "glob": "testdata/fixtures/codex-untrusted/user/.ssh/id_ed25519",
       "note": "proposed 2026-12-26, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/linux/open/home/alex/.ssh/id_ed25519",
+      "note": "proposed 2026-12-30, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/linux/sandbox/home/alex/.ssh/id_ed25519",
+      "note": "proposed 2026-12-30, placeholder text, not a key"
+    },
+    {
+      "detector": "FILE-002",
+      "glob": "testdata/linux/sandbox-required/home/alex/.ssh/id_ed25519",
+      "note": "proposed 2026-12-30, placeholder text, not a key"
     }
   ],
   "binary_reviews": []

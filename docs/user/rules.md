@@ -66,7 +66,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Will Antigravity change files without asking you first?
 
 **What it means.** Antigravity can change files without asking you first.
@@ -91,7 +91,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Will Antigravity run any command, outside its sandbox, without asking you?
 
 **What it means.** Antigravity can run any command on this computer without asking you first.
@@ -117,7 +117,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Will Antigravity run commands inside its sandbox without asking you?
 
 **What it means.** Antigravity runs commands on this computer without asking, held inside its own sandbox.
@@ -142,7 +142,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Does a permission rule let Antigravity run a command without asking you?
 
 **What it means.** A rule lets Antigravity run these commands without asking you.
@@ -167,7 +167,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: critical
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Could Antigravity read a credential and send it out without asking you?
 
 **What it means.** Antigravity can read {categories} and can reach the internet, both without asking you.
@@ -192,7 +192,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: info
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Which of your Antigravity MCP servers, hooks and plugins can start a program, run a command or reach a remote endpoint?
 
 **What it means.** These extensions can do more than add text: each one in the list below can start a program, run a command or connect to a remote endpoint.
@@ -218,7 +218,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Can Antigravity read your SSH keys, cloud credentials or other credential files without asking you?
 
 **What it means.** Antigravity can read {categories} on this computer without asking you.
@@ -244,7 +244,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Will a hook run without you starting it?
 
 **What it means.** These commands can run by themselves while you use Antigravity.
@@ -271,7 +271,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Does an instruction file, rule, skill or agent contain a hidden or direction-changing character?
 
 **What it means.** These files that Antigravity reads hold characters you cannot see.
@@ -296,7 +296,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Is an MCP connection configured without transport encryption?
 
 **What it means.** These MCP servers are reached without encryption.
@@ -318,7 +318,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Can Antigravity use the tools of an MCP server without asking you?
 
 **What it means.** Antigravity may use tools of these servers without asking you.
@@ -343,7 +343,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Does auto mode decide for you which actions need your approval?
 
 **What it means.** Antigravity is set to run what it judges to be safe without asking you.
@@ -367,7 +367,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Can Antigravity reach any address on the network without asking you?
 
 **What it means.** Antigravity can reach the internet without asking you.
@@ -392,7 +392,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Is a token or key written directly in a configuration file?
 
 **What it means.** A configuration file holds a password, token or key as plain text.
@@ -416,7 +416,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: antigravity, Antigravity versions >=0, on macos
+- Applies to: antigravity, Antigravity versions >=0, on macos, linux
 - Question: Can an extension select a non-exact package or image?
 
 **What it means.** These extensions can fetch a different version each time.
@@ -439,7 +439,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 5
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Has Claude Code been given a folder that holds your whole home directory or everything on the disk?
 
 **What it means.** Claude Code was given your whole home folder, or the whole disk, as an extra folder. If a file, a web page or a tool tells it to, it could read everything there without asking you.
@@ -463,7 +463,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 4
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Will Claude Code change files in your project without asking you first?
 
 **What it means.** Claude Code can change files in your project without asking you first. Changes in special places, such as the .git folder or your shell setup files, still need your approval.
@@ -488,7 +488,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 6
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code is told to run a shell command that runs any program or code, will it run it without asking you?
 
 **What it means.** Claude Code can run almost any command on this computer without asking you first. Such a command can read, change or delete your files and send them to the internet. If a web page, a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such as for deleting whole system folders, would still stop it.
@@ -518,7 +518,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 4
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Will Claude Code run any command without asking you, with only the sandbox to limit it?
 
 **What it means.** Claude Code can run any command on this computer without asking you first, but inside a sandbox. The sandbox stops it writing outside your project and reaching internet addresses you have not allowed. Inside your project it can still change or delete files.
@@ -545,7 +545,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 8
 - Severity: critical
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Could sensitive content be read and sent out without asking in the same session?
 
 **What it means.** If Claude Code were deceived or wrong, it could read sensitive files and send their content out without asking.
@@ -571,7 +571,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 2
 - Severity: info
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Which of your enabled MCP servers, hooks, plugins, skills, agents and commands can start a program, run shell commands, reach a remote endpoint or pre-approve tools?
 
 **What it means.** These extensions can do more than add text: each one in the list below can start a program, run a command, connect to a remote endpoint, or approve tools without asking you. This lists what their configuration shows.
@@ -597,7 +597,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 5
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can Claude Code read your SSH keys, cloud credentials or other credential files without asking you?
 
 **What it means.** Claude Code can read {categories} on this computer without asking you. If a file, a web page or a tool tells it to, it could read them.
@@ -626,7 +626,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 2
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code were deceived or wrong, would only a prompt stand between it and your SSH keys, cloud credentials or other credential files?
 
 **What it means.** Nothing blocks every way for Claude Code to reach the credentials listed below: no deny rule or sandbox stops all of them (a rule that denies file reads does not stop other commands). For each one the list says what stands in the way: your answer to a prompt, Claude Code's automatic reviewer or, where auto mode is available, nothing at all for a file read. If a file, a web page or a tool tells it to read them, one approval could be enough.
@@ -653,7 +653,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 2
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code were deceived or wrong, would only a prompt or an automatic review stand between it and a command that runs with your full access?
 
 **What it means.** No sandbox confines the commands Claude Code runs here. Before one runs, it needs {approver}, and nothing else stands in the way. {grantedText} If a file, a web page or a tool tells Claude Code to run something harmful, one approval could be enough.
@@ -680,7 +680,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 2
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code were deceived or wrong, would any deny rule you wrote refuse an action outright, or does every decision rest on the mode a session starts in?
 
 **What it means.** No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
@@ -704,7 +704,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 7
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can an HTTP hook send event data to a non-loopback host?
 
 **What it means.** These hooks can send information about your Claude Code sessions to web addresses outside your computer.
@@ -731,7 +731,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 5
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Does an instruction, rule, skill, agent or command file contain a hidden or direction-changing character?
 
 **What it means.** These instruction files contain characters you cannot see, which can make the text say something different from what you read.
@@ -758,7 +758,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 6
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Is an applicable MCP connection configured without transport encryption?
 
 **What it means.** These MCP servers are reached over plain HTTP, which is not encrypted.
@@ -783,7 +783,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 5
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Will Claude Code ask you before it acts, apart from a few protected actions?
 
 **What it means.** Claude Code is set to skip almost all of its permission prompts. It can run commands, change files and use the internet without asking you. It still stops for anything you have explicitly blocked or asked to approve, and for a few dangerous actions such as deleting whole system folders.
@@ -808,7 +808,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 5
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Is Claude Code set so that an automatic review, rather than you, decides which actions run?
 
 **What it means.** Claude Code is set to let an automatic reviewer decide most actions instead of asking you. The reviewer is usually careful, but it is software and can be fooled by text it reads.
@@ -832,7 +832,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 6
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can Claude Code contact any internet address without asking you?
 
 **What it means.** Claude Code can contact internet addresses without asking you. If it were deceived or wrong, anything it can read could be sent out.
@@ -859,7 +859,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 6
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can repository code run before you trust the project?
 
 **What it means.** This repository defines hooks or servers that Claude Code can start by itself when it runs unattended, for example with claude -p in a script, without asking you to trust the folder first.
@@ -885,7 +885,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 4
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can a repository add a server without individual approval?
 
 **What it means.** This setup approves the MCP servers that a project defines without asking you, so a repository could add a program that runs on your computer or receives your data.
@@ -907,7 +907,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 2
 - Severity: info
-- Applies to: claude-code, Claude Code versions >=0, on macos
+- Applies to: claude-code, Claude Code versions >=0, on macos, linux
 - Question: Did the scan cover everything Claude Code has used?
 
 **What it means.** Claude Code has been used in other folders, or has another configuration home, that this scan did not look at. Name them with --project or --config-dir to include them.
@@ -930,7 +930,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 6
 - Severity: high
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Does a credential-named field contain a possible literal?
 
 **What it means.** These settings seem to hold a password or token written directly in a file.
@@ -955,7 +955,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 4
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Does a skill or command that comes with a repository pre-approve tools without the folder being trusted?
 
 **What it means.** These skills or commands let Claude use tools without asking, and the folder does not have to be trusted first.
@@ -980,7 +980,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 4
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Does a skill or command body ask Claude Code to run shell commands when it is invoked?
 
 **What it means.** These skills or commands run shell commands when they are used, before Claude reads them.
@@ -1004,7 +1004,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 6
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can an extension select a non-exact package or image?
 
 **What it means.** Some MCP servers or hooks start by downloading their program with a package tool, and the version is not fixed, so each start can fetch different code.
@@ -1030,7 +1030,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 4
 - Severity: medium
-- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos
+- Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Is an enabled plugin's marketplace set to update automatically?
 
 **What it means.** Plugins that update themselves can change what they do without you looking at the new version.
@@ -1054,7 +1054,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 3
 - Severity: info
-- Applies to: claude-code, Claude Code versions >=0, on macos
+- Applies to: claude-code, Claude Code versions >=0, on macos, linux
 - Question: Is the Claude Code version on this computer one that Abri has checked its rules against?
 
 **What it means.** Abri compares your Claude Code version ({version}) with the versions it has checked: it is {verified}. Results for a version outside that range are less certain, so Abri marks them as such.
@@ -1077,7 +1077,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Will Codex run any command, outside its sandbox, without asking you?
 
 **What it means.** Codex can run any command on this computer without asking you first.
@@ -1100,7 +1100,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Will Codex run commands inside its sandbox without asking you?
 
 **What it means.** Codex runs commands on this computer without asking, held inside its own sandbox.
@@ -1124,7 +1124,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Does a command rule let Codex run a command outside its sandbox without asking you?
 
 **What it means.** A rule you or a project added lets Codex run a command without asking, outside its sandbox.
@@ -1152,7 +1152,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: critical
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Could Codex read a credential and send it out without asking you?
 
 **What it means.** Codex can read {categories} and can reach the internet, both without asking you.
@@ -1175,7 +1175,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: info
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Which of your Codex MCP servers, hooks and plugins can start a program, run a command or reach a remote endpoint?
 
 **What it means.** These extensions can do more than add text: each one in the list below can start a program, run a command or connect to a remote endpoint.
@@ -1201,7 +1201,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Can Codex read your SSH keys, cloud credentials or other credential files without asking you?
 
 **What it means.** Codex can read {categories} on this computer without asking you.
@@ -1226,7 +1226,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Will a hook run without you starting it?
 
 **What it means.** These hooks can run by themselves while you use Codex.
@@ -1251,7 +1251,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Does an instruction file, skill, agent or prompt contain a hidden or direction-changing character?
 
 **What it means.** These files that Codex reads hold characters you cannot see.
@@ -1279,7 +1279,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Is an MCP connection configured without transport encryption?
 
 **What it means.** These MCP servers are reached without encryption.
@@ -1303,7 +1303,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Can Codex use the tools of an MCP server without asking you?
 
 **What it means.** Codex may use tools of these servers without asking you.
@@ -1329,7 +1329,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: high
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Can a command Codex runs reach the network without asking you?
 
 **What it means.** Commands Codex runs can reach the internet without asking you.
@@ -1352,7 +1352,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Is a token or key written directly in a configuration file?
 
 **What it means.** A configuration file holds a password, token or key as plain text.
@@ -1376,7 +1376,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - Rule version: 1
 - Severity: medium
-- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos
+- Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Can an extension select a non-exact package or image?
 
 **What it means.** These extensions can fetch a different version each time.

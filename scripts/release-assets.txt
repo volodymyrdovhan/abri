@@ -3,6 +3,8 @@ SHA256SUMS
 THIRD_PARTY_NOTICES
 abri-darwin-amd64
 abri-darwin-arm64
+abri-linux-amd64
+abri-linux-arm64
 changes-2.schema.json
 report-1.schema.json
 rule-2.schema.json

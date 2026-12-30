@@ -26,13 +26,13 @@ help:
 	@echo "  make vuln                          govulncheck (needs network for the database)"
 	@echo "  make check                         lint + test"
 	@echo "  make build                         Cross-compile abri for this host into bin/"
-	@echo "  make cross                         Static darwin/arm64 and darwin/amd64 binaries in bin/"
+	@echo "  make cross                         Static darwin and linux binaries (arm64, amd64) in bin/"
 	@echo "  make notices                       Write THIRD_PARTY_NOTICES from the modules the release binary links"
-	@echo "  make notices-check                 Fail unless THIRD_PARTY_NOTICES matches both release binaries"
+	@echo "  make notices-check                 Fail unless THIRD_PARTY_NOTICES matches every release binary"
 	@echo "  make notices-test                  Test the notices script on fixture programs"
 	@echo "  make release-check-test            Test the release tag check"
 	@echo "  make rehearse-test                 Test the rehearsal's extraction of the documentation blocks"
-	@echo "  make rehearse-local                Rehearse install, scan and removal from docs/user on this Mac (macOS host)"
+	@echo "  make rehearse-local                Rehearse install, scan and removal from docs/user on this computer (macOS or Linux host)"
 	@echo "  make prepublish                    Search the repository's refs, history and paths for secrets and personal data (before making it public)"
 	@echo "  make prepublish-test               Test the pre-publication check on throwaway repositories"
 	@echo "  make test-darwin                   Tests built in the container, run natively on this Mac"
@@ -74,17 +74,18 @@ build:
 	$(DEV) env CGO_ENABLED=0 GOOS=$(HOST_OS) GOARCH=$(HOST_ARCH) \
 		go build -trimpath -ldflags '$(LDFLAGS)' -o bin/abri ./cmd/abri
 
-# Release-shaped binaries for both Macs (NFR-005); CGO_ENABLED=0 must show in the build info.
+# Release-shaped binaries for every release target (NFR-005); CGO_ENABLED=0 must show in the build info.
+RELEASE_TARGETS := darwin-arm64 darwin-amd64 linux-arm64 linux-amd64
 cross:
 	mkdir -p bin
-	$(DEV) sh -c 'for arch in arm64 amd64; do \
-		CGO_ENABLED=0 GOOS=darwin GOARCH=$$arch go build -trimpath -ldflags "$(LDFLAGS)" \
-			-o bin/abri-darwin-$$arch ./cmd/abri \
-		&& go version -m bin/abri-darwin-$$arch | grep -q "CGO_ENABLED=0" || exit 1; done'
+	$(DEV) sh -c 'for target in $(RELEASE_TARGETS); do \
+		CGO_ENABLED=0 GOOS=$${target%-*} GOARCH=$${target#*-} go build -trimpath -ldflags "$(LDFLAGS)" \
+			-o bin/abri-$$target ./cmd/abri \
+		&& go version -m bin/abri-$$target | grep -q "CGO_ENABLED=0" || exit 1; done'
 
 # Licence notices for the modules a release binary links (spec FR-706). The file is written through
-# a temporary name so a failed run leaves the old one; the check reads both architectures, so a
-# module linked on one only is caught.
+# a temporary name so a failed run leaves the old one; the check reads every release binary, so a
+# module linked on one target only is caught.
 notices: cross
 	$(DEV) sh -c 'sh scripts/notices.sh --release generate bin/abri-darwin-arm64 > THIRD_PARTY_NOTICES.tmp \
 		&& mv THIRD_PARTY_NOTICES.tmp THIRD_PARTY_NOTICES'
@@ -93,8 +94,8 @@ notices-check: cross notices-verify
 
 # The check alone, on the binaries already in bin/ (the release workflow uses it after its own build).
 notices-verify:
-	$(DEV) sh -c 'for arch in arm64 amd64; do \
-		sh scripts/notices.sh --release check bin/abri-darwin-$$arch THIRD_PARTY_NOTICES || exit 1; done'
+	$(DEV) sh -c 'for target in $(RELEASE_TARGETS); do \
+		sh scripts/notices.sh --release check bin/abri-$$target THIRD_PARTY_NOTICES || exit 1; done'
 
 notices-test:
 	$(DEV) sh scripts/notices_test.sh
@@ -107,8 +108,9 @@ rehearse-test:
 
 # Host-only: the steps of docs/user on the binary just built, in a clean temporary home. It skips the
 # steps that need a release (checksum, attestation, Gatekeeper); the release workflow runs all of them.
+# On a Mac or a Linux host.
 rehearse-local: cross
-	@test "$(HOST_OS)" = darwin || { echo "rehearse-local runs on a macOS host"; exit 1; }
+	@case "$(HOST_OS)" in darwin|linux) ;; *) echo "rehearse-local runs on a macOS or Linux host"; exit 1 ;; esac
 	python3 scripts/rehearse.py run --assets bin --local
 
 # Pre-publication check (spec FR-710, FR-717): run it on the public snapshot, a git repository of one
