@@ -1,0 +1,7 @@
+sandbox_mode = "read-only"
+[mcp_servers.a]
+url = "https://mcp.example.com"
+default_tools_approval_mode = "prompt"
+[mcp_servers.a.oauth]
+client_id = "abri"
+client_secret = "dummy-literal-value"

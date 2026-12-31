@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -25,7 +25,7 @@ MCP servers and hooks
 What the AI may do without asking
   HIGH (evidence: configured)  Claude Code may run arbitrary commands without asking
     In: project ~/projects/repo/packages/app, interactive sessions
-    Rule: CC-EXEC-001 v6
+    Rule: CC-EXEC-001 v7
     Guide: https://abriscan.com/checks/cc-exec-001/
     From: ~/projects/repo/packages/app/.claude/settings.local.json, permissions.allow: Bash (decides)
           ~/.claude.json, projects[~/projects/repo].hasTrustDialogAccepted
@@ -35,14 +35,14 @@ What the AI may do without asking
     What could happen: A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.
   MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
     In: your account, interactive sessions
-    Rule: CC-GUARD-002 v2
+    Rule: CC-GUARD-002 v3
     Guide: https://abriscan.com/checks/cc-guard-002/
     From: ~/.claude/settings.json, sandbox.enabled: not set
     No sandbox confines the commands Claude Code runs here. Before one runs, it needs your answer to a prompt or, where it is on, Claude Code's automatic reviewer, and nothing else stands in the way. No allow rule runs a command without asking. If a file, a web page or a tool tells Claude Code to run something harmful, one approval could be enough.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: project ~/projects/repo/packages/app, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/projects/repo/.claude/settings.local.json, permissions.defaultMode (decides)
           ~/projects/repo/packages/app/.claude/settings.local.json, permissions.defaultMode
@@ -54,14 +54,14 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
@@ -77,7 +77,7 @@ What the AI may do without asking
 Internet access
   MEDIUM (evidence: configured)  Claude Code can contact any internet address without asking
     In: project ~/projects/repo/packages/app, interactive sessions
-    Rule: CC-NET-001 v6
+    Rule: CC-NET-001 v7
     Guide: https://abriscan.com/checks/cc-net-001/
     From: ~/projects/repo/packages/app/.claude/settings.local.json, permissions.allow: Bash (decides)
           ~/.claude.json, projects[~/projects/repo].hasTrustDialogAccepted
@@ -99,7 +99,7 @@ Boundaries found
   A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
 
 Could not decide
-  CC-EXEC-001 v6, project ~/projects/repo/packages/app, claude -p runs: a local settings allow rule applies only if the file is not tracked in git, which Abri cannot see
+  CC-EXEC-001 v7, project ~/projects/repo/packages/app, claude -p runs: a local settings allow rule applies only if the file is not tracked in git, which Abri cannot see
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/projects/repo/packages/app/.claude/settings.local.json, permissions.allow: Bash
           ~/projects/repo/.claude/settings.local.json, permissions.defaultMode (decides)
@@ -116,7 +116,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-repo-002/
       - unknown
           From: ~/projects/repo/.mcp.json, mcpServers (decides)
-  CC-NET-001 v6, project ~/projects/repo/packages/app, claude -p runs: a local settings allow rule applies only if the file is not tracked in git, which Abri cannot see
+  CC-NET-001 v7, project ~/projects/repo/packages/app, claude -p runs: a local settings allow rule applies only if the file is not tracked in git, which Abri cannot see
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/projects/repo/packages/app/.claude/settings.local.json, permissions.allow: Bash
           ~/projects/repo/.claude/settings.local.json, permissions.defaultMode (decides)

@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -24,21 +24,21 @@ Extension outbound routes (conditional, not observed)
 What the AI may do without asking
   HIGH (evidence: inferred)  Claude Code may run arbitrary commands without asking
     In: your account, claude -p runs
-    Rule: CC-EXEC-001 v6
+    Rule: CC-EXEC-001 v7
     Guide: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash (decides)
     Claude Code can run almost any command on this computer without asking you first. Such a command can read, change or delete your files and send them to the internet. If a web page, a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such as for deleting whole system folders, would still stop it.
     What could happen: A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
@@ -47,7 +47,7 @@ What the AI may do without asking
 Internet access
   MEDIUM (evidence: inferred)  Claude Code can contact any internet address without asking
     In: your account, claude -p runs
-    Rule: CC-NET-001 v6
+    Rule: CC-NET-001 v7
     Guide: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions.allow: Bash (decides)
     Claude Code can contact internet addresses without asking you. If it were deceived or wrong, anything it can read could be sent out.
@@ -60,14 +60,14 @@ Boundaries found
   A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
 
 Could not decide
-  CC-EXEC-001 v6, your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+  CC-EXEC-001 v7, your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash
   CC-HOOK-001 v7, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-hook-001/
       - 1081722410aa52c6:unknown
           From: ~/.claude/settings.json, hooks (decides)
-  CC-NET-001 v6, your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+  CC-NET-001 v7, your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions.allow: Bash
 

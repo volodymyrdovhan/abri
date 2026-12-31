@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -24,7 +24,7 @@ MCP servers and hooks
 What the AI may do without asking
   HIGH (evidence: configured)  A credential may be written in configuration
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-SECRET-001 v6
+    Rule: CC-SECRET-001 v7
     Guide: https://abriscan.com/checks/cc-secret-001/
     These settings seem to hold a password or token written directly in a file.
     What could happen: Anyone who can read or copy that file, such as through a backup, a shared folder or a repository, could use the credential.
@@ -32,21 +32,21 @@ What the AI may do without asking
           From: ~/.claude/settings.json, env.ORDINARY (decides)
   MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
     In: your account, interactive sessions
-    Rule: CC-GUARD-002 v2
+    Rule: CC-GUARD-002 v3
     Guide: https://abriscan.com/checks/cc-guard-002/
     From: ~/.claude/settings.json, sandbox.enabled: not set
     No sandbox confines the commands Claude Code runs here. Before one runs, it needs your answer to a prompt or, where it is on, Claude Code's automatic reviewer, and nothing else stands in the way. No allow rule runs a command without asking. If a file, a web page or a tool tells Claude Code to run something harmful, one approval could be enough.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.

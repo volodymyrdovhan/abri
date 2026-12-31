@@ -1,5 +1,5 @@
 id: CC-VER-001
-version: 3
+version: 4
 title: Claude Code is a version Abri has not checked
 category: coverage
 consequence: ai-permissions
@@ -41,7 +41,7 @@ explain:
     declares a bound.
 limitations:
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
 sources:
   - url: https://code.claude.com/docs/en/setup
     section: Verify your installation; Auto-updates

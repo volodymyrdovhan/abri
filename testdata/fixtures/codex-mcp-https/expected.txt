@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version unknown; Codex version unknown
   version not read: no claude program was found on the search path
   Codex version not read: no codex program was found on the search path
@@ -47,12 +47,12 @@ What the AI may do without asking
     What could happen: No direct risk. It means this report does not cover every place Claude Code is used, so something may be missing from it.
 
 Extensions
-  INFO (evidence: inferred)  Your Codex extensions can start programs, run commands or reach remote endpoints
+  INFO (evidence: inferred)  Your Codex extensions can start programs, run commands, call tools or reach remote endpoints
     In: Codex, your account, interactive sessions
-    Rule: CX-EXT-001 v1
+    Rule: CX-EXT-001 v2
     Guide: https://abriscan.com/checks/cx-ext-001/
-    These extensions can do more than add text: each one in the list below can start a program, run a command or connect to a remote endpoint.
-    What could happen: No direct risk. This lists what the extensions can do: if Codex were deceived, or an extension were compromised, each one could start its program, run its command or send what it is given to its web address, with your permissions.
+    These extensions can do more than add text: each one in the list below can start a program, run a command, call a tool or connect to a remote endpoint.
+    What could happen: No direct risk. This lists what the extensions can do: if Codex were deceived, or an extension were compromised, each one could start its program, run its command, call its tool or send what it is given to its web address, with your permissions.
       - a (~/.codex/config.toml): connects to a remote endpoint
           From: ~/.codex/config.toml, MCP server (decides)
 
@@ -73,7 +73,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-mcp-001/
       - unknown
           From: ~/.claude.json, mcpServers (decides)
-  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+  CC-VER-001 v4, configuration home ~/.claude: no claude program was found on the search path
     About this check: https://abriscan.com/checks/cc-ver-001/
     From: the program search path, no claude program found (decides)
 
@@ -93,9 +93,9 @@ Limitations
   - Only the projects recorded in the state file are known; Claude Code may have been used in others.
   - A path from the state file is shown as written; Abri does not check that it exists.
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
   - No claude program was found on the search path.
   - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
-  - This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.
+  - This describes configuration, not an observed run; Abri does not start a server, run a hook or a header helper, or open a connection.
   - Skills, agents and prompts are not listed here, and connectors fetched from your account are not visible.
   - A command, address or header is never shown, so two extensions with the same label are told apart by their source.

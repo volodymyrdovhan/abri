@@ -1,5 +1,5 @@
 id: CC-GUARD-002
-version: 2
+version: 3
 title: Commands run outside a sandbox, with only a prompt or an automatic review to stop them
 category: execution
 consequence: ai-permissions
@@ -68,11 +68,11 @@ sources:
     section: Manage permissions; What a Bash rule doesn't match
     reviewed: "2026-11-15"
   - url: https://code.claude.com/docs/en/permission-modes
-    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode
-    reviewed: "2026-11-15"
-  - url: https://code.claude.com/docs/en/sandboxing
-    section: Auto-allow mode; The unsandboxed retry escape hatch
-    reviewed: "2026-11-15"
+    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Deny tool calls that need approval with dontAsk mode
+    reviewed: "2026-12-30"
+  - url: https://code.claude.com/docs/en/sandbox-setup
+    section: Choose a sandbox mode; Turn off unsandboxed retries
+    reviewed: "2026-12-31"
 fixtures:
   positive: [guard-cmd-default-mode, guard-cmd-narrow-allow, guard-built-in-ssh]
   negative: [us1-exec-any-user, sandbox-strict-no-retry, guard-cmd-dontask, guard-cmd-mode-auto-configured]

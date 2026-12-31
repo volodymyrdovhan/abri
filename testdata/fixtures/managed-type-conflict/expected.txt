@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -23,13 +23,13 @@ Boundaries found
   A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
 
 Could not decide
-  CC-EXEC-001 v6, your account, interactive sessions and claude -p runs: managed settings files give one setting values of different types
+  CC-EXEC-001 v7, your account, interactive sessions and claude -p runs: managed settings files give one setting values of different types
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash
           /system/ClaudeCode/managed-settings.d/10.json, permissions or sandbox (a value of the wrong type)
           /system/ClaudeCode/managed-settings.json, permissions or sandbox (a value of the wrong type)
           ~/.claude/settings.json, permissions.defaultMode (decides)
-  CC-NET-001 v6, your account, interactive sessions and claude -p runs: managed settings files give one setting values of different types
+  CC-NET-001 v7, your account, interactive sessions and claude -p runs: managed settings files give one setting values of different types
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions.allow: Bash
           /system/ClaudeCode/managed-settings.d/10.json, permissions or sandbox (a value of the wrong type)

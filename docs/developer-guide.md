@@ -275,7 +275,7 @@ settings, the state file, managed `env` and sandbox values in `canary-sandbox`, 
 domain, host and folder beside the canaries must survive), `TestScanIsDeterministic`
 (order-sensitive fixtures run 20 times), `TestFindingsCarryEvidence`, `TestOpenedFiles` (only the
 expected files are opened, each once; links are read only for launchers and inside the managed
-directory; nothing but `lstat` touches a credential name, a `.env` file or a path below a credential
+directory; of a launcher's install only the `package.json` of an npm package is opened; nothing but `lstat` touches a credential name, a `.env` file or a path below a credential
 directory; nothing named `decoy` is touched), `TestRuleFixtures` (each rule's positive and negative
 fixtures), `TestFixtureCounts` (per fixture family: the sandbox, edit, directory, credential, reach,
 network and exfiltration families need at least 40 fixtures with 18 counterexamples),

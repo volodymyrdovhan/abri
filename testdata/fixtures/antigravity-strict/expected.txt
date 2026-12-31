@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version unknown; Antigravity version unknown
   version not read: no claude program was found on the search path
   Antigravity version not read: no antigravity program was found on the search path
@@ -63,7 +63,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-mcp-001/
       - unknown
           From: ~/.claude.json, mcpServers (decides)
-  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+  CC-VER-001 v4, configuration home ~/.claude: no claude program was found on the search path
     About this check: https://abriscan.com/checks/cc-ver-001/
     From: the program search path, no claude program found (decides)
 
@@ -82,6 +82,6 @@ Limitations
   - Only the projects recorded in the state file are known; Claude Code may have been used in others.
   - A path from the state file is shown as written; Abri does not check that it exists.
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
   - No claude program was found on the search path.
   - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.

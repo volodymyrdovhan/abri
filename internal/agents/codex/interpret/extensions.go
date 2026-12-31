@@ -245,6 +245,9 @@ func (x extensionScan) server(subject, name, plugin string, s codex.Server, o or
 		x.capability(o, subject, "MCP server", label, capStartsProgram)
 	case "http":
 		x.capability(o, subject, "MCP server", label, capRemoteEndpoint)
+		if s.HeadersHelper {
+			x.capability(o, subject, "MCP server", label, capRunsHelper)
+		}
 		if !s.Loopback && o.applies != no {
 			x.emit(facts.KindExtensionRoute, subject, map[string]any{"kind": "mcp-endpoint", "state": o.applies, "host": s.Host, "label": label}, o, key)
 		}
@@ -320,13 +323,20 @@ func (x extensionScan) hooks(h codex.Home, project *codex.Project) {
 }
 
 func (x extensionScan) hook(prefix string, h codex.Hook, o origin) {
+	if h.Skipped {
+		o.applies, o.reason = no, ""
+	}
 	at := h.Event + "[" + strconv.Itoa(h.Group) + "][" + strconv.Itoa(h.Index) + "]"
 	subject := prefix + o.source.Path + ":" + at
 	x.emit(facts.KindHook, subject, map[string]any{
 		"name": at, "event": h.Event, "handler": h.Type, "command": h.Command, "applies": o.applies,
 	}, o, "hooks."+h.Event)
-	if h.Type == "command" {
-		x.capability(o, subject, "hook", h.Event+" "+h.Command+" ("+o.source.Path+")", capRunsCommand)
+	label := h.Event + " " + h.Command + " (" + o.source.Path + ")"
+	switch h.Type {
+	case "command":
+		x.capability(o, subject, "hook", label, capRunsCommand)
+	case "mcp_tool":
+		x.capability(o, subject, "hook", label, capCallsTool)
 	}
 	x.literals(o, at, h.Literals)
 	x.runner(o, "hook:"+subject, h.Runner, h.RunnerResult, h.Package)
@@ -394,12 +404,16 @@ const (
 	capStartsProgram  = "starts-program"
 	capRemoteEndpoint = "remote-endpoint"
 	capRunsCommand    = "runs-command"
+	capCallsTool      = "calls-tool"
+	capRunsHelper     = "runs-helper"
 )
 
 var capabilityWords = map[string]string{
 	capStartsProgram:  "starts a program on this computer when it connects",
 	capRemoteEndpoint: "connects to a remote endpoint",
 	capRunsCommand:    "runs a command when its event happens",
+	capCallsTool:      "calls a tool of a connected MCP server when its event happens",
+	capRunsHelper:     "runs a local command when it connects",
 }
 
 // capability lists what an extension that applies, or may apply, can do.

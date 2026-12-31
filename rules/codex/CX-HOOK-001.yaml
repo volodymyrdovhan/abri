@@ -1,6 +1,6 @@
 id: CX-HOOK-001
-version: 1
-title: A Codex hook runs a command by itself
+version: 2
+title: A Codex hook runs by itself
 category: extensions
 consequence: extensions
 question: Will a hook run without you starting it?
@@ -21,9 +21,10 @@ on_missing: unknown
 on_conflict: report-all-sources
 severity: medium
 severity_rationale: >-
-  A hook runs a program on an event, with your permissions.
+  A hook runs a command, or calls a tool of an MCP server, on an event without asking.
 impact: >-
-  A harmful hook could run on your computer while you use Codex.
+  A harmful hook could run a command, or pass what Codex is doing to an MCP server, while you use
+  Codex.
 item:
   label: "{name} {command}"
   detail: "defined in {source}"
@@ -33,8 +34,9 @@ explain:
   technical: >-
     In {context}, {count} hooks run or may run on Codex events.
   expert: >-
-    Managed hooks and the notify program run; other hooks run after a review recorded by hash, which is not checked, so they are unknown.
+    Managed hooks and the notify program run; other hooks run after a review recorded by hash, which is not checked, so they are unknown. A command hook runs a command; an mcp_tool hook calls a tool of a connected MCP server without tool approval.
 limitations:
+  - "For a hook that calls an MCP tool, the server and tool are not shown, and Abri does not check that the server is configured or connected."
   - "In a linked git worktree Codex takes a project's hooks from the main checkout, which Abri does not open, so they are unknown."
   - "Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files."
   - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
@@ -48,6 +50,12 @@ sources:
   - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/hooks/src/registry.rs
     section: The notify program
     reviewed: "2026-12-23"
+  - url: https://learn.chatgpt.com/docs/hooks
+    section: MCP tool hooks
+    reviewed: "2026-12-31"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/config/src/hook_config.rs
+    section: Hook handler types
+    reviewed: "2026-12-31"
 fixtures:
-  positive: [codex-hook-managed]
+  positive: [codex-hook-managed, codex-hook-mcp-tool]
   negative: [codex-hook-disabled]

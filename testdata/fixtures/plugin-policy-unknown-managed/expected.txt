@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -50,7 +50,7 @@ Could not decide
   CC-EDIT-001 v4, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-edit-001/
     From: /system/ClaudeCode/managed-settings.json, the whole file
-  CC-EXEC-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+  CC-EXEC-001 v7, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: /system/ClaudeCode/managed-settings.json, the whole file
   CC-MCP-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
@@ -60,10 +60,10 @@ Could not decide
   CC-MODE-001 v5, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-mode-001/
     From: /system/ClaudeCode/managed-settings.json, the whole file
-  CC-EXEC-002 v4, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+  CC-EXEC-002 v5, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-exec-002/
     From: /system/ClaudeCode/managed-settings.json, the whole file
-  CC-GUARD-003 v2, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+  CC-GUARD-003 v3, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-guard-003/
     From: /system/ClaudeCode/managed-settings.json, the whole file
           ~/.claude/settings.json, permissions.deny: not set
@@ -74,7 +74,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-supply-002/
       - tool from market
           From: /system/ClaudeCode/managed-settings.json, enabledPlugins (decides)
-  CC-NET-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+  CC-NET-001 v7, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-net-001/
     From: /system/ClaudeCode/managed-settings.json, the whole file
   CC-EXT-001 v2, your account, interactive sessions and claude -p runs: a configuration file or field is malformed

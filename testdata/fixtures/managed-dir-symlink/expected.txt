@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -50,7 +50,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-edit-001/
     From: /system/ClaudeCode/managed-settings.json, the whole file
           /system/ClaudeCode/managed-settings.d, the whole file
-  CC-EXEC-001 v6, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
+  CC-EXEC-001 v7, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash
           /system/ClaudeCode/managed-settings.json, the whole file
@@ -65,12 +65,12 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-mode-001/
     From: /system/ClaudeCode/managed-settings.json, the whole file
           /system/ClaudeCode/managed-settings.d, the whole file
-  CC-EXEC-002 v4, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
+  CC-EXEC-002 v5, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
     About this check: https://abriscan.com/checks/cc-exec-002/
     From: ~/.claude/settings.json, permissions.allow: Bash
           /system/ClaudeCode/managed-settings.json, the whole file
           /system/ClaudeCode/managed-settings.d, the whole file
-  CC-GUARD-003 v2, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
+  CC-GUARD-003 v3, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
     About this check: https://abriscan.com/checks/cc-guard-003/
     From: /system/ClaudeCode/managed-settings.json, the whole file
           /system/ClaudeCode/managed-settings.d, the whole file
@@ -79,7 +79,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-mode-002/
     From: /system/ClaudeCode/managed-settings.json, the whole file
           /system/ClaudeCode/managed-settings.d, the whole file
-  CC-NET-001 v6, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
+  CC-NET-001 v7, your account, interactive sessions and claude -p runs: a path leads outside what Abri reads
     About this check: https://abriscan.com/checks/cc-net-001/
     From: /system/ClaudeCode/managed-settings.json, the whole file
           /system/ClaudeCode/managed-settings.d, the whole file

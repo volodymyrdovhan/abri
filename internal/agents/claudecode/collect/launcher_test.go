@@ -96,13 +96,21 @@ func TestLauncherUnmapped(t *testing.T) {
 		setup  func(t *testing.T, b *launcherBed)
 		reason facts.Reason
 	}{
-		{"an npm global package", func(t *testing.T, b *launcherBed) {
+		{"another file of the npm package", func(t *testing.T, b *launcherBed) {
 			writeFile(t, b.path("usr/local/lib/node_modules/@anthropic-ai/claude-code/cli.js"), "")
 			b.link(t, "../lib/node_modules/@anthropic-ai/claude-code/cli.js", "usr/local/bin/claude")
 		}, facts.ReasonLauncherUnmapped},
-		{"a Homebrew cask", func(t *testing.T, b *launcherBed) {
+		{"the npm package under another prefix", func(t *testing.T, b *launcherBed) {
+			writeFile(t, b.path("opt/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe"), "")
+			b.link(t, b.path("opt/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe"), "usr/local/bin/claude")
+		}, facts.ReasonLauncherUnmapped},
+		{"a cask under another prefix", func(t *testing.T, b *launcherBed) {
 			writeFile(t, b.path("opt/homebrew/Caskroom/claude-code/2.1.292/claude"), "")
-			b.link(t, "../Caskroom/claude-code/2.1.292/claude", "usr/local/bin/claude")
+			b.link(t, b.path("opt/homebrew/Caskroom/claude-code/2.1.292/claude"), "usr/local/bin/claude")
+		}, facts.ReasonLauncherUnmapped},
+		{"another program of a cask version", func(t *testing.T, b *launcherBed) {
+			writeFile(t, b.path("usr/local/Caskroom/claude-code/2.1.292/other"), "")
+			b.link(t, "../Caskroom/claude-code/2.1.292/other", "usr/local/bin/claude")
 		}, facts.ReasonLauncherUnmapped},
 		{"a script, not a link", func(t *testing.T, b *launcherBed) {
 			writeFile(t, b.path("usr/local/bin/claude"), "#!/bin/sh\nexec real")
@@ -144,6 +152,115 @@ func TestLauncherUnmapped(t *testing.T) {
 			t.Fatalf("launchers %+v, choice %+v", ls, choice)
 		}
 	})
+}
+
+// npmInstall lays a global npm install under usr/local; an empty manifest lays no package.json.
+func (b *launcherBed) npmInstall(t *testing.T, manifest string) {
+	t.Helper()
+	const pkg = "usr/local/lib/node_modules/@anthropic-ai/claude-code/"
+	writeFile(t, b.path(pkg+"bin/claude.exe"), "binary")
+	if manifest != "" {
+		writeFile(t, b.path(pkg+"package.json"), manifest)
+	}
+	b.link(t, "../lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe", "usr/local/bin/claude")
+}
+
+func npmManifest(version string) string {
+	return `{"name":"@anthropic-ai/claude-code","version":` + version + `}`
+}
+
+func TestLauncherLayouts(t *testing.T) {
+	mapped := []struct {
+		name, kind, source string
+		setup              func(t *testing.T, b *launcherBed)
+	}{
+		{"a Homebrew cask", facts.LauncherHomebrew, "link-target", func(t *testing.T, b *launcherBed) {
+			writeFile(t, b.path("usr/local/Caskroom/claude-code/2.1.345/claude"), "binary")
+			b.link(t, b.path("usr/local/Caskroom/claude-code/2.1.345/claude"), "usr/local/bin/claude")
+		}},
+		{"a global npm install", facts.LauncherNPM, "package-metadata", func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, npmManifest(`"2.1.345"`))
+		}},
+	}
+	for _, tt := range mapped {
+		t.Run(tt.name, func(t *testing.T) {
+			b := newLauncherBed(t)
+			tt.setup(t, b)
+			ls, choice := b.run(t, b.pathEnv("usr/local/bin"))
+			if len(ls) != 1 || ls[0].Kind != tt.kind || ls[0].Version != "2.1.345" || ls[0].Source != tt.source ||
+				ls[0].Evidence != facts.EvidenceInferred || ls[0].State != facts.StatePresent {
+				t.Fatalf("launchers = %+v", ls)
+			}
+			if choice.Version != "2.1.345" || choice.Source != tt.source {
+				t.Errorf("choice = %+v", choice)
+			}
+		})
+	}
+
+	esc := string(rune(0x1b))
+	unknown := []struct {
+		name, kind string
+		reason     facts.Reason
+		setup      func(t *testing.T, b *launcherBed)
+	}{
+		{"a dangling cask link", facts.LauncherUnmapped, facts.ReasonLauncherUnmapped, func(t *testing.T, b *launcherBed) {
+			b.link(t, "../Caskroom/claude-code/2.1.345/claude", "usr/local/bin/claude")
+		}},
+		{"a dangling npm link", facts.LauncherUnmapped, facts.ReasonLauncherUnmapped, func(t *testing.T, b *launcherBed) {
+			b.link(t, "../lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe", "usr/local/bin/claude")
+		}},
+		{"a cask folder that is no version", facts.LauncherHomebrew, facts.ReasonUnparseable, func(t *testing.T, b *launcherBed) {
+			writeFile(t, b.path("usr/local/Caskroom/claude-code/latest/claude"), "")
+			b.link(t, "../Caskroom/claude-code/latest/claude", "usr/local/bin/claude")
+		}},
+		{"a hostile cask folder", facts.LauncherHomebrew, facts.ReasonUnparseable, func(t *testing.T, b *launcherBed) {
+			writeFile(t, b.path("usr/local/Caskroom/claude-code/2.1.345"+esc+"[31m/claude"), "")
+			b.link(t, "../Caskroom/claude-code/2.1.345"+esc+"[31m/claude", "usr/local/bin/claude")
+		}},
+		{"no package.json", facts.LauncherNPM, facts.ReasonVersionNotRecorded, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, "")
+		}},
+		{"an oversized package.json", facts.LauncherNPM, facts.ReasonOverLimit, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, npmManifest(`"2.1.345"`)+strings.Repeat(" ", maxPackageManifest))
+		}},
+		{"a broken package.json", facts.LauncherNPM, facts.ReasonMalformed, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, `{"name":`)
+		}},
+		{"a version that is not a string", facts.LauncherNPM, facts.ReasonMalformed, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, npmManifest(`2`))
+		}},
+		{"no version", facts.LauncherNPM, facts.ReasonVersionNotRecorded, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, `{"name":"@anthropic-ai/claude-code"}`)
+		}},
+		{"a non-numeric version", facts.LauncherNPM, facts.ReasonUnparseable, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, npmManifest(`"latest"`))
+		}},
+		{"a hostile version", facts.LauncherNPM, facts.ReasonUnparseable, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, npmManifest(`"2.1.345\u001b[31m"`))
+		}},
+		{"another package's name", facts.LauncherUnmapped, facts.ReasonLauncherUnmapped, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, `{"name":"other","version":"2.1.345"}`)
+		}},
+		{"a package.json that leads out of the package", facts.LauncherNPM, facts.ReasonOutsideScope, func(t *testing.T, b *launcherBed) {
+			b.npmInstall(t, "")
+			writeFile(t, b.path("elsewhere.json"), npmManifest(`"2.1.345"`))
+			b.link(t, b.path("elsewhere.json"), "usr/local/lib/node_modules/@anthropic-ai/claude-code/package.json")
+		}},
+	}
+	for _, tt := range unknown {
+		t.Run(tt.name, func(t *testing.T) {
+			b := newLauncherBed(t)
+			tt.setup(t, b)
+			ls, choice := b.run(t, b.pathEnv("usr/local/bin"))
+			if len(ls) != 1 || ls[0].Kind != tt.kind || ls[0].Version != "unknown" || ls[0].Reason != tt.reason ||
+				ls[0].State != facts.StateUnknown || ls[0].Evidence != facts.EvidenceUnknown {
+				t.Fatalf("launchers = %+v", ls)
+			}
+			if choice.Version != "" || choice.Reason != tt.reason {
+				t.Errorf("choice = %+v; no version may be claimed", choice)
+			}
+		})
+	}
 }
 
 func TestLauncherPath(t *testing.T) {

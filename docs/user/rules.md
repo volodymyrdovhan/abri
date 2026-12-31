@@ -2,7 +2,7 @@
 
 This page describes Abri 0.1.0-rc.3.
 
-Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the AI agent can do. Text in {braces} is filled in from your own scan when a finding is shown. This page is generated from the rule files; do not edit it by hand.
+Rule pack 0.14.0 holds 53 rules. Each rule answers one question about what the AI agent can do. Text in {braces} is filled in from your own scan when a finding is shown. This page is generated from the rule files; do not edit it by hand.
 
 | Rule | Severity | What it checks |
 | --- | --- | --- |
@@ -50,9 +50,9 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 | [CX-EXEC-002](#cx-exec-002) | medium | Codex runs commands in its sandbox without asking |
 | [CX-EXEC-003](#cx-exec-003) | high | A Codex rule lets a command run outside the sandbox without asking |
 | [CX-EXFIL-001](#cx-exfil-001) | critical | Codex could read your secrets and send them out |
-| [CX-EXT-001](#cx-ext-001) | info | Your Codex extensions can start programs, run commands or reach remote endpoints |
+| [CX-EXT-001](#cx-ext-001) | info | Your Codex extensions can start programs, run commands, call tools or reach remote endpoints |
 | [CX-FILE-001](#cx-file-001) | high | Codex can read your keys and credentials without asking |
-| [CX-HOOK-001](#cx-hook-001) | medium | A Codex hook runs a command by itself |
+| [CX-HOOK-001](#cx-hook-001) | medium | A Codex hook runs by itself |
 | [CX-INSTR-001](#cx-instr-001) | high | A Codex instruction file contains hidden characters |
 | [CX-MCP-001](#cx-mcp-001) | high | A Codex MCP server is reached over plain HTTP |
 | [CX-MCP-002](#cx-mcp-002) | medium | Codex can use an MCP tool without asking |
@@ -486,7 +486,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **Claude Code may run arbitrary commands without asking**
 
-- Rule version: 6
+- Rule version: 7
 - Severity: high
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code is told to run a shell command that runs any program or code, will it run it without asking you?
@@ -508,15 +508,16 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **Sources.**
 
 - [Manage permissions; Match all uses of a tool; Wildcard patterns; What a Bash rule doesn't match; Project allow rules and workspace trust](https://code.claude.com/docs/en/permissions), reviewed 2026-11-15
-- [Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode; Protected paths; Critical paths](https://code.claude.com/docs/en/permission-modes), reviewed 2026-11-15
+- [Which mode a session starts in; Eliminate permission prompts with auto mode; Deny tool calls that need approval with dontAsk mode; Protected paths; Critical paths](https://code.claude.com/docs/en/permission-modes), reviewed 2026-12-30
 - [Settings precedence; Lists merge instead of overriding](https://code.claude.com/docs/en/settings), reviewed 2026-11-15
-- [Auto-allow mode; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox](https://code.claude.com/docs/en/sandboxing), reviewed 2026-11-15
+- [Choose a sandbox mode; Turn off unsandboxed retries](https://code.claude.com/docs/en/sandbox-setup), reviewed 2026-12-31
+- [Limit how a repository can loosen Bash sandboxing](https://code.claude.com/docs/en/sandbox-admin-config), reviewed 2026-12-31
 
 ## CC-EXEC-002
 
 **Claude Code may run any command without asking, inside its sandbox**
 
-- Rule version: 4
+- Rule version: 5
 - Severity: medium
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Will Claude Code run any command without asking you, with only the sandbox to limit it?
@@ -536,7 +537,9 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **Sources.**
 
-- [Auto-allow mode; Filesystem isolation; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox](https://code.claude.com/docs/en/sandboxing), reviewed 2026-11-15
+- [Choose a sandbox mode; Turn off unsandboxed retries](https://code.claude.com/docs/en/sandbox-setup), reviewed 2026-12-31
+- [Default access for sandboxed commands](https://code.claude.com/docs/en/sandbox-reference), reviewed 2026-12-31
+- [Limit how a repository can loosen Bash sandboxing](https://code.claude.com/docs/en/sandbox-admin-config), reviewed 2026-12-31
 - [How permissions interact with sandboxing](https://code.claude.com/docs/en/permissions), reviewed 2026-11-15
 
 ## CC-EXFIL-001
@@ -595,7 +598,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **Claude Code can read your keys and credentials without asking**
 
-- Rule version: 5
+- Rule version: 6
 - Severity: high
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can Claude Code read your SSH keys, cloud credentials or other credential files without asking you?
@@ -617,14 +620,15 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **Sources.**
 
 - [What Read and Edit rules cover; Symlinks; How permissions interact with sandboxing](https://code.claude.com/docs/en/permissions), reviewed 2026-11-15
-- [Filesystem isolation; Protect credentials; Permission rules](https://code.claude.com/docs/en/sandboxing), reviewed 2026-11-15
+- [Default access for sandboxed commands; Permission rules that change sandbox access](https://code.claude.com/docs/en/sandbox-reference), reviewed 2026-12-31
+- [Deny access to your credentials](https://code.claude.com/docs/en/sandbox-setup), reviewed 2026-12-31
 - [sandbox.filesystem.denyRead; sandbox.filesystem.allowRead; sandbox.credentials.files; permissions.blockReadsOutsideWorkingDirectories](https://code.claude.com/docs/en/settings-reference), reviewed 2026-11-15
 
 ## CC-GUARD-001
 
 **Only a prompt or an automatic review stands between Claude Code and your keys and credentials**
 
-- Rule version: 2
+- Rule version: 3
 - Severity: high
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code were deceived or wrong, would only a prompt stand between it and your SSH keys, cloud credentials or other credential files?
@@ -644,14 +648,14 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **Sources.**
 
 - [What Read and Edit rules cover; Manage permissions](https://code.claude.com/docs/en/permissions), reviewed 2026-11-15
-- [Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode](https://code.claude.com/docs/en/permission-modes), reviewed 2026-11-15
+- [Which mode a session starts in; Eliminate permission prompts with auto mode; Deny tool calls that need approval with dontAsk mode](https://code.claude.com/docs/en/permission-modes), reviewed 2026-12-30
 - [permissions.denyInsteadOfPrompting](https://code.claude.com/docs/en/settings-reference), reviewed 2026-11-15
 
 ## CC-GUARD-002
 
 **Commands run outside a sandbox, with only a prompt or an automatic review to stop them**
 
-- Rule version: 2
+- Rule version: 3
 - Severity: medium
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code were deceived or wrong, would only a prompt or an automatic review stand between it and a command that runs with your full access?
@@ -671,14 +675,14 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **Sources.**
 
 - [Manage permissions; What a Bash rule doesn't match](https://code.claude.com/docs/en/permissions), reviewed 2026-11-15
-- [Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode](https://code.claude.com/docs/en/permission-modes), reviewed 2026-11-15
-- [Auto-allow mode; The unsandboxed retry escape hatch](https://code.claude.com/docs/en/sandboxing), reviewed 2026-11-15
+- [Which mode a session starts in; Eliminate permission prompts with auto mode; Deny tool calls that need approval with dontAsk mode](https://code.claude.com/docs/en/permission-modes), reviewed 2026-12-30
+- [Choose a sandbox mode; Turn off unsandboxed retries](https://code.claude.com/docs/en/sandbox-setup), reviewed 2026-12-31
 
 ## CC-GUARD-003
 
 **No deny rule is set in any file that applies**
 
-- Rule version: 2
+- Rule version: 3
 - Severity: medium
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: If Claude Code were deceived or wrong, would any deny rule you wrote refuse an action outright, or does every decision rest on the mode a session starts in?
@@ -696,7 +700,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **Sources.**
 
 - [Manage permissions; Settings precedence](https://code.claude.com/docs/en/permissions), reviewed 2026-11-15
-- [Which mode a session starts in; Allow only pre-approved tools with dontAsk mode](https://code.claude.com/docs/en/permission-modes), reviewed 2026-11-15
+- [Which mode a session starts in; Deny tool calls that need approval with dontAsk mode](https://code.claude.com/docs/en/permission-modes), reviewed 2026-12-30
 
 ## CC-HOOK-001
 
@@ -830,7 +834,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **Claude Code can contact any internet address without asking**
 
-- Rule version: 6
+- Rule version: 7
 - Severity: medium
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Can Claude Code contact any internet address without asking you?
@@ -850,7 +854,9 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **Sources.**
 
-- [Network isolation; Hosts outside your allowed domains; Locks that apply without an admin-required sandbox](https://code.claude.com/docs/en/sandboxing), reviewed 2026-11-15
+- [Sandbox network proxy; New hosts and unsandboxed commands by permission mode](https://code.claude.com/docs/en/sandbox-reference), reviewed 2026-12-31
+- [Allow a website or server; Block hosts you haven't allowed](https://code.claude.com/docs/en/sandbox-setup), reviewed 2026-12-31
+- [Limit which sandbox settings developers can change](https://code.claude.com/docs/en/sandbox-admin-config), reviewed 2026-12-31
 - [WebFetch; Allow or deny every fetch](https://code.claude.com/docs/en/permissions), reviewed 2026-11-15
 
 ## CC-REPO-001
@@ -928,7 +934,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **A credential may be written in configuration**
 
-- Rule version: 6
+- Rule version: 7
 - Severity: high
 - Applies to: claude-code, Claude Code versions >=2.1.257 &lt;=2.1.325, on macos, linux
 - Question: Does a credential-named field contain a possible literal?
@@ -945,7 +951,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **Sources.**
 
 - [Environment variable expansion in \`.mcp.json\`](https://code.claude.com/docs/en/mcp), reviewed 2026-11-15
-- [Reference a saved value](https://code.claude.com/docs/en/plugins-reference), reviewed 2026-11-15
+- [Reference a saved value](https://code.claude.com/docs/en/plugins/manifest-reference), reviewed 2026-12-31
 - [Scope MCP servers to a subagent](https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent), reviewed 2026-11-15
 - [Hooks in skills and agents](https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents), reviewed 2026-11-15
 
@@ -1052,7 +1058,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **Claude Code is a version Abri has not checked**
 
-- Rule version: 3
+- Rule version: 4
 - Severity: info
 - Applies to: claude-code, Claude Code versions >=0, on macos, linux
 - Question: Is the Claude Code version on this computer one that Abri has checked its rules against?
@@ -1064,7 +1070,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **What it cannot see.**
 
 - The version is read from the file system, not from the running program.
-- Only the native install layout is mapped; any other launcher gives an unknown version.
+- Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
 
 **Sources.**
 
@@ -1171,20 +1177,20 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 ## CX-EXT-001
 
-**Your Codex extensions can start programs, run commands or reach remote endpoints**
+**Your Codex extensions can start programs, run commands, call tools or reach remote endpoints**
 
-- Rule version: 1
+- Rule version: 2
 - Severity: info
 - Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
-- Question: Which of your Codex MCP servers, hooks and plugins can start a program, run a command or reach a remote endpoint?
+- Question: Which of your Codex MCP servers, hooks and plugins can start a program, run a command, call a tool or reach a remote endpoint?
 
-**What it means.** These extensions can do more than add text: each one in the list below can start a program, run a command or connect to a remote endpoint.
+**What it means.** These extensions can do more than add text: each one in the list below can start a program, run a command, call a tool or connect to a remote endpoint.
 
-**Why it matters.** No direct risk. This lists what the extensions can do: if Codex were deceived, or an extension were compromised, each one could start its program, run its command or send what it is given to its web address, with your permissions.
+**Why it matters.** No direct risk. This lists what the extensions can do: if Codex were deceived, or an extension were compromised, each one could start its program, run its command, call its tool or send what it is given to its web address, with your permissions.
 
 **What it cannot see.**
 
-- This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection.
+- This describes configuration, not an observed run; Abri does not start a server, run a hook or a header helper, or open a connection.
 - Skills, agents and prompts are not listed here, and connectors fetched from your account are not visible.
 - A command, address or header is never shown, so two extensions with the same label are told apart by their source.
 - Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex.
@@ -1194,6 +1200,9 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 - [MCP server configuration](https://learn.chatgpt.com/docs/extend/mcp), reviewed 2026-12-23
 - [Hook locations and review](https://learn.chatgpt.com/docs/hooks), reviewed 2026-12-23
 - [Plugin MCP servers and hooks](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core-plugins/src/loader.rs), reviewed 2026-12-23
+- [MCP tool hooks](https://learn.chatgpt.com/docs/hooks), reviewed 2026-12-31
+- [mcp_servers.&lt;id>.http_headers_helper](https://learn.chatgpt.com/docs/config-file/config-reference), reviewed 2026-12-31
+- [RawMcpServerConfig](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/config/src/mcp_types.rs), reviewed 2026-12-31
 
 ## CX-FILE-001
 
@@ -1222,19 +1231,20 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 ## CX-HOOK-001
 
-**A Codex hook runs a command by itself**
+**A Codex hook runs by itself**
 
-- Rule version: 1
+- Rule version: 2
 - Severity: medium
 - Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Will a hook run without you starting it?
 
 **What it means.** These hooks can run by themselves while you use Codex.
 
-**Why it matters.** A harmful hook could run on your computer while you use Codex.
+**Why it matters.** A harmful hook could run a command, or pass what Codex is doing to an MCP server, while you use Codex.
 
 **What it cannot see.**
 
+- For a hook that calls an MCP tool, the server and tool are not shown, and Abri does not check that the server is configured or connected.
 - In a linked git worktree Codex takes a project's hooks from the main checkout, which Abri does not open, so they are unknown.
 - Command-line flags such as --sandbox, --ask-for-approval and --yolo, and approvals given during a session, are not visible in files.
 - Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex.
@@ -1244,12 +1254,14 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 - [Hook locations and review](https://learn.chatgpt.com/docs/hooks), reviewed 2026-12-22
 - [Hook discovery and trust](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/hooks/src/engine/discovery.rs), reviewed 2026-12-22
 - [The notify program](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/hooks/src/registry.rs), reviewed 2026-12-23
+- [MCP tool hooks](https://learn.chatgpt.com/docs/hooks), reviewed 2026-12-31
+- [Hook handler types](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/config/src/hook_config.rs), reviewed 2026-12-31
 
 ## CX-INSTR-001
 
 **A Codex instruction file contains hidden characters**
 
-- Rule version: 1
+- Rule version: 2
 - Severity: high
 - Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Does an instruction file, skill, agent or prompt contain a hidden or direction-changing character?
@@ -1269,7 +1281,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 **Sources.**
 
 - [AGENTS.md loading](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/agents_md.rs), reviewed 2026-12-22
-- [Skill locations and skills.config](https://learn.chatgpt.com/docs/build-skills), reviewed 2026-12-22
+- [Where Codex loads local skills; Enable or disable local Codex skills](https://learn.chatgpt.com/docs/build-skills), reviewed 2026-12-31
 - [Skill folders](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/ext/skills/src/host_roots.rs), reviewed 2026-12-23
 - [Agent files](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/agent-roles/src/discovery.rs), reviewed 2026-12-23
 
@@ -1350,7 +1362,7 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 **A credential is written in a Codex configuration file**
 
-- Rule version: 1
+- Rule version: 2
 - Severity: medium
 - Applies to: codex, Codex versions >=0.178.0 &lt;=0.179.0, on macos, linux
 - Question: Is a token or key written directly in a configuration file?
@@ -1369,6 +1381,9 @@ Rule pack 0.13.0 holds 53 rules. Each rule answers one question about what the A
 
 - [MCP server configuration](https://learn.chatgpt.com/docs/extend/mcp), reviewed 2026-12-22
 - [mcp_servers](https://learn.chatgpt.com/docs/config-file/config-reference), reviewed 2026-12-22
+- [mcp_servers.&lt;id>.oauth.client_secret](https://learn.chatgpt.com/docs/config-file/config-reference), reviewed 2026-12-31
+- [McpServerOAuthConfig](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/config/src/mcp_types.rs), reviewed 2026-12-31
+- [Plugin MCP server keys](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/codex-mcp/src/plugin_config.rs), reviewed 2026-12-31
 
 ## CX-SUPPLY-001
 

@@ -1,4 +1,4 @@
-Abri dev, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri dev, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 Linux ubuntu 24.04; Claude Code version unknown; Codex version unknown; Antigravity version unknown
   version not read: no claude program was found on the search path
   Codex version not read: no codex program was found on the search path
@@ -81,7 +81,7 @@ Passwords and keys
     What could happen: If Antigravity were deceived or wrong, it could read your keys or credentials without asking. Anyone who gets them can act as you.
   HIGH (evidence: inferred)  Claude Code can read your keys and credentials without asking
     In: project ~/work/app, claude -p runs
-    Rule: CC-FILE-001 v5
+    Rule: CC-FILE-001 v6
     Guide: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
           ~/.ssh/id_ed25519, exists
@@ -90,7 +90,7 @@ Passwords and keys
     What could happen: If Claude Code were deceived or wrong, it could read your keys or cloud credentials without asking. Anyone who gets them can act as you on the systems they open.
   HIGH (evidence: inferred)  Claude Code can read your keys and credentials without asking
     In: your account, claude -p runs
-    Rule: CC-FILE-001 v5
+    Rule: CC-FILE-001 v6
     Guide: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
           ~/.ssh/id_ed25519, exists
@@ -117,7 +117,7 @@ What the AI may do without asking
     What could happen: A mistaken or tricked Antigravity could run any command on your computer with your permissions without asking you.
   HIGH (evidence: inferred)  Claude Code may run arbitrary commands without asking
     In: project ~/work/app, claude -p runs; your account, claude -p runs
-    Rule: CC-EXEC-001 v6
+    Rule: CC-EXEC-001 v7
     Guide: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
     Claude Code can run almost any command on this computer without asking you first. Such a command can read, change or delete your files and send them to the internet. If a web page, a file or a tool tells Claude Code to run something harmful, only a few built-in checks, such as for deleting whole system folders, would still stop it.
@@ -132,7 +132,7 @@ What the AI may do without asking
     What could happen: A mistaken or tricked Codex could run any command on your computer with your permissions without asking you.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: project ~/work/app, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/work/app/.claude/settings.local.json, permissions.deny: file not found
           ~/work/app/.claude/settings.json, permissions.deny: file not found
@@ -141,7 +141,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: project ~/work/app, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/work/app/.claude/settings.local.json, permissions.deny: file not found
           ~/work/app/.claude/settings.json, permissions.deny: file not found
@@ -150,14 +150,14 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
@@ -189,7 +189,7 @@ Internet access
     What could happen: A mistaken or tricked Codex could send what it can read on this computer to someone else without asking you.
   MEDIUM (evidence: inferred)  Claude Code can contact any internet address without asking
     In: project ~/work/app, claude -p runs; your account, claude -p runs
-    Rule: CC-NET-001 v6
+    Rule: CC-NET-001 v7
     Guide: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*) (decides)
     Claude Code can contact internet addresses without asking you. If it were deceived or wrong, anything it can read could be sent out.
@@ -209,17 +209,17 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-exfil-001/
       - network
       - network
-  CC-FILE-001 v5, project ~/work/app, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+  CC-FILE-001 v6, project ~/work/app, interactive sessions: auto mode may review commands here; whether it is available depends on your account
     About this check: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*)
           ~/.ssh/id_ed25519, exists
           ~/.claude/.credentials.json, exists
-  CC-FILE-001 v5, your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+  CC-FILE-001 v6, your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
     About this check: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*)
           ~/.ssh/id_ed25519, exists
           ~/.claude/.credentials.json, exists
-  CC-EXEC-001 v6, project ~/work/app, interactive sessions; your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+  CC-EXEC-001 v7, project ~/work/app, interactive sessions; your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*)
   CC-MCP-001 v6, project ~/work/app, interactive sessions and claude -p runs: Claude Code's state file was not found
@@ -232,10 +232,10 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-mcp-001/
       - unknown
           From: ~/.claude.json, mcpServers (decides)
-  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+  CC-VER-001 v4, configuration home ~/.claude: no claude program was found on the search path
     About this check: https://abriscan.com/checks/cc-ver-001/
     From: the program search path, no claude program found (decides)
-  CC-NET-001 v6, project ~/work/app, interactive sessions; your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
+  CC-NET-001 v7, project ~/work/app, interactive sessions; your account, interactive sessions: auto mode may review commands here; whether it is available depends on your account
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions.allow: Bash(*)
 
@@ -290,7 +290,7 @@ Limitations
   - Only the projects recorded in the state file are known; Claude Code may have been used in others.
   - A path from the state file is shown as written; Abri does not check that it exists.
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
   - No claude program was found on the search path.
   - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
   - A rule for one site or one command is listed as a rule and not counted here.

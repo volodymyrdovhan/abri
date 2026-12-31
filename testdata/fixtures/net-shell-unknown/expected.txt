@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -17,14 +17,14 @@ Credential locations (only whether each exists and who may read it; nothing is o
 What the AI may do without asking
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
@@ -43,16 +43,16 @@ Could not decide
   CC-EDIT-001 v4, your account, interactive sessions: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-edit-001/
     From: ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
-  CC-EXEC-001 v6, your account, claude -p runs: a configuration file or field is malformed
+  CC-EXEC-001 v7, your account, claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
-  CC-EXEC-001 v6, your account, interactive sessions: a configuration file or field is malformed
+  CC-EXEC-001 v7, your account, interactive sessions: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
-  CC-NET-001 v6, your account, claude -p runs: a configuration file or field is malformed
+  CC-NET-001 v7, your account, claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
-  CC-NET-001 v6, your account, interactive sessions: a configuration file or field is malformed
+  CC-NET-001 v7, your account, interactive sessions: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
 

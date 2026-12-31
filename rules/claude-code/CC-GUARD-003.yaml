@@ -1,5 +1,5 @@
 id: CC-GUARD-003
-version: 2
+version: 3
 title: No deny rule is set in any file that applies
 category: execution
 consequence: ai-permissions
@@ -53,8 +53,8 @@ sources:
     section: Manage permissions; Settings precedence
     reviewed: "2026-11-15"
   - url: https://code.claude.com/docs/en/permission-modes
-    section: Which mode a session starts in; Allow only pre-approved tools with dontAsk mode
-    reviewed: "2026-11-15"
+    section: Which mode a session starts in; Deny tool calls that need approval with dontAsk mode
+    reviewed: "2026-12-30"
 fixtures:
   positive: [guard-no-deny-user, guard-no-deny-built-in]
   negative: [guard-ssh-guarded, reach-ssh-read-deny-no-sandbox]

@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.100, older than the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -19,7 +19,7 @@ No confirmed findings; some results could not be decided (below).
 What the AI may do without asking
   INFO (evidence: inferred)  Claude Code is a version Abri has not checked
     In: configuration home ~/.claude
-    Rule: CC-VER-001 v3
+    Rule: CC-VER-001 v4
     Guide: https://abriscan.com/checks/cc-ver-001/
     From: ~/.local/bin/claude, the program on the search path (decides)
     Abri compares your Claude Code version (2.1.100) with the versions it has checked: it is older. Results for a version outside that range are less certain, so Abri marks them as such.
@@ -32,15 +32,15 @@ Boundaries found
   A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
 
 Could not decide
-  CC-EXEC-001 v6, your account, interactive sessions and claude -p runs: this Claude Code version is older than the versions Abri has checked
+  CC-EXEC-001 v7, your account, interactive sessions and claude -p runs: this Claude Code version is older than the versions Abri has checked
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash (decides)
           ~/.claude/settings.json, permissions.defaultMode (decides)
-  CC-GUARD-003 v2, your account, interactive sessions and claude -p runs: this Claude Code version is older than the versions Abri has checked
+  CC-GUARD-003 v3, your account, interactive sessions and claude -p runs: this Claude Code version is older than the versions Abri has checked
     About this check: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
-  CC-NET-001 v6, your account, interactive sessions and claude -p runs: this Claude Code version is older than the versions Abri has checked
+  CC-NET-001 v7, your account, interactive sessions and claude -p runs: this Claude Code version is older than the versions Abri has checked
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions.allow: Bash (decides)
           ~/.claude/settings.json, permissions.defaultMode (decides)
@@ -60,7 +60,7 @@ Limitations
   - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
   - A deny rule that is too narrow to matter still counts as a deny rule.
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
   - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
   - Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.
   - claude.ai connectors are not visible in files.

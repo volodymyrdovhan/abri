@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -26,7 +26,7 @@ Extension outbound routes (conditional, not observed)
 What the AI may do without asking
   MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
     In: your account, interactive sessions
-    Rule: CC-GUARD-002 v2
+    Rule: CC-GUARD-002 v3
     Guide: https://abriscan.com/checks/cc-guard-002/
     From: ~/.claude/remote-settings.json, sandbox.enabled: not set
           ~/.claude/settings.json, sandbox.enabled: not set
@@ -34,7 +34,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/remote-settings.json, permissions.deny: not set
           ~/.claude/settings.json, permissions.deny: not set
@@ -42,7 +42,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/remote-settings.json, permissions.deny: not set
           ~/.claude/settings.json, permissions.deny: not set

@@ -68,7 +68,8 @@ jobs:
           show() { sed "s#${HOME}#~#g"; }
           {
             echo '## R12 Homebrew cask'
-            brew install --cask claude-code > /dev/null 2>&1 || echo 'brew install failed'
+            npm uninstall -g @anthropic-ai/claude-code > /dev/null 2>&1 || echo 'npm uninstall failed'
+            brew install --cask claude-code > "${RUNNER_TEMP}/cask.log" 2>&1 || { echo 'brew install failed'; tail -n 5 "${RUNNER_TEMP}/cask.log"; }
             prefix=$(brew --prefix)
             echo "brew prefix: ${prefix}"
             echo '--- launcher'
@@ -98,7 +99,9 @@ jobs:
           show() { sed "s#${HOME}#~#g"; }
           {
             echo '## R25 uv'
-            brew install uv > /dev/null 2>&1 || echo 'brew install uv failed'
+            python3 -m venv "${RUNNER_TEMP}/uv-venv"
+            "${RUNNER_TEMP}/uv-venv/bin/pip" install --quiet --only-binary=:all: uv==0.14.0 || echo 'pip install uv failed'
+            PATH="${RUNNER_TEMP}/uv-venv/bin:${PATH}"
             uv --version
             uvx cowsay==6.1 -t hi > /dev/null
             echo "uv cache dir: $(uv cache dir)"
@@ -115,7 +118,11 @@ jobs:
           show() { sed "s#${HOME}#~#g"; }
           {
             echo '## R25 pipx'
-            brew install pipx > /dev/null 2>&1 || echo 'brew install pipx failed'
+            # The Intel image points pipx at a folder under Homebrew that pipx refuses to write to.
+            export PIPX_HOME="${HOME}/.local/pipx"
+            python3 -m venv "${RUNNER_TEMP}/pipx-venv"
+            "${RUNNER_TEMP}/pipx-venv/bin/pip" install --quiet --only-binary=:all: pipx==1.22.0 || echo 'pip install pipx failed'
+            PATH="${RUNNER_TEMP}/pipx-venv/bin:${PATH}"
             pipx --version
             pipx run cowsay==6.1 -t hi > /dev/null
             pipx environment

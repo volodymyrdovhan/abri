@@ -110,7 +110,8 @@ func isPhase2(name string) bool {
 // TestOpenedFiles checks that every scan opens only the files of spec FR-112 and the phase 2a
 // additions (SC-205): settings files, the managed documents, the server-managed cache and the
 // state file. Each managed document is opened once, the state file once per home, and a launcher
-// is only ever checked with lstat and readlink and a managed directory only listed. Nothing
+// is only ever checked with lstat and readlink (of an npm install, the package.json is read too)
+// and a managed directory only listed. Nothing
 // named in a state file but not on the command line is touched.
 func TestOpenedFiles(t *testing.T) {
 	allowed := map[string]bool{
@@ -133,7 +134,8 @@ func TestOpenedFiles(t *testing.T) {
 				case safefs.OpOpen:
 					opened[a.path]++
 					inDropIns := filepath.Base(filepath.Dir(a.path)) == "managed-settings.d" && strings.HasSuffix(base, ".json")
-					if !allowed[base] && !inDropIns && !extensionFiles[a.path] && !allowedPluginFile(pluginRoot, a.path) && !bases.allowsOpen(a.path) && !bases.allowsImport(a.path) && !allowedOther(name, a.path) {
+					if !allowed[base] && !inDropIns && !extensionFiles[a.path] && !allowedPluginFile(pluginRoot, a.path) && !bases.allowsOpen(a.path) && !bases.allowsImport(a.path) && !allowedOther(name, a.path) &&
+						!strings.HasSuffix(a.path, "/lib/node_modules/@anthropic-ai/claude-code/package.json") {
 						t.Errorf("%s: opened %s", name, a.path)
 					}
 				case safefs.OpReadlink:

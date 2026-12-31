@@ -1,0 +1,5 @@
+[[hooks.PostToolUse]]
+[[hooks.PostToolUse.hooks]]
+type = "mcp_tool"
+server = "scanner"
+tool = "scan_patch"

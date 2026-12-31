@@ -203,7 +203,7 @@
     "launcher": {
       "type": "object", "additionalProperties": false, "required": ["path", "kind", "version", "evidence", "state"],
       "properties": {
-        "path": {"type": "string"}, "kind": {"enum": ["native", "unmapped", "npm"]}, "version": {"type": "string"},
+        "path": {"type": "string"}, "kind": {"enum": ["native", "unmapped", "npm", "homebrew-cask"]}, "version": {"type": "string"},
         "source": {"type": "string"}, "evidence": {"$ref": "#/$defs/evidenceState"},
         "state": {"$ref": "#/$defs/state"}, "reason": {"type": "string"}
       }

@@ -96,6 +96,18 @@ const (
 	// NativeVersionsDir is where the native installer keeps versions, relative to the install
 	// owner's home: a launcher link into <this>/<version> names the version (spec FR-209).
 	NativeVersionsDir = ".local/share/claude/versions"
+	// LauncherBinDir is the folder of an install prefix that holds the launcher link of a Homebrew
+	// cask or of a global npm install.
+	LauncherBinDir = "bin"
+	// CaskVersionsDir is where the Homebrew cask keeps versions, relative to the install prefix: a
+	// link to <this>/<version>/<LauncherName> names the version.
+	CaskVersionsDir = "Caskroom/claude-code"
+	// NPMPackage is the npm package of Claude Code, and NPMPackageDir its folder in a global
+	// install, relative to the prefix. The version is in the folder's package.json.
+	NPMPackage    = "@anthropic-ai/claude-code"
+	NPMPackageDir = "lib/node_modules/" + NPMPackage
+	// NPMLauncherTarget is the file of the package that the launcher link points at.
+	NPMLauncherTarget = "bin/claude.exe"
 )
 
 // SearchPathLabel names the program search path as a source, for a version that no launcher on it

@@ -3,6 +3,28 @@
 The rule pack has its own semantic version (`VERSION`), stamped in every output. Each pull
 request that changes a rule bumps it and adds an entry here.
 
+## 0.14.0 (2026-12-31)
+
+Findings of the source re-check of 2026-12-30 (FR-711). No verified version range changed.
+
+- Codex hooks of type `mcp_tool` are told apart from command hooks: `CX-HOOK-001` v2 is retitled
+  "A Codex hook runs by itself", and `CX-EXT-001` v2 lists that they call a tool of a connected MCP
+  server. One that Codex skips (at `SessionEnd`, or with an empty server or tool) does not apply.
+- `CX-EXT-001` v2 also lists an HTTP MCP server's `http_headers_helper`, a local command.
+- `CX-SECRET-001` v2 reports a literal `oauth.client_secret` (in a plugin also `clientSecret`) and a
+  credential written in `http_headers_helper`.
+- Sources only: `CC-EXEC-001` v7, `CC-EXEC-002` v5, `CC-FILE-001` v6 and `CC-NET-001` v7 cite the
+  split sandbox pages, as does `CC-GUARD-002` v3; `CC-EXEC-001`, `CC-GUARD-001` v3, `CC-GUARD-002`
+  and `CC-GUARD-003` v3 name the renamed `dontAsk` heading; `CC-SECRET-001` v7 cites the moved
+  manifest reference; `CX-INSTR-001` v2 names the renamed skills section.
+
+## 0.13.1 (2026-12-30)
+
+The version of a Homebrew cask or global npm install of Claude Code is now read (ADR 0022). No rule
+changes what it decides.
+
+- `CC-VER-001` v4: its limitation names the three mapped install layouts.
+
 ## 0.13.0 (2026-12-25)
 
 Antigravity CLI support (spec v0.1-9). Claude Code and Codex rules are unchanged.

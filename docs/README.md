@@ -45,3 +45,4 @@ the internet without asking.
 | [0019](adr/0019_keep_package_runner_versions_unknown.md) | Keep package runner versions unknown |
 | [0020](adr/0020_report_absence_as_a_source_and_derive_boundaries.md) | Report absence as a source and derive the boundaries block |
 | [0021](adr/0021_contact_public_registries_only_on_request.md) | Contact public registries only on request |
+| [0022](adr/0022_read_npm_and_homebrew_launcher_layouts.md) | Read the version of Homebrew cask and npm installs |

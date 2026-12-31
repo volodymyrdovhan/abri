@@ -266,9 +266,32 @@ func (c *collector) server(parent *decoder, name string, entry map[string]any) c
 	for _, key := range []string{"env", "http_headers"} {
 		s.Literals = append(s.Literals, c.literalValues(d, entry, key)...)
 	}
+	if helper := d.word(entry, "http_headers_helper"); helper != nil && strings.TrimSpace(*helper) != "" {
+		s.HeadersHelper = true
+		if strings.Contains(reduce.Command(*helper, c.names), "<literal>") {
+			s.Literals = append(s.Literals, "http_headers_helper")
+		}
+	}
+	s.Literals = append(s.Literals, clientSecrets(d, entry)...)
 	s.Invalid = s.Invalid || d.bad || (s.Command == "") == (s.Scheme == "")
 	parent.bad = parent.bad || len(args) > maxEntries
 	return s
+}
+
+// clientSecrets names the OAuth client secrets written as values. A plugin's file may spell the key
+// in camel case, which Codex renames.
+func clientSecrets(d *decoder, entry map[string]any) []string {
+	oauth, ok := d.sub(entry, "oauth")
+	if !ok {
+		return nil
+	}
+	var out []string
+	for _, key := range []string{"client_secret", "clientSecret"} {
+		if value, ok := oauth[key].(string); ok && literalValue(value) {
+			out = append(out, "oauth."+key)
+		}
+	}
+	return out
 }
 
 func literalIn(words []string) bool {
@@ -328,7 +351,19 @@ func (c *collector) hook(event string, group, index int, raw any) codex.Hook {
 			h.Runner, h.RunnerResult, h.Package = r.Launcher, r.Result, reduce.Command(r.Pkg, c.names)
 		}
 		h.Use = c.lookup(command, nil, true)
-	case "mcp_tool", "prompt", "agent":
+	case "mcp_tool":
+		server, hasServer := entry["server"].(string)
+		tool, hasTool := entry["tool"].(string)
+		if !hasServer || !hasTool {
+			h.Invalid = true
+			return h
+		}
+		// Codex skips these with a warning.
+		h.Skipped = event == "SessionEnd" || strings.TrimSpace(server) == "" || strings.TrimSpace(tool) == ""
+		// The handler's kind stands where a command hook names its program; the server and tool
+		// are not kept.
+		h.Command = h.Type
+	case "prompt", "agent":
 	default:
 		h.Type, h.Invalid = "unknown", true
 	}

@@ -51,6 +51,8 @@ type Server struct {
 	// Loopback says the URL points at this computer.
 	Loopback bool
 	Invalid  bool
+	// HeadersHelper says the entry runs a local command to make its HTTP headers.
+	HeadersHelper bool
 	// Use, EnvNames, WorkingDirectory and ArgWords serve the latest version check alone: ArgWords
 	// are the arguments of an entry that sets no command.
 	Use              *facts.PackageUse
@@ -66,6 +68,8 @@ type Hook struct {
 	Literals                      []string
 	Runner, RunnerResult, Package string
 	Invalid                       bool
+	// Skipped says Codex loads the entry's file but never runs this handler.
+	Skipped bool
 	// Use serves the latest version check alone.
 	Use *facts.PackageUse
 }

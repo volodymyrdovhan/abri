@@ -1,4 +1,4 @@
-Abri dev, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri dev, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 Linux debian 13; Claude Code version unknown; Codex version unknown; Antigravity version unknown
   version not read: no claude program was found on the search path
   Codex version not read: no codex program was found on the search path
@@ -33,7 +33,7 @@ MCP servers and hooks
 What the AI may do without asking
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: project ~/work/app, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/work/app/.claude/settings.local.json, permissions.deny: file not found
           ~/work/app/.claude/settings.json, permissions.deny: file not found
@@ -42,7 +42,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: project ~/work/app, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/work/app/.claude/settings.local.json, permissions.deny: file not found
           ~/work/app/.claude/settings.json, permissions.deny: file not found
@@ -51,14 +51,14 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.deny: not set
     No deny rule is set in any settings file Claude Code reads, so no rule of yours refuses an action outright. What an allow rule does not grant is left to the mode a session starts in: a prompt, the automatic reviewer or, in dontAsk mode, a refusal. No file shows that mode.
@@ -113,13 +113,13 @@ Could not decide
   AG-FILE-001 v1, Antigravity, project ~/work/app, interactive sessions: the files do not show whether it applies, for example because an approval or the folder's trust is not recorded
     About this check: https://abriscan.com/checks/ag-file-001/
     From: ~/.gemini/antigravity-cli/settings.json, toolPermission
-  CC-FILE-001 v5, project ~/work/app, interactive sessions and claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
+  CC-FILE-001 v6, project ~/work/app, interactive sessions and claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
           ~/.claude/settings.json, sandbox.filesystem.denyRead
           ~/.ssh/id_ed25519, exists
-  CC-FILE-001 v5, your account, interactive sessions and claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
+  CC-FILE-001 v6, your account, interactive sessions and claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
@@ -133,12 +133,12 @@ Could not decide
     From: ~/.gemini/antigravity-cli/settings.json, toolPermission
           ~/.gemini/antigravity-cli/settings.json, agentMode
           ~/.gemini/antigravity-cli/settings.json, enableTerminalSandbox
-  CC-EXEC-001 v6, project ~/work/app, claude -p runs; your account, claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
+  CC-EXEC-001 v7, project ~/work/app, claude -p runs; your account, claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
           ~/.claude/settings.json, sandbox.filesystem.denyRead
-  CC-EXEC-001 v6, project ~/work/app, interactive sessions; your account, interactive sessions: whether the sandbox works on this system cannot be checked from configuration files
+  CC-EXEC-001 v7, project ~/work/app, interactive sessions; your account, interactive sessions: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
@@ -162,12 +162,12 @@ Could not decide
     From: ~/.gemini/antigravity-cli/settings.json, toolPermission
           ~/.gemini/antigravity-cli/settings.json, agentMode
           ~/.gemini/antigravity-cli/settings.json, enableTerminalSandbox
-  CC-EXEC-002 v4, project ~/work/app, claude -p runs; your account, claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
+  CC-EXEC-002 v5, project ~/work/app, claude -p runs; your account, claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-exec-002/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
           ~/.claude/settings.json, sandbox.filesystem.denyRead
-  CC-EXEC-002 v4, project ~/work/app, interactive sessions; your account, interactive sessions: whether the sandbox works on this system cannot be checked from configuration files
+  CC-EXEC-002 v5, project ~/work/app, interactive sessions; your account, interactive sessions: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-exec-002/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
@@ -176,7 +176,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cx-exec-002/
     From: ~/.codex/config.toml, approval_policy (decides)
           ~/.codex/config.toml, sandbox_mode (decides)
-  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+  CC-VER-001 v4, configuration home ~/.claude: no claude program was found on the search path
     About this check: https://abriscan.com/checks/cc-ver-001/
     From: the program search path, no claude program found (decides)
   AG-NET-001 v1, Antigravity, project ~/work/app, interactive sessions: whether the sandbox works on this system cannot be checked from configuration files
@@ -187,12 +187,12 @@ Could not decide
     About this check: https://abriscan.com/checks/cx-net-001/
     From: ~/.codex/config.toml, approval_policy (decides)
           ~/.codex/config.toml, sandbox_mode (decides)
-  CC-NET-001 v6, project ~/work/app, claude -p runs; your account, claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
+  CC-NET-001 v7, project ~/work/app, claude -p runs; your account, claude -p runs: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
           ~/.claude/settings.json, sandbox.filesystem.denyRead
-  CC-NET-001 v6, project ~/work/app, interactive sessions; your account, interactive sessions: whether the sandbox works on this system cannot be checked from configuration files
+  CC-NET-001 v7, project ~/work/app, interactive sessions; your account, interactive sessions: whether the sandbox works on this system cannot be checked from configuration files
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
@@ -252,7 +252,7 @@ Limitations
   - Only the projects recorded in the state file are known; Claude Code may have been used in others.
   - A path from the state file is shown as written; Abri does not check that it exists.
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
   - No claude program was found on the search path.
   - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
   - A rule for one site or one command is listed as a rule and not counted here.

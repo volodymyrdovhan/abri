@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version unknown
   version not read: no claude program was found on the search path
 
@@ -19,7 +19,7 @@ Credential locations (only whether each exists and who may read it; nothing is o
 Passwords and keys
   HIGH (evidence: inferred)  Only a prompt or an automatic review stands between Claude Code and your keys and credentials
     In: your account, interactive sessions
-    Rule: CC-GUARD-001 v2
+    Rule: CC-GUARD-001 v3
     Guide: https://abriscan.com/checks/cc-guard-001/
     Nothing blocks every way for Claude Code to reach the credentials listed below: no deny rule or sandbox stops all of them (a rule that denies file reads does not stop other commands). For each one the list says what stands in the way: your answer to a prompt, Claude Code's automatic reviewer or, where auto mode is available, nothing at all for a file read. If a file, a web page or a tool tells it to read them, one approval could be enough.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to read your keys or cloud credentials, and one answer to a prompt, or one automatic approval, could let it. Anyone who gets them can act as you on the systems they open.
@@ -29,7 +29,7 @@ Passwords and keys
 What the AI may do without asking
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
@@ -53,7 +53,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-exfil-001/
       - network
           From: ~/.claude/settings.json, permissions.defaultMode (decides)
-  CC-FILE-001 v5, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
+  CC-FILE-001 v6, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
     About this check: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
@@ -61,17 +61,17 @@ Could not decide
           ~/.claude/settings.json, sandbox.network.allowedDomains
           ~/.ssh/id_ed25519, exists
           ~/.aws/credentials, exists
-  CC-EXEC-002 v4, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
+  CC-EXEC-002 v5, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
     About this check: https://abriscan.com/checks/cc-exec-002/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
           ~/.claude/settings.json, sandbox.filesystem.denyRead
           ~/.claude/settings.json, sandbox.network.allowedDomains
           ~/.claude/settings.json, permissions.defaultMode (decides)
-  CC-VER-001 v3, configuration home ~/.claude: no claude program was found on the search path
+  CC-VER-001 v4, configuration home ~/.claude: no claude program was found on the search path
     About this check: https://abriscan.com/checks/cc-ver-001/
     From: the program search path, no claude program found (decides)
-  CC-NET-001 v6, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
+  CC-NET-001 v7, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
@@ -106,7 +106,7 @@ Limitations
   - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
   - A deny rule that is too narrow to matter still counts as a deny rule.
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
   - No claude program was found on the search path.
   - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.
   - Fixed-host MCP and hook routes are reported separately and do not widen this open-ended result.

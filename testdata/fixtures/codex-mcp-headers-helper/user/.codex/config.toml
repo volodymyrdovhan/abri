@@ -1,0 +1,5 @@
+sandbox_mode = "read-only"
+[mcp_servers.a]
+url = "https://mcp.example.com"
+default_tools_approval_mode = "prompt"
+http_headers_helper = "get-headers"

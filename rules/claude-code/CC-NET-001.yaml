@@ -1,5 +1,5 @@
 id: CC-NET-001
-version: 6
+version: 7
 title: Claude Code can contact any internet address without asking
 category: reach
 consequence: internet
@@ -49,9 +49,15 @@ limitations:
   - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
   - When Abri cannot tell whether the sandbox runs commands without asking, a shell route limited to the sandbox's listed hosts is not reported here, because it cannot reach every address either way.
 sources:
-  - url: https://code.claude.com/docs/en/sandboxing
-    section: Network isolation; Hosts outside your allowed domains; Locks that apply without an admin-required sandbox
-    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sandbox-reference
+    section: Sandbox network proxy; New hosts and unsandboxed commands by permission mode
+    reviewed: "2026-12-31"
+  - url: https://code.claude.com/docs/en/sandbox-setup
+    section: Allow a website or server; Block hosts you haven't allowed
+    reviewed: "2026-12-31"
+  - url: https://code.claude.com/docs/en/sandbox-admin-config
+    section: Limit which sandbox settings developers can change
+    reviewed: "2026-12-31"
   - url: https://code.claude.com/docs/en/permissions
     section: WebFetch; Allow or deny every fetch
     reviewed: "2026-11-15"

@@ -82,7 +82,7 @@ func TestSuccess(t *testing.T) {
 	if code != exitOK || stderr != "" {
 		t.Fatalf("exit %d, stderr %q", code, stderr)
 	}
-	if !strings.Contains(stdout, "CC-EXEC-001 v6") || !strings.HasPrefix(stdout, "Abri dev, rule pack 0.13.0") {
+	if !strings.Contains(stdout, "CC-EXEC-001 v7") || !strings.HasPrefix(stdout, "Abri dev, rule pack 0.14.0") {
 		t.Fatalf("stdout:\n%s", stdout)
 	}
 }
@@ -331,7 +331,7 @@ func TestManagedProblem(t *testing.T) {
 				t.Errorf("stdout lacks %q:\n%s", want, stdout)
 			}
 		}
-		if strings.Contains(stdout, "CC-EXEC-001 v6 ") && strings.Contains(stdout, "HIGH") {
+		if strings.Contains(stdout, "CC-EXEC-001 v7 ") && strings.Contains(stdout, "HIGH") {
 			t.Errorf("no finding may be claimed while the managed tier is undecided:\n%s", stdout)
 		}
 	})
@@ -392,7 +392,7 @@ func TestSensitiveProblem(t *testing.T) {
 		if code != exitOK || stderr != "" {
 			t.Fatalf("exit %d, stderr %q", code, stderr)
 		}
-		for _, want := range []string{"CC-FILE-001 v5", "does not read access control lists", "~/.ssh/id_ed25519"} {
+		for _, want := range []string{"CC-FILE-001 v6", "does not read access control lists", "~/.ssh/id_ed25519"} {
 			if !strings.Contains(stdout, want) {
 				t.Errorf("stdout lacks %q:\n%s", want, stdout)
 			}
@@ -421,7 +421,7 @@ func TestSensitiveProblem(t *testing.T) {
 		h.settings(t, anyShell)
 		h.write(t, "Users/test/.ssh/id_ed25519", content)
 		code, stdout, stderr := h.run("scan", "--debug")
-		if code != exitOK || !strings.Contains(stdout, "CC-FILE-001 v5") || !strings.Contains(stdout, "you can read it") {
+		if code != exitOK || !strings.Contains(stdout, "CC-FILE-001 v6") || !strings.Contains(stdout, "you can read it") {
 			t.Fatalf("exit %d, stdout:\n%s", code, stdout)
 		}
 		if strings.Contains(stdout, content) || strings.Contains(stderr, content) {
@@ -439,7 +439,7 @@ func TestSandboxKeyProblem(t *testing.T) {
 	if code != exitOK || stderr != "" {
 		t.Fatalf("exit %d, stderr %q", code, stderr)
 	}
-	for _, want := range []string{"Could not decide", "CC-EXEC-001 v6", "CC-EXEC-002 v4", "a configuration file or field is malformed"} {
+	for _, want := range []string{"Could not decide", "CC-EXEC-001 v7", "CC-EXEC-002 v5", "a configuration file or field is malformed"} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout lacks %q:\n%s", want, stdout)
 		}

@@ -1,5 +1,5 @@
 id: CC-FILE-001
-version: 5
+version: 6
 title: Claude Code can read your keys and credentials without asking
 category: reach
 consequence: secrets
@@ -52,9 +52,12 @@ sources:
   - url: https://code.claude.com/docs/en/permissions
     section: What Read and Edit rules cover; Symlinks; How permissions interact with sandboxing
     reviewed: "2026-11-15"
-  - url: https://code.claude.com/docs/en/sandboxing
-    section: Filesystem isolation; Protect credentials; Permission rules
-    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sandbox-reference
+    section: Default access for sandboxed commands; Permission rules that change sandbox access
+    reviewed: "2026-12-31"
+  - url: https://code.claude.com/docs/en/sandbox-setup
+    section: Deny access to your credentials
+    reviewed: "2026-12-31"
   - url: https://code.claude.com/docs/en/settings-reference
     section: sandbox.filesystem.denyRead; sandbox.filesystem.allowRead; sandbox.credentials.files; permissions.blockReadsOutsideWorkingDirectories
     reviewed: "2026-11-15"

@@ -1,5 +1,5 @@
 id: CC-GUARD-001
-version: 2
+version: 3
 title: Only a prompt or an automatic review stands between Claude Code and your keys and credentials
 category: reach
 consequence: secrets
@@ -72,8 +72,8 @@ sources:
     section: What Read and Edit rules cover; Manage permissions
     reviewed: "2026-11-15"
   - url: https://code.claude.com/docs/en/permission-modes
-    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode
-    reviewed: "2026-11-15"
+    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Deny tool calls that need approval with dontAsk mode
+    reviewed: "2026-12-30"
   - url: https://code.claude.com/docs/en/settings-reference
     section: permissions.denyInsteadOfPrompting
     reviewed: "2026-11-15"

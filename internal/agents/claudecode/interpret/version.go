@@ -16,9 +16,9 @@ const (
 
 // Limitations of the version and update facts.
 const (
-	limitLayout      = "Abri maps the native install layout only, so the version of any other launcher is not read."
+	limitLayout      = "Abri maps the native, Homebrew cask and npm install layouts only, so the version of any other launcher is not read."
 	limitNoLauncher  = "No claude program was found on the search path."
-	limitUnparseable = "The version in the install path is not a version number."
+	limitUnparseable = "The version the install names is not a version number."
 	limitUpdateScope = "Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not."
 )
 
@@ -107,11 +107,15 @@ func (in interpreter) versionFact(c claudecode.Collected, h claudecode.Home, ctx
 }
 
 // updateOf decides how one launcher's install updates, from the home's managed and user settings
-// (spec FR-211, research S14). Only the native install is mapped; any other launcher is unknown.
-// The managed tier outranks the user's settings.
+// (spec FR-211, research S14). Only the native install's update mode is established; any other
+// launcher is unknown. The managed tier outranks the user's settings.
 func (in interpreter) updateOf(h claudecode.Home, l facts.Launcher) update {
-	if l.Kind != facts.LauncherNative {
+	switch l.Kind {
+	case facts.LauncherNative:
+	case facts.LauncherUnmapped:
 		return update{mode: updateUnknown, reason: facts.ReasonLauncherUnmapped}
+	default:
+		return update{mode: updateUnknown, reason: facts.ReasonUpdateModeUnmapped}
 	}
 	u := update{mode: updateAutomatic}
 	managed := h.Managed

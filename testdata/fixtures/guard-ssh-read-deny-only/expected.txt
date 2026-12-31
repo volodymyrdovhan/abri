@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -25,7 +25,7 @@ MCP servers and hooks
 Passwords and keys
   HIGH (evidence: inferred)  Only a prompt or an automatic review stands between Claude Code and your keys and credentials
     In: your account, interactive sessions
-    Rule: CC-GUARD-001 v2
+    Rule: CC-GUARD-001 v3
     Guide: https://abriscan.com/checks/cc-guard-001/
     Nothing blocks every way for Claude Code to reach the credentials listed below: no deny rule or sandbox stops all of them (a rule that denies file reads does not stop other commands). For each one the list says what stands in the way: your answer to a prompt, Claude Code's automatic reviewer or, where auto mode is available, nothing at all for a file read. If a file, a web page or a tool tells it to read them, one approval could be enough.
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to read your keys or cloud credentials, and one answer to a prompt, or one automatic approval, could let it. Anyone who gets them can act as you on the systems they open.
@@ -36,7 +36,7 @@ Passwords and keys
 What the AI may do without asking
   MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
     In: your account, interactive sessions
-    Rule: CC-GUARD-002 v2
+    Rule: CC-GUARD-002 v3
     Guide: https://abriscan.com/checks/cc-guard-002/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, sandbox.enabled: not set

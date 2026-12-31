@@ -1,5 +1,5 @@
 {
   "symlink": {
-    "user/npm/bin/claude": "../lib/node_modules/@anthropic-ai/claude-code/cli.js"
+    "user/npm/bin/claude": "../lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe"
   }
 }

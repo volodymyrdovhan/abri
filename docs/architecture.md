@@ -233,7 +233,8 @@ leaves the store as it was.
   drop-ins, server cache), the state file, the repository root and the launchers, and reduces
   secret-bearing values at the parse boundary. It decides the managed tier per home, the workspace
   trust per project ([ADR 0005](adr/0005_trust_follows_the_repository_root.md)) and the version
-  ([ADR 0006](adr/0006_read_the_version_from_the_launcher_link.md)). It reads the four managed
+  ([ADR 0006](adr/0006_read_the_version_from_the_launcher_link.md),
+  [ADR 0022](adr/0022_read_npm_and_homebrew_launcher_layouts.md)). It reads the four managed
   sandbox lock keys from every managed source
   ([ADR 0009](adr/0009_read_managed_lock_keys_from_every_admin_source.md)) and checks the
   credential locations component by component with `lstat`

@@ -11,7 +11,9 @@ the managed policy files, the state file and the system version file (on Linux, 
 selected configuration homes, named projects and the managed directory, bounded in size, and made
 through one package (`internal/safefs`). For some checks (the macOS configuration profile, the other
 configuration homes, the `.git` entries above a project, the `claude` program on the search path,
-the credential locations) Abri takes file metadata and does not open the file. A `.git` that is a
+the credential locations) Abri takes file metadata and does not open the file. The exception is
+Claude Code installed by npm: Abri reads the version from the `package.json` of the package the
+`claude` link points into. A `.git` that is a
 file (a git worktree or a submodule) is never opened and its `gitdir` is never followed, so the main
 checkout is not read.
 

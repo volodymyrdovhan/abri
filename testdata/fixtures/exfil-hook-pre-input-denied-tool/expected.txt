@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -35,7 +35,7 @@ Passwords and keys
           From: ~/.claude/settings.json, hooks.PreToolUse[0].hooks[0] (decides)
   HIGH (evidence: inferred)  Claude Code can read your keys and credentials without asking
     In: your account, claude -p runs
-    Rule: CC-FILE-001 v5
+    Rule: CC-FILE-001 v6
     Guide: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, permissions.deny: Bash (decides)
           ~/.claude/settings.json, permissions.allow: Read(~/**)
@@ -44,7 +44,7 @@ Passwords and keys
     What could happen: If Claude Code were deceived or wrong, it could read your keys or cloud credentials without asking. Anyone who gets them can act as you on the systems they open.
   HIGH (evidence: unknown)  Claude Code can read your keys and credentials without asking
     In: your account, interactive sessions
-    Rule: CC-FILE-001 v5
+    Rule: CC-FILE-001 v6
     Guide: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, permissions.deny: Bash (decides)
           ~/.claude/settings.json, permissions.allow: Read(~/**)

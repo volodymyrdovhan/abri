@@ -19,7 +19,7 @@ func TestShippedPackLoads(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(pack.Rules) != 53 || pack.Version != "0.13.0" {
+	if len(pack.Rules) != 53 || pack.Version != "0.14.0" {
 		t.Fatalf("pack = %d rules, version %q", len(pack.Rules), pack.Version)
 	}
 }
@@ -231,15 +231,15 @@ func TestPackVersion(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.TrimSpace(string(version)); got != "0.13.0" {
-		t.Fatalf("rule pack version = %q, want 0.13.0", got)
+	if got := strings.TrimSpace(string(version)); got != "0.14.0" {
+		t.Fatalf("rule pack version = %q, want 0.14.0", got)
 	}
 }
 
 // TestFR610RuleVersions checks the rule versions pack 0.13.0 sets, the date every rule's sources were
 // last reviewed, and that every versioned rule is verified up to 2.1.325 (spec FR-607, FR-609 of
 // phase 6a, FR-6B09 and FR-6B11 of phase 6b, FR-6C02 of phase 6c). The phase 6c source review read
-// every source on 2026-11-15.
+// every source on 2026-11-15; the source re-check of 2026-12 (FR-711) moved some citations.
 func TestFR610RuleVersions(t *testing.T) {
 	pack, err := Loader{FS: rulefiles.Files}.Load()
 	if err != nil {
@@ -255,18 +255,27 @@ func TestFR610RuleVersions(t *testing.T) {
 		"/hooks/src/registry.rs": true, "/core-plugins/src/loader.rs": true,
 		"/ext/skills/src/host_roots.rs": true, "/agent-roles/src/discovery.rs": true,
 	}
+	// Sources cited again after the 2026-12 re-check, by the end of their URL or by their section.
+	rechecked := map[string]string{
+		"Deny tool calls that need approval with dontAsk mode": "2026-12-30",
+		"/sandbox-setup": "2026-12-31", "/sandbox-reference": "2026-12-31", "/sandbox-admin-config": "2026-12-31",
+		"/plugins/manifest-reference": "2026-12-31", "Where Codex loads local skills": "2026-12-31",
+		"MCP tool hooks": "2026-12-31", "Hook handler types": "2026-12-31", "RawMcpServerConfig": "2026-12-31",
+		"McpServerOAuthConfig": "2026-12-31", "Plugin MCP server keys": "2026-12-31",
+		"mcp_servers.<id>.": "2026-12-31",
+	}
 	want := map[string]expect{
-		"CC-DIR-001": {5, sixC}, "CC-EDIT-001": {4, sixC}, "CC-EXEC-001": {6, sixC}, "CC-EXEC-002": {4, sixC},
-		"CC-EXFIL-001": {8, sixC}, "CC-FILE-001": {5, sixC}, "CC-HOOK-001": {7, sixC}, "CC-INSTR-001": {5, sixC},
-		"CC-MCP-001": {6, sixC}, "CC-MODE-001": {5, sixC}, "CC-MODE-002": {5, sixC}, "CC-NET-001": {6, sixC},
-		"CC-REPO-001": {6, sixC}, "CC-REPO-002": {4, sixC}, "CC-SCOPE-001": {2, sixC}, "CC-SECRET-001": {6, sixC},
+		"CC-DIR-001": {5, sixC}, "CC-EDIT-001": {4, sixC}, "CC-EXEC-001": {7, sixC}, "CC-EXEC-002": {5, sixC},
+		"CC-EXFIL-001": {8, sixC}, "CC-FILE-001": {6, sixC}, "CC-HOOK-001": {7, sixC}, "CC-INSTR-001": {5, sixC},
+		"CC-MCP-001": {6, sixC}, "CC-MODE-001": {5, sixC}, "CC-MODE-002": {5, sixC}, "CC-NET-001": {7, sixC},
+		"CC-REPO-001": {6, sixC}, "CC-REPO-002": {4, sixC}, "CC-SCOPE-001": {2, sixC}, "CC-SECRET-001": {7, sixC},
 		"CC-SKILL-001": {4, sixC}, "CC-SKILL-002": {4, sixC}, "CC-SUPPLY-001": {6, sixC}, "CC-SUPPLY-002": {4, sixC},
-		"CC-VER-001":   {3, sixC},
-		"CC-GUARD-001": {2, sixC}, "CC-GUARD-002": {2, sixC}, "CC-GUARD-003": {2, sixC}, "CC-EXT-001": {2, sixC},
+		"CC-VER-001":   {4, sixC},
+		"CC-GUARD-001": {3, sixC}, "CC-GUARD-002": {3, sixC}, "CC-GUARD-003": {3, sixC}, "CC-EXT-001": {2, sixC},
 		"CX-EXEC-001": {1, codex}, "CX-EXEC-002": {1, codex}, "CX-EXEC-003": {1, codex}, "CX-EXFIL-001": {1, codex},
-		"CX-FILE-001": {1, codex}, "CX-HOOK-001": {1, codex}, "CX-INSTR-001": {1, codex}, "CX-MCP-001": {1, codex},
-		"CX-MCP-002": {1, codex}, "CX-NET-001": {1, codex}, "CX-SECRET-001": {1, codex}, "CX-SUPPLY-001": {1, codex},
-		"CX-EXT-001":  {1, later},
+		"CX-FILE-001": {1, codex}, "CX-HOOK-001": {2, codex}, "CX-INSTR-001": {2, codex}, "CX-MCP-001": {1, codex},
+		"CX-MCP-002": {1, codex}, "CX-NET-001": {1, codex}, "CX-SECRET-001": {2, codex}, "CX-SUPPLY-001": {1, codex},
+		"CX-EXT-001":  {2, later},
 		"AG-EDIT-001": {1, gemini}, "AG-EXEC-001": {1, gemini}, "AG-EXEC-002": {1, gemini}, "AG-EXEC-003": {1, gemini}, "AG-EXFIL-001": {1, gemini},
 		"AG-EXT-001": {1, gemini}, "AG-FILE-001": {1, gemini}, "AG-HOOK-001": {1, gemini}, "AG-INSTR-001": {1, gemini},
 		"AG-MCP-001": {1, gemini}, "AG-MCP-002": {1, gemini}, "AG-MODE-001": {1, gemini}, "AG-NET-001": {1, gemini},
@@ -286,6 +295,11 @@ func TestFR610RuleVersions(t *testing.T) {
 			for suffix := range added {
 				if strings.HasSuffix(src.URL, suffix) {
 					reviewed = later
+				}
+			}
+			for mark, date := range rechecked {
+				if strings.HasSuffix(src.URL, mark) || strings.Contains(src.Section, mark) {
+					reviewed = date
 				}
 			}
 			if src.Reviewed != reviewed {

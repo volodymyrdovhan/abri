@@ -6,7 +6,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by [0022](0022_read_npm_and_homebrew_launcher_layouts.md).
 
 ## Context
 

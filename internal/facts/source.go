@@ -36,6 +36,7 @@ const (
 	ReasonTrustKeyAmbiguous        Reason = "trust-key-ambiguous"
 	ReasonNoLauncherFound          Reason = "no-launcher-found"
 	ReasonLauncherUnmapped         Reason = "launcher-unmapped"
+	ReasonUpdateModeUnmapped       Reason = "update-mode-unmapped"
 	ReasonLocalTrackingUnknown     Reason = "local-file-tracking-unknown"
 	ReasonAutoAvailability         Reason = "auto-availability-unknown"
 	ReasonPlanAllowRules           Reason = "plan-mode-allow-rules-undocumented"

@@ -1,9 +1,9 @@
 id: CX-EXT-001
-version: 1
-title: Your Codex extensions can start programs, run commands or reach remote endpoints
+version: 2
+title: Your Codex extensions can start programs, run commands, call tools or reach remote endpoints
 category: extension-capability
 consequence: extensions
-question: Which of your Codex MCP servers, hooks and plugins can start a program, run a command or reach a remote endpoint?
+question: Which of your Codex MCP servers, hooks and plugins can start a program, run a command, call a tool or reach a remote endpoint?
 applies:
   client: codex
   versions: ">=0.178.0 <=0.179.0"
@@ -23,8 +23,8 @@ severity_rationale: >-
   not a risk by itself.
 impact: >-
   No direct risk. This lists what the extensions can do: if Codex were deceived, or an extension
-  were compromised, each one could start its program, run its command or send what it is given to
-  its web address, with your permissions.
+  were compromised, each one could start its program, run its command, call its tool or send what it
+  is given to its web address, with your permissions.
 item:
   label: >-
     {extension}: {capabilityText}
@@ -33,14 +33,15 @@ item:
 explain:
   simple: >-
     These extensions can do more than add text: each one in the list below can start a program, run
-    a command or connect to a remote endpoint.
+    a command, call a tool or connect to a remote endpoint.
   technical: >-
     In {context}, the configuration of each listed extension shows the capability named beside it.
   expert: >-
     extension.capability facts: a stdio MCP server gives starts-program, an HTTP one
-    remote-endpoint, a command hook or the notify program runs-command.
+    remote-endpoint and, with http_headers_helper, runs-helper; a command hook or the notify
+    program runs-command; an mcp_tool hook calls-tool.
 limitations:
-  - "This describes configuration, not an observed run; Abri does not start a server, run a hook or open a connection."
+  - "This describes configuration, not an observed run; Abri does not start a server, run a hook or a header helper, or open a connection."
   - "Skills, agents and prompts are not listed here, and connectors fetched from your account are not visible."
   - "A command, address or header is never shown, so two extensions with the same label are told apart by their source."
   - "Behaviour was checked for Codex 0.178.0 and 0.179.0 only and was not confirmed by running Codex."
@@ -54,6 +55,15 @@ sources:
   - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core-plugins/src/loader.rs
     section: Plugin MCP servers and hooks
     reviewed: "2026-12-23"
+  - url: https://learn.chatgpt.com/docs/hooks
+    section: MCP tool hooks
+    reviewed: "2026-12-31"
+  - url: https://learn.chatgpt.com/docs/config-file/config-reference
+    section: mcp_servers.<id>.http_headers_helper
+    reviewed: "2026-12-31"
+  - url: https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/config/src/mcp_types.rs
+    section: RawMcpServerConfig
+    reviewed: "2026-12-31"
 fixtures:
-  positive: [codex-mcp-approve]
+  positive: [codex-mcp-approve, codex-mcp-headers-helper]
   negative: [codex-read-only]

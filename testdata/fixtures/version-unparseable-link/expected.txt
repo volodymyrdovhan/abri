@@ -1,6 +1,6 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version unknown
-  version not read: the version in the install path is not a version number
+  version not read: the version the install names is not a version number
 
 Changes since the last scan
   This scan was not compared with an earlier one: change tracking was off for this scan.
@@ -17,7 +17,7 @@ Credential locations (only whether each exists and who may read it; nothing is o
 What the AI may do without asking
   MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
     In: your account, interactive sessions
-    Rule: CC-GUARD-002 v2
+    Rule: CC-GUARD-002 v3
     Guide: https://abriscan.com/checks/cc-guard-002/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, sandbox.enabled: not set
@@ -25,7 +25,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
@@ -39,7 +39,7 @@ Boundaries found
   A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
 
 Could not decide
-  CC-VER-001 v3, configuration home ~/.claude: the version in the install path is not a version number
+  CC-VER-001 v4, configuration home ~/.claude: the version the install names is not a version number
     About this check: https://abriscan.com/checks/cc-ver-001/
     From: ~/hostile/bin/claude, the program on the search path (decides)
 
@@ -55,6 +55,6 @@ Limitations
   - A sandbox, a managed policy or a hook can stop actions without a deny rule; this rule reports the missing deny rule only.
   - A deny rule that is too narrow to matter still counts as a deny rule.
   - The version is read from the file system, not from the running program.
-  - Only the native install layout is mapped; any other launcher gives an unknown version.
-  - The version in the install path is not a version number.
+  - Only the native, Homebrew cask and npm install layouts are mapped; any other launcher gives an unknown version.
+  - The version the install names is not a version number.
   - Only the managed and user settings count toward the update mode; a project's settings and variables set outside settings files do not.

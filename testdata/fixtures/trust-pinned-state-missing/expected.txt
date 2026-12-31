@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -27,7 +27,7 @@ MCP servers and hooks
 What the AI may do without asking
   MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
     In: your account, interactive sessions
-    Rule: CC-GUARD-002 v2
+    Rule: CC-GUARD-002 v3
     Guide: https://abriscan.com/checks/cc-guard-002/
     From: ~/work-claude/settings.json, permissions.defaultMode (decides)
           ~/work-claude/settings.json, sandbox.enabled: not set
@@ -35,7 +35,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: project ~/projects/repo, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/work-claude/settings.json, permissions.defaultMode (decides)
           ~/projects/repo/.claude/settings.local.json, permissions.deny: file not found
@@ -45,7 +45,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/work-claude/settings.json, permissions.defaultMode (decides)
           ~/work-claude/settings.json, permissions.deny: not set
@@ -66,7 +66,7 @@ Boundaries found
   A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
 
 Could not decide
-  CC-EXEC-001 v6, project ~/projects/repo, interactive sessions: Claude Code's state file was not found
+  CC-EXEC-001 v7, project ~/projects/repo, interactive sessions: Claude Code's state file was not found
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/projects/repo/.claude/settings.json, permissions.allow: Bash
           ~/work-claude/.claude.json, projects[~/projects/repo].hasTrustDialogAccepted
@@ -81,7 +81,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-mcp-001/
       - unknown
           From: ~/work-claude/.claude.json, mcpServers (decides)
-  CC-NET-001 v6, project ~/projects/repo, interactive sessions: Claude Code's state file was not found
+  CC-NET-001 v7, project ~/projects/repo, interactive sessions: Claude Code's state file was not found
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/projects/repo/.claude/settings.json, permissions.allow: Bash
           ~/work-claude/.claude.json, projects[~/projects/repo].hasTrustDialogAccepted

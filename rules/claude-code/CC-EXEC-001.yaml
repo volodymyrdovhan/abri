@@ -1,5 +1,5 @@
 id: CC-EXEC-001
-version: 6
+version: 7
 title: Claude Code may run arbitrary commands without asking
 category: execution
 consequence: ai-permissions
@@ -64,14 +64,17 @@ sources:
     section: Manage permissions; Match all uses of a tool; Wildcard patterns; What a Bash rule doesn't match; Project allow rules and workspace trust
     reviewed: "2026-11-15"
   - url: https://code.claude.com/docs/en/permission-modes
-    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode; Protected paths; Critical paths
-    reviewed: "2026-11-15"
+    section: Which mode a session starts in; Eliminate permission prompts with auto mode; Deny tool calls that need approval with dontAsk mode; Protected paths; Critical paths
+    reviewed: "2026-12-30"
   - url: https://code.claude.com/docs/en/settings
     section: Settings precedence; Lists merge instead of overriding
     reviewed: "2026-11-15"
-  - url: https://code.claude.com/docs/en/sandboxing
-    section: Auto-allow mode; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox
-    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sandbox-setup
+    section: Choose a sandbox mode; Turn off unsandboxed retries
+    reviewed: "2026-12-31"
+  - url: https://code.claude.com/docs/en/sandbox-admin-config
+    section: Limit how a repository can loosen Bash sandboxing
+    reviewed: "2026-12-31"
 fixtures:
   positive: [us1-exec-any-user, sandbox-allow-bash-partial, sandbox-fs-disabled-network-only]
   negative: [us1-exec-limited, sandbox-defaults-no-allow, sandbox-strict-no-retry]

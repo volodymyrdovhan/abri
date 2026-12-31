@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -29,7 +29,7 @@ Passwords and keys
                 ~/.claude/settings.json, permissions.defaultMode (decides)
   HIGH (evidence: configured)  Claude Code can read your keys and credentials without asking
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-FILE-001 v5
+    Rule: CC-FILE-001 v6
     Guide: https://abriscan.com/checks/cc-file-001/
     From: ~/.claude/settings.json, permissions.allow: Bash (decides)
           ~/.ssh/id_ed25519, exists
@@ -39,7 +39,7 @@ Passwords and keys
 What the AI may do without asking
   HIGH (evidence: configured)  Claude Code may run arbitrary commands without asking
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-EXEC-001 v6
+    Rule: CC-EXEC-001 v7
     Guide: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions.allow: Bash (decides)
           ~/.claude/settings.json, permissions.defaultMode (decides)
@@ -47,7 +47,7 @@ What the AI may do without asking
     What could happen: A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
@@ -57,7 +57,7 @@ What the AI may do without asking
 Internet access
   MEDIUM (evidence: configured)  Claude Code can contact any internet address without asking
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-NET-001 v6
+    Rule: CC-NET-001 v7
     Guide: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions.allow: Bash (decides)
           ~/.claude/settings.json, permissions.defaultMode (decides)

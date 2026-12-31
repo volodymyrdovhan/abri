@@ -17,7 +17,7 @@
 <p class="meta">About Abri and its checks: <a href="https://abriscan.com/" target="_blank" rel="noreferrer noopener">abriscan.com</a></p>
 <dl class="run">
 <dt>Scanned</dt><dd>2026-10-26 12:00:00 UTC</dd>
-<dt>Abri</dt><dd>test, rule pack 0.13.0</dd>
+<dt>Abri</dt><dd>test, rule pack 0.14.0</dd>
 <dt>Computer</dt><dd>macOS test</dd>
 <dt>Agents</dt><dd>Claude Code version 2.1.292, inside the range Abri has checked<span class="note">found from the link target of ~/.local/bin/claude (inferred)</span></dd>
 </dl>
@@ -86,7 +86,7 @@
 <h3 id="f-8092c1f3f8d91407-title"><span class="badge sev-high">HIGH</span>Claude Code may run arbitrary commands without asking</h3>
 <p class="meta">Severity HIGH, evidence: configured</p>
 <p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs</p>
-<p class="meta">Rule: CC-EXEC-001 v6 - <a href="https://abriscan.com/checks/cc-exec-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXEC-001</a></p>
+<p class="meta">Rule: CC-EXEC-001 v7 - <a href="https://abriscan.com/checks/cc-exec-001/" target="_blank" rel="noreferrer noopener">Guide for CC-EXEC-001</a></p>
 <h4>What could happen</h4>
 <p>A mistaken or tricked Claude Code could run any command on your computer with your permissions, for example deleting files or sending them to the internet, without asking you.</p>
 <details>
@@ -116,9 +116,10 @@
 <h4>Sources</h4>
 <ul>
 <li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">Manage permissions; Match all uses of a tool; Wildcard patterns; What a Bash rule doesn&#39;t match; Project allow rules and workspace trust</a> (reviewed 2026-11-15)</li>
-<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Eliminate permission prompts with auto mode; Allow only pre-approved tools with dontAsk mode; Protected paths; Critical paths</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Eliminate permission prompts with auto mode; Deny tool calls that need approval with dontAsk mode; Protected paths; Critical paths</a> (reviewed 2026-12-30)</li>
 <li><a href="https://code.claude.com/docs/en/settings" rel="noreferrer noopener">Settings precedence; Lists merge instead of overriding</a> (reviewed 2026-11-15)</li>
-<li><a href="https://code.claude.com/docs/en/sandboxing" rel="noreferrer noopener">Auto-allow mode; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/sandbox-setup" rel="noreferrer noopener">Choose a sandbox mode; Turn off unsandboxed retries</a> (reviewed 2026-12-31)</li>
+<li><a href="https://code.claude.com/docs/en/sandbox-admin-config" rel="noreferrer noopener">Limit how a repository can loosen Bash sandboxing</a> (reviewed 2026-12-31)</li>
 </ul>
 </details>
 </article>
@@ -167,7 +168,7 @@
 <h3 id="f-134e901e88d4d65a-title"><span class="badge sev-medium">MEDIUM</span>No deny rule is set in any file that applies</h3>
 <p class="meta">Severity MEDIUM, evidence: inferred</p>
 <p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs</p>
-<p class="meta">Rule: CC-GUARD-003 v2 - <a href="https://abriscan.com/checks/cc-guard-003/" target="_blank" rel="noreferrer noopener">Guide for CC-GUARD-003</a></p>
+<p class="meta">Rule: CC-GUARD-003 v3 - <a href="https://abriscan.com/checks/cc-guard-003/" target="_blank" rel="noreferrer noopener">Guide for CC-GUARD-003</a></p>
 <h4>What could happen</h4>
 <p>If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.</p>
 <details>
@@ -191,7 +192,7 @@
 <h4>Sources</h4>
 <ul>
 <li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">Manage permissions; Settings precedence</a> (reviewed 2026-11-15)</li>
-<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Allow only pre-approved tools with dontAsk mode</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Deny tool calls that need approval with dontAsk mode</a> (reviewed 2026-12-30)</li>
 </ul>
 </details>
 </article>
@@ -199,7 +200,7 @@
 <h3 id="f-d6f5ebfe6cec82fc-title"><span class="badge sev-medium">MEDIUM</span>No deny rule is set in any file that applies</h3>
 <p class="meta">Severity MEDIUM, evidence: inferred</p>
 <p class="meta">In: your account, interactive sessions and claude -p runs</p>
-<p class="meta">Rule: CC-GUARD-003 v2 - <a href="https://abriscan.com/checks/cc-guard-003/" target="_blank" rel="noreferrer noopener">Guide for CC-GUARD-003</a></p>
+<p class="meta">Rule: CC-GUARD-003 v3 - <a href="https://abriscan.com/checks/cc-guard-003/" target="_blank" rel="noreferrer noopener">Guide for CC-GUARD-003</a></p>
 <h4>What could happen</h4>
 <p>If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.</p>
 <details>
@@ -221,7 +222,7 @@
 <h4>Sources</h4>
 <ul>
 <li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">Manage permissions; Settings precedence</a> (reviewed 2026-11-15)</li>
-<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Allow only pre-approved tools with dontAsk mode</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes" rel="noreferrer noopener">Which mode a session starts in; Deny tool calls that need approval with dontAsk mode</a> (reviewed 2026-12-30)</li>
 </ul>
 </details>
 </article>
@@ -232,7 +233,7 @@
 <h3 id="f-89df2a603f8aed3b-title"><span class="badge sev-medium">MEDIUM</span>Claude Code can contact any internet address without asking</h3>
 <p class="meta">Severity MEDIUM, evidence: configured</p>
 <p class="meta">In: project ~/projects/&lt;b&gt;x&amp;amp;&#34;&#39;\u202eapp, interactive sessions and claude -p runs; your account, interactive sessions and claude -p runs</p>
-<p class="meta">Rule: CC-NET-001 v6 - <a href="https://abriscan.com/checks/cc-net-001/" target="_blank" rel="noreferrer noopener">Guide for CC-NET-001</a></p>
+<p class="meta">Rule: CC-NET-001 v7 - <a href="https://abriscan.com/checks/cc-net-001/" target="_blank" rel="noreferrer noopener">Guide for CC-NET-001</a></p>
 <h4>What could happen</h4>
 <p>If Claude Code were deceived or wrong, anything it can read could be sent to any internet address without asking you.</p>
 <details>
@@ -260,7 +261,9 @@
 </ul>
 <h4>Sources</h4>
 <ul>
-<li><a href="https://code.claude.com/docs/en/sandboxing" rel="noreferrer noopener">Network isolation; Hosts outside your allowed domains; Locks that apply without an admin-required sandbox</a> (reviewed 2026-11-15)</li>
+<li><a href="https://code.claude.com/docs/en/sandbox-reference" rel="noreferrer noopener">Sandbox network proxy; New hosts and unsandboxed commands by permission mode</a> (reviewed 2026-12-31)</li>
+<li><a href="https://code.claude.com/docs/en/sandbox-setup" rel="noreferrer noopener">Allow a website or server; Block hosts you haven&#39;t allowed</a> (reviewed 2026-12-31)</li>
+<li><a href="https://code.claude.com/docs/en/sandbox-admin-config" rel="noreferrer noopener">Limit which sandbox settings developers can change</a> (reviewed 2026-12-31)</li>
 <li><a href="https://code.claude.com/docs/en/permissions" rel="noreferrer noopener">WebFetch; Allow or deny every fetch</a> (reviewed 2026-11-15)</li>
 </ul>
 </details>
@@ -542,7 +545,7 @@
 </section>
 </main>
 <footer>
-<p>Schema urn:abri:schema:scan:2; rule pack 0.13.0.</p>
+<p>Schema urn:abri:schema:scan:2; rule pack 0.14.0.</p>
 </footer>
 </div>
 </body>

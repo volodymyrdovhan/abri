@@ -156,7 +156,7 @@ Linux setup. What it reports there comes from each agent's documentation.
 - Abri cannot see whether a sandbox can start. A configured sandbox is reported as unknown, never as
   protection, except where Claude Code's `sandbox.failIfUnavailable` is `true`.
 - It finds an agent's program on your search path. Where it cannot read a version from it, which
-  includes installs by a package manager, the version is unknown.
+  includes some installs by a package manager, the version is unknown.
 - Managed settings are read from `/etc/claude-code` and `/etc/codex`. No other managed policy source
   is looked for.
 - The system keyring is not checked.

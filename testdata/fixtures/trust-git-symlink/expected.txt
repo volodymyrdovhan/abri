@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -24,7 +24,7 @@ MCP servers and hooks
 What the AI may do without asking
   MEDIUM (evidence: inferred)  Commands run outside a sandbox, with only a prompt or an automatic review to stop them
     In: your account, interactive sessions
-    Rule: CC-GUARD-002 v2
+    Rule: CC-GUARD-002 v3
     Guide: https://abriscan.com/checks/cc-guard-002/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, sandbox.enabled: not set
@@ -32,7 +32,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, it could ask to run a command, and one answer to a prompt, or one automatic approval, would run it with your full access: it could read or delete your files or send them to the internet.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
@@ -59,7 +59,7 @@ Could not decide
   CC-EDIT-001 v4, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
     About this check: https://abriscan.com/checks/cc-edit-001/
     From: ~/projects/app/.claude/settings.local.json, the whole file
-  CC-EXEC-001 v6, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
+  CC-EXEC-001 v7, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/projects/app/.claude/settings.json, permissions.allow: Bash
           ~/projects/app/.claude/settings.local.json, the whole file
@@ -80,16 +80,16 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-repo-002/
       - unknown
           From: ~/projects/app/.mcp.json, mcpServers (decides)
-  CC-EXEC-002 v4, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
+  CC-EXEC-002 v5, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
     About this check: https://abriscan.com/checks/cc-exec-002/
     From: ~/projects/app/.claude/settings.json, permissions.allow: Bash
           ~/projects/app/.claude/settings.local.json, the whole file
-  CC-GUARD-003 v2, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
+  CC-GUARD-003 v3, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
     About this check: https://abriscan.com/checks/cc-guard-003/
     From: ~/projects/app/.claude/settings.local.json, the whole file
           ~/projects/app/.claude/settings.json, permissions.deny: not set
           ~/.claude/settings.json, permissions.deny: not set
-  CC-NET-001 v6, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
+  CC-NET-001 v7, project ~/projects/app, interactive sessions and claude -p runs: the folder's git repository root could not be decided (the .git entry is a link or cannot be checked, or the search ended before the top)
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/projects/app/.claude/settings.local.json, the whole file
           ~/projects/app/.claude/settings.json, permissions.allow: Bash

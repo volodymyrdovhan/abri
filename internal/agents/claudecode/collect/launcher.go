@@ -1,6 +1,7 @@
 package collect
 
 import (
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"path/filepath"
@@ -17,7 +18,17 @@ import (
 const maxLinkTarget = 4096
 
 // Where a version came from.
-const sourceLinkTarget = "link-target"
+const (
+	sourceLinkTarget      = "link-target"
+	sourcePackageMetadata = "package-metadata"
+)
+
+// The file of an npm package that names its version, and the size Abri reads of it. The file of
+// Claude Code is a few kilobytes.
+const (
+	packageManifest    = "package.json"
+	maxPackageManifest = 64 * 1024
+)
 
 // versionSyntax is what a version must look like to be trusted as one (spec FR-209).
 var versionSyntax = regexp.MustCompile(`^[0-9]+(\.[0-9]+){1,3}$`)
@@ -60,8 +71,9 @@ func launcherPaths(dirs []string) []string {
 
 // readLaunchers lists every claude launcher on the search path and what its own path and link
 // text say of the version (spec FR-209). It uses lstat and one readlink per launcher and one
-// lstat of a link's target; nothing is opened, no directory is listed and no install directory is
-// scanned, so a stale install can never be selected. The first launcher supplies the version.
+// lstat of a link's target. The one file it opens is the package.json of an npm install that a
+// link points into (ADR 0022). No directory is listed and no install directory is scanned, so a
+// stale install can never be selected. The first launcher supplies the version.
 func (c *collector) readLaunchers(dirs []string) ([]facts.Launcher, claudecode.VersionChoice) {
 	var out []facts.Launcher
 	for _, cand := range launcherPaths(dirs) {
@@ -126,17 +138,84 @@ func (c *collector) readLauncher(cand string) (facts.Launcher, bool) {
 		}
 		return l, true
 	}
-	version, ok := nativeVersion(target)
-	switch {
-	case !ok:
-		l.Reason = facts.ReasonLauncherUnmapped
-	case !versionSyntax.MatchString(version):
-		l.Kind, l.Reason = facts.LauncherNative, facts.ReasonUnparseable
-	default:
-		l.Kind, l.Version, l.Source = facts.LauncherNative, version, sourceLinkTarget
-		l.Evidence, l.State = facts.EvidenceInferred, facts.StatePresent
+	if version, ok := nativeVersion(target); ok {
+		return versioned(l, facts.LauncherNative, sourceLinkTarget, version), true
 	}
+	prefix, ok := installPrefix(cand)
+	if !ok {
+		l.Reason = facts.ReasonLauncherUnmapped
+		return l, true
+	}
+	if version, ok := caskVersion(prefix, target); ok {
+		return versioned(l, facts.LauncherHomebrew, sourceLinkTarget, version), true
+	}
+	pkg := filepath.Join(prefix, filepath.FromSlash(claudecode.NPMPackageDir))
+	if target == filepath.Join(pkg, filepath.FromSlash(claudecode.NPMLauncherTarget)) {
+		return c.npmLauncher(l, pkg), true
+	}
+	l.Reason = facts.ReasonLauncherUnmapped
 	return l, true
+}
+
+// versioned completes the record of a launcher in a mapped layout with the version it names.
+func versioned(l facts.Launcher, kind, source, version string) facts.Launcher {
+	l.Kind = kind
+	if !versionSyntax.MatchString(version) {
+		l.Reason = facts.ReasonUnparseable
+		return l
+	}
+	l.Version, l.Source = version, source
+	l.Evidence, l.State = facts.EvidenceInferred, facts.StatePresent
+	return l
+}
+
+// installPrefix is the prefix a launcher belongs to: the folder above the bin folder it is in.
+func installPrefix(launcher string) (string, bool) {
+	dir := filepath.Dir(launcher)
+	return filepath.Dir(dir), filepath.Base(dir) == claudecode.LauncherBinDir
+}
+
+// caskVersion returns the folder of the Homebrew cask that holds the target, when the target is the
+// program of that folder under the launcher's own prefix.
+func caskVersion(prefix, target string) (string, bool) {
+	rel, err := filepath.Rel(filepath.Join(prefix, filepath.FromSlash(claudecode.CaskVersionsDir)), target)
+	if err != nil {
+		return "", false
+	}
+	version, name, ok := strings.Cut(filepath.ToSlash(rel), "/")
+	return version, ok && version != ".." && name == claudecode.LauncherName
+}
+
+// npmLauncher reads the version of a global npm install from its package.json, and nothing else in
+// it but the name. The read is bounded and stays inside the package folder; nothing is run.
+func (c *collector) npmLauncher(l facts.Launcher, pkg string) facts.Launcher {
+	l.Kind = facts.LauncherNPM
+	opts := c.opts
+	opts.Limits.MaxFileBytes = maxPackageManifest
+	data, err := safefs.New([]string{pkg}, nil, opts).ReadFile(filepath.Join(pkg, packageManifest))
+	if err != nil {
+		state, reason := stateFor(err)
+		if state == facts.StateNotFound {
+			reason = facts.ReasonVersionNotRecorded
+		}
+		l.Reason = reason
+		return l
+	}
+	var doc struct {
+		Name    string  `json:"name"`
+		Version *string `json:"version"`
+	}
+	switch {
+	case json.Unmarshal(data, &doc) != nil:
+		l.Reason = facts.ReasonMalformed
+	case doc.Name != claudecode.NPMPackage:
+		l.Kind, l.Reason = facts.LauncherUnmapped, facts.ReasonLauncherUnmapped
+	case doc.Version == nil:
+		l.Reason = facts.ReasonVersionNotRecorded
+	default:
+		return versioned(l, facts.LauncherNPM, sourcePackageMetadata, *doc.Version)
+	}
+	return l
 }
 
 // nativeVersion returns the path segment after the native installer's versions directory.

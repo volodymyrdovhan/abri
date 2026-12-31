@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.325, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -17,7 +17,7 @@ Credential locations (only whether each exists and who may read it; nothing is o
 What the AI may do without asking
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
@@ -36,7 +36,7 @@ Boundaries found
   A session started with another mode or a flag, or a mod where no managed policy applies, can override what is listed here, and Abri does not test that any of it works.
 
 Could not decide
-  CC-EXEC-002 v4, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
+  CC-EXEC-002 v5, your account, interactive sessions and claude -p runs: whether the sandbox runs commands without asking depends on the Claude Code version or on a setting Abri could not read
     About this check: https://abriscan.com/checks/cc-exec-002/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.autoAllowBashIfSandboxed

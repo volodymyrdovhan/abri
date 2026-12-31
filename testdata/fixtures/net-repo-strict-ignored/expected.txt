@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -18,7 +18,7 @@ Credential locations (only whether each exists and who may read it; nothing is o
 What the AI may do without asking
   MEDIUM (evidence: configured)  Claude Code may run any command without asking, inside its sandbox
     In: project ~/projects/app, interactive sessions and claude -p runs
-    Rule: CC-EXEC-002 v4
+    Rule: CC-EXEC-002 v5
     Guide: https://abriscan.com/checks/cc-exec-002/
     From: ~/projects/app/.claude/settings.json, sandbox.network.strictAllowlist
           ~/.claude/settings.json, sandbox.enabled
@@ -29,7 +29,7 @@ What the AI may do without asking
     What could happen: A mistaken or tricked Claude Code could run any command inside the sandbox, which could change or delete anything in your project, without asking you. The sandbox limits what it can reach outside the project.
   MEDIUM (evidence: configured)  Claude Code may run any command without asking, inside its sandbox
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-EXEC-002 v4
+    Rule: CC-EXEC-002 v5
     Guide: https://abriscan.com/checks/cc-exec-002/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands
@@ -39,7 +39,7 @@ What the AI may do without asking
     What could happen: A mistaken or tricked Claude Code could run any command inside the sandbox, which could change or delete anything in your project, without asking you. The sandbox limits what it can reach outside the project.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: project ~/projects/app, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/projects/app/.claude/settings.local.json, permissions.deny: file not found
@@ -49,7 +49,7 @@ What the AI may do without asking
     What could happen: If Claude Code were deceived by text it reads, or simply wrong, no rule of yours would refuse an action outright: each file it asks to read and each command it asks to run would be decided by the mode a session starts in. In an interactive session that can mean one answer to a prompt or one automatic approval.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
@@ -59,7 +59,7 @@ What the AI may do without asking
 Internet access
   MEDIUM (evidence: configured)  Claude Code can contact any internet address without asking
     In: project ~/projects/app, interactive sessions and claude -p runs
-    Rule: CC-NET-001 v6
+    Rule: CC-NET-001 v7
     Guide: https://abriscan.com/checks/cc-net-001/
     From: ~/projects/app/.claude/settings.json, sandbox.network.strictAllowlist
           ~/.claude/settings.json, sandbox.enabled
@@ -70,7 +70,7 @@ Internet access
     What could happen: If Claude Code were deceived or wrong, anything it can read could be sent to any internet address without asking you.
   MEDIUM (evidence: configured)  Claude Code can contact any internet address without asking
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-NET-001 v6
+    Rule: CC-NET-001 v7
     Guide: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, sandbox.enabled
           ~/.claude/settings.json, sandbox.allowUnsandboxedCommands

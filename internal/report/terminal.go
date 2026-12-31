@@ -607,6 +607,8 @@ func versionDetails(agents []facts.Agent) []string {
 			continue
 		}
 		switch {
+		case a.VersionSource == "package-metadata" && len(a.Launchers) > 0:
+			out = append(out, fmt.Sprintf("found in the package file of the install %s points to (inferred)", Escape(a.Launchers[0].Path)))
 		case a.VersionSource != "" && len(a.Launchers) > 0:
 			out = append(out, fmt.Sprintf("found from the link target of %s (inferred)", Escape(a.Launchers[0].Path)))
 		case a.VersionReason != "":

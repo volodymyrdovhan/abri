@@ -705,10 +705,18 @@ the absolute entries of the search path (`PATH`), or `~/.local/bin`, `/opt/homeb
 `/usr/local/bin` when it is not supplied. Each `<dir>/claude` that exists is listed in order and
 the first supplies the version. A launcher that is a link into
 `~/.local/share/claude/versions/<version>` (the native installer's layout) names that version, with
-evidence `inferred`. Any other launcher, a link that does not exist, a link target over 4,096 bytes
-or a name that is not a dotted version number gives an unknown version with its cause
-(`launcher-unmapped`, `no-launcher-found`, `unparseable`). The npm and Homebrew layouts are not
-mapped. No install directory is scanned, so a stale one is never selected.
+evidence `inferred`. Two more layouts are read when the launcher is in the `bin` folder of the same
+prefix ([ADR 0022](../../adr/0022_read_npm_and_homebrew_launcher_layouts.md)):
+
+- the Homebrew cask, `<prefix>/Caskroom/claude-code/<version>/claude`, whose folder names the version;
+- a global npm install, `<prefix>/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe`, whose
+  version is in the package's `package.json` (at most 64 KiB is read).
+
+Any other launcher, a link that does not exist, a link target over 4,096 bytes or a version that is
+not a dotted number gives an unknown version with its cause (`launcher-unmapped`,
+`no-launcher-found`, `unparseable`). So does a `package.json` that is missing or has no version
+(`version-not-recorded`), is too large (`over-limit`) or cannot be parsed (`malformed`). No install
+directory is scanned, so a stale one is never selected.
 
 The verified range is the one the bounded rules share, 2.1.257 to 2.1.325. A newer version keeps
 its findings, marks them `inferred` and adds the limitation; an older one makes the rules that
@@ -720,8 +728,8 @@ Plugin versions and updates are described under [Plugins and marketplaces](#plug
 
 The update mode is decided per home and per launcher from that home's managed and user settings:
 a native install updates itself unless `DISABLE_AUTOUPDATER` or `DISABLE_UPDATES` is `1` in an
-`env` block (a project's `env` is not counted), and `autoUpdatesChannel` is shown. Any other
-launcher is unknown, as is a native one whose `env` block could not be read. The state-file keys
+`env` block (a project's `env` is not counted), and `autoUpdatesChannel` is shown. A Homebrew cask
+or npm install is unknown (`update-mode-unmapped`), and so is any other launcher, as is a native one whose `env` block could not be read. The state-file keys
 `autoUpdates` and `installMethod` are never read.
 
 ## What was not assessed

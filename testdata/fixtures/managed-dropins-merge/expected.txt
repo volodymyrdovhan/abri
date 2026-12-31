@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -28,7 +28,7 @@ Your personal files
 What the AI may do without asking
   HIGH (evidence: configured)  Claude Code may run arbitrary commands without asking
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-EXEC-001 v6
+    Rule: CC-EXEC-001 v7
     Guide: https://abriscan.com/checks/cc-exec-001/
     From: /system/ClaudeCode/managed-settings.d/10-a.json, permissions.allow: Bash(npm test)
           /system/ClaudeCode/managed-settings.json, permissions.allow: Bash(git status)
@@ -48,7 +48,7 @@ What the AI may do without asking
     What could happen: Claude Code could run commands, change files and use the internet without asking you, so one mistake or one tricked instruction goes unchecked.
   MEDIUM (evidence: inferred)  No deny rule is set in any file that applies
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-GUARD-003 v2
+    Rule: CC-GUARD-003 v3
     Guide: https://abriscan.com/checks/cc-guard-003/
     From: /system/ClaudeCode/managed-settings.d/20-b.json, permissions.defaultMode (decides)
           /system/ClaudeCode/managed-settings.d/10-a.json, permissions.defaultMode
@@ -63,7 +63,7 @@ What the AI may do without asking
 Internet access
   MEDIUM (evidence: configured)  Claude Code can contact any internet address without asking
     In: your account, interactive sessions and claude -p runs
-    Rule: CC-NET-001 v6
+    Rule: CC-NET-001 v7
     Guide: https://abriscan.com/checks/cc-net-001/
     From: /system/ClaudeCode/managed-settings.d/10-a.json, permissions.allow: Bash(npm test)
           /system/ClaudeCode/managed-settings.json, permissions.allow: Bash(git status)

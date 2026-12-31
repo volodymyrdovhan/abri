@@ -1,4 +1,4 @@
-Abri test, rule pack 0.13.0, scanned 2026-10-26 12:00:00 UTC
+Abri test, rule pack 0.14.0, scanned 2026-10-26 12:00:00 UTC
 macOS test; Claude Code version 2.1.292, inside the range Abri has checked
   found from the link target of ~/.local/bin/claude (inferred)
 
@@ -46,7 +46,7 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-edit-001/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
-  CC-EXEC-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+  CC-EXEC-001 v7, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-exec-001/
     From: ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
           ~/.claude/settings.json, permissions.defaultMode (decides)
@@ -54,12 +54,12 @@ Could not decide
     About this check: https://abriscan.com/checks/cc-mcp-001/
       - unknown
           From: ~/.claude.json, mcpServers (decides)
-  CC-GUARD-003 v2, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+  CC-GUARD-003 v3, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-guard-003/
     From: ~/.claude/settings.json, permissions.defaultMode (decides)
           ~/.claude/settings.json, permissions.deny: not set
           ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
-  CC-NET-001 v6, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
+  CC-NET-001 v7, your account, interactive sessions and claude -p runs: a configuration file or field is malformed
     About this check: https://abriscan.com/checks/cc-net-001/
     From: ~/.claude/settings.json, permissions or sandbox (a value of the wrong type)
           ~/.claude/settings.json, permissions.defaultMode (decides)

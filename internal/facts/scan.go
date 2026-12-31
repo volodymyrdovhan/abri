@@ -126,7 +126,7 @@ type Agent struct {
 type Launcher struct {
 	// Path is the display path of the launcher.
 	Path string `json:"path"`
-	// Kind is "native" for a mapped install layout, "unmapped" otherwise.
+	// Kind names a mapped install layout ("native", "homebrew-cask" or "npm"), "unmapped" otherwise.
 	Kind string `json:"kind"`
 	// Version is the version the layout names, or "unknown".
 	Version string `json:"version"`
@@ -141,6 +141,7 @@ type Launcher struct {
 const (
 	LauncherNative   = "native"
 	LauncherUnmapped = "unmapped"
+	LauncherHomebrew = "homebrew-cask"
 	LauncherNPM      = "npm"
 )
 

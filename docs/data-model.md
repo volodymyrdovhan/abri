@@ -216,6 +216,7 @@ that cannot be read, or a result that cannot be decided, keeps its reason (`unre
 `repository-root-unknown`, `gitfile-main-checkout`, `trust-not-persisted`, `trust-key-ambiguous`,
 `managed-profile-not-interpreted`, `managed-merge-not-modelled`, `managed-behaviour-invalid`,
 `managed-type-conflict`, `managed-cache-unrecognised`, `no-launcher-found`, `launcher-unmapped`,
+`update-mode-unmapped`,
 `unparseable`, `version-unknown`, `unresolvable-directory`, `sensitive-link-not-followed`,
 `acl-not-read`, `retry-under-read-block`, `plan-bypass-availability-unknown`,
 `sandbox-approval-unknown` and others), and a

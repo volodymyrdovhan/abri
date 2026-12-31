@@ -1,5 +1,5 @@
 id: CC-EXEC-002
-version: 4
+version: 5
 title: Claude Code may run any command without asking, inside its sandbox
 category: execution
 consequence: ai-permissions
@@ -56,9 +56,15 @@ limitations:
   - How the sandbox treats a repository's settings depends on the Claude Code version (2.1.282 and 2.1.285); with the version unknown the result is unknown.
   - An unset autoAllowBashIfSandboxed means the sandbox approves its commands before Claude Code 2.1.324 and does not from 2.1.324; with the version unknown the result is unknown.
 sources:
-  - url: https://code.claude.com/docs/en/sandboxing
-    section: Auto-allow mode; Filesystem isolation; The unsandboxed retry escape hatch; Repository settings under an admin-required sandbox
-    reviewed: "2026-11-15"
+  - url: https://code.claude.com/docs/en/sandbox-setup
+    section: Choose a sandbox mode; Turn off unsandboxed retries
+    reviewed: "2026-12-31"
+  - url: https://code.claude.com/docs/en/sandbox-reference
+    section: Default access for sandboxed commands
+    reviewed: "2026-12-31"
+  - url: https://code.claude.com/docs/en/sandbox-admin-config
+    section: Limit how a repository can loosen Bash sandboxing
+    reviewed: "2026-12-31"
   - url: https://code.claude.com/docs/en/permissions
     section: How permissions interact with sandboxing
     reviewed: "2026-11-15"
