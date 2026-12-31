@@ -6,3 +6,4 @@
 # Build and test output
 bin/
 coverage/
+!testdata/**/@anthropic-ai/claude-code/bin/
