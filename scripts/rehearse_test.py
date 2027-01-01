@@ -122,6 +122,11 @@ class RehearseTests(unittest.TestCase):
             self.assertNotIn("rm ", blocks[step])
             self.assertIn(target, blocks[step])
 
+    def test_documentation_blocks_run_as_in_a_terminal(self):
+        run = object.__new__(rh.Rehearsal)
+        run.home = "/nowhere"
+        self.assertEqual(run.env()["GH_FORCE_TTY"], "120")
+
     def test_the_rehearsal_refuses_to_run_on_another_system(self):
         with mock.patch.object(sys, "platform", "win32"), mock.patch.object(sys, "stderr", io.StringIO()) as err:
             with self.assertRaises(SystemExit) as raised:

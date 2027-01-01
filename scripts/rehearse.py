@@ -109,7 +109,8 @@ class Rehearsal:
 
     # Running a documentation block.
     def env(self):
-        keep = {"HOME": self.home, "LANG": "C", "TMPDIR": os.environ.get("TMPDIR", "/tmp")}
+        # gh prints what it verified only to a terminal, and a reader of the documentation has one.
+        keep = {"HOME": self.home, "LANG": "C", "TMPDIR": os.environ.get("TMPDIR", "/tmp"), "GH_FORCE_TTY": "120"}
         dirs = ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
         gh = shutil.which("gh")
         if gh:
