@@ -154,7 +154,7 @@ jobs:
           id=${found%%$'\t'*}
           draft=${found##*$'\t'}
           [ "$draft" = true ] || { echo "the release for ${TAG} is already published; this workflow never changes a published release"; exit 1; }
-          gh api -X PATCH "repos/${REPO}/releases/${id}" -f name="Abri ${VERSION}" -F body=@"$notes" -F prerelease="$PRERELEASE" -F draft=true > /dev/null
+          gh api -X PATCH "repos/${REPO}/releases/${id}" -f tag_name="$TAG" -f name="Abri ${VERSION}" -F body=@"$notes" -F prerelease="$PRERELEASE" -F draft=true > /dev/null
 
           # Remove assets that are not in the manifest, or that are about to be replaced.
           gh api "repos/${REPO}/releases/${id}/assets" --paginate --jq '.[] | [.id, .name] | @tsv' > existing.tsv

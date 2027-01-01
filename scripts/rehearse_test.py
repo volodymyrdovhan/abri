@@ -134,6 +134,14 @@ class RehearseTests(unittest.TestCase):
         self.assertEqual(raised.exception.code, 2)
         self.assertIn("macOS and Linux", err.getvalue())
 
+class DraftJobTests(unittest.TestCase):
+    def test_the_draft_update_names_its_tag(self):
+        # A draft updated without tag_name can lose it, and the next run then creates a second draft.
+        with open(os.path.join(HERE, "..", ".github", "workflows", "release.yml"), encoding="utf-8") as f:
+            patches = [line for line in f if "-X PATCH" in line and "/releases/" in line]
+        self.assertEqual(len(patches), 1)
+        self.assertIn('-f tag_name="$TAG"', patches[0])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

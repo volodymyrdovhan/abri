@@ -5,6 +5,9 @@ This page describes Abri 0.1.0-rc.3.
 Abri keeps three things: the binary, the reports you asked it to write, and the saved scans. Remove
 what you no longer want.
 
+If you installed with Homebrew, remove the binary with `brew uninstall abri` instead of the
+`abri-binary` line below; the rest is the same.
+
 On macOS:
 
 <!-- rehearse: removal -->

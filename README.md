@@ -19,7 +19,13 @@ own are not assessed.
 
 ## Install and use
 
-Download a release, check it and run it by following the
+Install the current pre-release with Homebrew on macOS or Linux:
+
+```bash
+brew install volodymyrdovhan/tap/abri
+```
+
+Or download a release, check it and run it by following the
 [user documentation](docs/user/README.md): [install](docs/user/install.md),
 [usage](docs/user/usage.md) and the [rule reference](docs/user/rules.md). What Abri reads, keeps and
 prints is in [docs/privacy.md](docs/privacy.md).

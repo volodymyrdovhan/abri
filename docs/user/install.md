@@ -7,6 +7,20 @@ and WSL are not supported. This is a pre-release. The Mac binaries are not signe
 notarised, so macOS will not open one until you have checked it and allowed it. The steps below do
 that, in this order. Do the checks before you allow or run anything.
 
+## Install with Homebrew
+
+On macOS or Linux with [Homebrew](https://brew.sh):
+
+```bash
+brew install volodymyrdovhan/tap/abri
+abri version
+```
+
+Homebrew checks the download against the SHA-256 in the
+[formula](https://github.com/volodymyrdovhan/homebrew-tap). It does not check the GitHub
+attestation, and macOS does not ask about a file installed this way, although it is still not signed
+by Apple. To check the attestation yourself, use the steps below instead.
+
 ## 1. Download
 
 Open the [releases page](https://github.com/volodymyrdovhan/abri/releases) and download three
